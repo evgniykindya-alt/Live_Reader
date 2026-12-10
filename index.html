@@ -28,12 +28,12 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input[ty
 .chip.active{border-color:var(--green);color:#8af0b9;background:#123e2c}
 .mini{font-size:11px;color:var(--muted);margin-top:6px}
 @media(max-width:380px){body{padding-left:9px;padding-right:9px}.card{padding:11px}.grid2 button{font-size:12px}.source{font-size:16px}}
-</style>
+input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:16px}.card{background:linear-gradient(145deg,#202c40d9,#141a26e8);box-shadow:0 8px 28px #0003;backdrop-filter:blur(16px)}body{background:radial-gradient(ellipse at top,#23334b,#080b12 65%)}button{border:1px solid #ffffff18;border-radius:16px}.dim main{opacity:.22}.dim .top{opacity:1}#diagnostics{font-variant-numeric:tabular-nums;white-space:pre-wrap}.calibration{padding:10px;background:#0d1624;border-radius:12px;margin-top:8px} @media(orientation:landscape) and (max-height:550px){main{max-width:950px}.preview{max-height:48vh;aspect-ratio:auto;height:48vh}.top{padding:5px}} </style>
 </head>
 <body>
 <main>
 <header class="top">
- <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 2.2</div></div></div>
+ <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.0.1</div></div></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 
@@ -62,7 +62,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input[ty
   <button class="secondary" id="copyText">📋 Копировать текст</button>
   <span></span>
  </div>
- <div class="progress" id="progress"><i></i></div>
+ <div class="grid2"><button id="calibrate">Калибровка</button><button id="dim">Затемнить экран</button></div><div class="calibration" id="calInfo">Калибровка: наведите рамку на диалоги, затем соберите 5 реплик с именами.</div><div class="grid2"><button id="applyCal" disabled>Применить область</button><button id="cancelCal">Отмена калибровки</button></div><div class="mini" id="diagnostics" aria-live="off"></div><div class="progress" id="progress"><i></i></div>
  <div class="status" id="status">HTTPS обязателен. ПК: Chrome/Edge → «Экран» → окно Remote Play. Первый запуск скачает модель OCR.</div>
  <div class="note" id="pcNote" style="display:none;margin-top:10px"><b>ПК + PS Remote Play:</b> 1) Открой Remote Play и зайди в игру. 2) Нажми «Экран (PC)». 3) В списке выбери <b>окно</b> «PS Remote Play» (не весь экран). 4) Подгони зелёную рамку только на строки субтитров. Картинка стабильная — OCR быстрее и чище, чем с камеры.</div>
 </div>
@@ -98,8 +98,8 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input[ty
  </div>
  <label for="interval">Интервал проверки</label>
  <select id="interval">
-  <option value="700">0,7 сек · очень быстро</option>
-  <option value="1000" selected>1 сек · рекомендовано для GTA</option>
+  <option value="250">0,25 сек · эксперимент</option><option value="400">0,4 сек</option><option value="700" selected>0,7 сек · очень быстро</option>
+  <option value="1000">1 сек · рекомендовано для GTA</option>
   <option value="1400">1,4 сек</option>
   <option value="2000">2 сек</option>
   <option value="2800">2,8 сек</option>
@@ -118,8 +118,8 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input[ty
   <div>
    <label for="confidence">Устойчивость</label>
    <select id="confidence">
-    <option value="1" selected>1 — быстро (GTA)</option>
-    <option value="2">2 — баланс</option>
+    <option value="1">1 — быстро (GTA)</option>
+    <option value="2" selected>2 — баланс</option>
     <option value="3">3 — стабильно</option>
    </select>
   </div>
@@ -132,7 +132,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input[ty
    </select>
   </div>
  </div>
- <label for="contrast">Контраст OCR <span class="value" id="contrastValue">норма</span></label>
+ <div class="settings-grid"><div><label for="instant">Мгновенное чтение, %</label><input id="instant" type="number" min="70" max="100" value="90"></div><div><label for="repeatGap">Повтор после исчезновения, сек.</label><input id="repeatGap" type="number" min="0.5" max="10" step="0.5" value="1.5"></div></div><label><input type="checkbox" id="ignoreCaps" checked> Игнорировать подсказки ЗАГЛАВНЫМИ</label><label><input type="checkbox" id="smartRate" checked> Умный темп речи</label><div class="settings-grid"><div><label for="minLetters">Букв для мгновенного чтения</label><input id="minLetters" type="number" min="3" max="40" value="8"></div><div><label for="minConf">Минимум уверенности OCR, %</label><input id="minConf" type="number" min="30" max="95" value="60"></div></div><label><input id="onlyLocal" type="checkbox" checked> Только локальные голоса</label><label><input id="adaptiveCenter" type="checkbox" checked> Учитывать центр субтитров</label><label for="contrast">Контраст OCR <span class="value" id="contrastValue">норма</span></label>
  <input id="contrast" type="range" min="0" max="2" step="1" value="1">
  <label for="voiceSelect">Голос по умолчанию</label>
  <select id="voiceSelect"><option value="">Авто</option></select>
@@ -142,7 +142,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input[ty
   <button type="button" class="chip" id="frameWide">Широкая</button>
   <button type="button" class="chip" id="frameCenter">Центр</button>
  </div>
- <div class="note">На iPhone часто только «Милена». Персонажей различаем <b>тембром</b>. Контраст OCR — если буквы бледные. Интервал 1 сек + устойчивость 1 — оптимально для GTA. Текст в окне появляется после подтверждения; одинаковый кадр OCR не гоняет повторно.</div>
+ <div class="note">На iPhone часто только «Милена». Персонажей различаем <b>тембром</b>. Контраст OCR — если буквы бледные. Начните с узкой рамки вокруг субтитров. Настройки ниже позволяют подобрать баланс скорости и точности.</div>
 </div>
 </section>
 
@@ -182,7 +182,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input[ty
 </div>
 </section>
 
-<div class="foot">Live Reader 2.2 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
+<div class="foot">Live Reader 3.0.1 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
 </main>
 <canvas id="workCanvas" hidden></canvas>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
@@ -210,6 +210,9 @@ const state={
  speakerOrder:[]
 };
 
+const extraIds=['instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter'];
+const metrics={scans:0,rejected:0,duplicates:0,accepted:0,ms:0};
+let cal=null, centers=[], speechEpoch=0;
 const defaults={x:.05,y:.68,w:.90,h:.25};
 let rect={...defaults};
 
@@ -447,6 +450,7 @@ const isAndroid=/Android/i.test(navigator.userAgent||'');
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 
 function stopSpeech(reason){
+ speechEpoch++;
  try{speechSynthesis.cancel();}catch{}
  state.speaking=false;
  state.pendingText='';
@@ -462,7 +466,8 @@ function primeSpeech(){
   for(let i=0;i<2;i++){
    const u=new SpeechSynthesisUtterance(' ');
    u.volume=0;u.rate=10;u.lang='ru-RU';
-   speechSynthesis.speak(u);
+   state.speaking=true;
+  speechSynthesis.speak(u);
   }
   // Mild AudioContext unlock — sometimes helps volume category on Android
   try{
@@ -490,13 +495,14 @@ function doSpeak(text,forceUser=false,speakerConf=null){
  text=String(text||'').trim();
  if(!text)return false;
 
+ const epoch=++speechEpoch;
  try{speechSynthesis.cancel();}catch{}
  if(!isAndroid){try{if(speechSynthesis.paused)speechSynthesis.resume();}catch{}}
 
  const u=new SpeechSynthesisUtterance(text);
  u.lang='ru-RU';
  const baseRate=Number($('voiceRate').value)||1;
- u.rate=baseRate * (speakerConf && speakerConf.rateMul ? speakerConf.rateMul : 1);
+ u.rate=baseRate * ($("smartRate").checked && text.length>85?1.15:1) * (speakerConf && speakerConf.rateMul ? speakerConf.rateMul : 1);
  u.pitch=speakerConf && speakerConf.pitch ? speakerConf.pitch : 1;
  u.volume=Number(($('voiceVol')&&$('voiceVol').value)||1);
  if(speakerConf && Number(speakerConf.voiceIndex)>=0 && state.voices[speakerConf.voiceIndex]){
@@ -506,29 +512,35 @@ function doSpeak(text,forceUser=false,speakerConf=null){
   if(ix!==''&&state.voices[Number(ix)])u.voice=state.voices[Number(ix)];
   else if(state.voices.length)u.voice=state.voices[0];
  }
+ if($('onlyLocal').checked && (!u.voice || !u.voice.localService)){
+  const local=state.allVoices.find(v=>v.localService&&/^ru/i.test(v.lang));
+  if(!local){setStatus('Нет локального русского голоса. Установите его в системе или отключите ограничение.','error');return false;}u.voice=local;
+ }
  // Help Android pick the correct locale (underscore vs hyphen)
  if(u.voice&&u.voice.lang)u.lang=String(u.voice.lang).replace('_','-');
  else u.lang='ru-RU';
 
  let started=false;
  u.onstart=()=>{
+ if(epoch!==speechEpoch)return;
   started=true;
   state.speaking=true;
-  state.pendingText='';
-  $('speakNow').style.display='none';
+    $('speakNow').style.display='none';
   setStatus('Озвучиваю…','ok');
  };
  u.onend=()=>{
+ if(epoch!==speechEpoch)return;
   state.speaking=false;
   if(state.loop)setStatus('Слушаю субтитры…','ok');
   // play queued line after current finishes
-  if($('waitSpeech')&&$('waitSpeech').checked&&state.pendingText&&state.pendingText!==text){
+  if(state.pendingText&&state.pendingText!==text){
     const queued=state.pendingText;
     state.pendingText='';
-    setTimeout(()=>speakRecognized(queued),80);
+    if(state.loop && Date.now()-(state.pendingAt||0)<3500) speakRecognized(queued);
   }
  };
  u.onerror=e=>{
+ if(epoch!==speechEpoch)return;
   state.speaking=false;
   const err=e&&e.error?e.error:'ошибка';
   // If blocked — show the big button so user can force with gesture
@@ -542,18 +554,20 @@ function doSpeak(text,forceUser=false,speakerConf=null){
  };
 
  try{
+  state.speaking=true;
   speechSynthesis.speak(u);
   // Extra resumes — critical on iOS
   setTimeout(()=>{try{speechSynthesis.resume();}catch{}},30);
   setTimeout(()=>{try{speechSynthesis.resume();}catch{}},150);
   setTimeout(()=>{
    // If onstart never fired — treat as blocked
-   if(!started&&!state.speaking){
+   if(!started && epoch===speechEpoch){
+    state.speaking=false;
     state.pendingText=text;
     $('speakNow').style.display='block';
     setStatus('Авто-озвучка не стартовала. Нажми «Озвучить сейчас».','error');
    }
-  },600);
+  },1800);
   return true;
  }catch(err){
   state.pendingText=text;
@@ -566,8 +580,8 @@ function doSpeak(text,forceUser=false,speakerConf=null){
 function speakRecognized(rawText){
  if(!$('autoSpeak').checked)return;
  // Don't overlap if user asked to wait
- if($('waitSpeech')&&$('waitSpeech').checked&&state.speaking){
-  state.pendingText=rawText;
+ if(state.speaking){
+  state.pendingText=rawText;state.pendingAt=Date.now();
   return;
  }
  let speakText=rawText;
@@ -582,7 +596,7 @@ function speakRecognized(rawText){
   }
  }
  if($('speakerBadge'))$('speakerBadge').textContent=badge;
- state.pendingText=speakText;
+ state.pendingText='';
  doSpeak(speakText, false, conf);
 }
 
@@ -821,10 +835,10 @@ function drawCrop(){
  const sx=Math.round(rect.x*vw),sy=Math.round(rect.y*vh);
  const sw=Math.max(1,Math.round(rect.w*vw)),sh=Math.max(1,Math.round(rect.h*vh));
  // Smaller canvas = much faster Tesseract on mobile (target ~900–1100 px wide)
- const scale=Math.min(1.8,Math.max(1.0,1000/sw));
+ const scale=Math.min(2, (state.captureMode==='screen'?1100:1250)/sw);
  canvas.width=Math.round(sw*scale);canvas.height=Math.round(sh*scale);
  ctx.drawImage(video,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
- const level=Number(($('contrast')&&$('contrast').value)||1);
+ const level=Number($('contrast').value);
  const hi=[160,148,135][level]||148, lo=[75,60,45][level]||60, mul=[2.1,2.6,3.2][level]||2.6;
  const img=ctx.getImageData(0,0,canvas.width,canvas.height),d=img.data;
  // Binarize + cheap frame signature (sample every 32nd pixel)
@@ -841,108 +855,48 @@ function drawCrop(){
 
 async function scanOnce(){
  if(!state.loop||state.paused||state.busy||!state.worker||!state.stream||video.readyState<2)return;
- state.busy=true;
- const t0=performance.now();
+ state.busy=true; const t0=performance.now(), stream=state.stream;
  try{
-  const sig=drawCrop();
-  // Skip OCR if the crop barely changed (same subtitle still on screen)
-  // Speeds up a lot when GTA holds a line for 2–4 seconds
-  if(state.lastFrameSig!==0 && Math.abs((sig-state.lastFrameSig)|0)<80){
-   state.consecutiveSame=(state.consecutiveSame||0)+1;
-   if(state.consecutiveSame>=2){
-    // Frame is static — no need to re-OCR
-    if(state.stableText)setStatus('Субтитры на экране','ok');
-    else setStatus('Слушаю…');
-    return;
-   }
-  }else{
-   state.consecutiveSame=0;
-  }
-  state.lastFrameSig=sig;
-
+  drawCrop();
   const {data}=await state.worker.recognize(canvas);
-  const text=cleanText(data.text);
-  const now=Date.now();
-  let need=Number($('confidence').value)||1;
-  // Adaptive: long clean lines can confirm on 1 match (GTA pace)
-  if(need>1 && text.length>=28 && looksLikeSubtitle(text))need=Math.max(1,need-1);
-  const HOLD_MS=4500; // short hold — GTA lines change fast
-
-  if(looksLikeSubtitle(text)){
-   // Same as already stable / spoken → keep quiet, optionally improve wording
-   if(state.stableText && similarText(text, state.stableText) && (now - state.lastSpokenAt < HOLD_MS || similarText(text, state.lastSpoken))){
-    const improved=betterText(state.stableText, text);
-    if(improved!==state.stableText && textSimilarity(improved, state.stableText)>=0.9){
-     state.stableText=improved;
-     state.candidate=improved;
-     state.candidateBest=improved;
-     $('recognized').textContent=improved;
-    }
-    setStatus('OK · '+(performance.now()-t0|0)+' мс','ok');
-    return;
-   }
-
-   if(similarText(text, state.candidate)){
-    state.candidateCount++;
-    state.candidateBest=betterText(state.candidateBest||state.candidate, text);
-    state.candidate=state.candidateBest;
-   }else{
-    state.candidate=text;
-    state.candidateBest=text;
-    state.candidateCount=1;
-   }
-
-   state.recentTexts.push(text);
-   if(state.recentTexts.length>5)state.recentTexts.shift();
-
-   const preview=state.candidateBest||text;
-   const short=preview.length>40?preview.slice(0,38)+'…':preview;
-
-   if(state.candidateCount>=need){
-    const finalText=state.candidateBest||state.candidate||text;
-    const isNew=!similarText(finalText, state.lastSpoken) || (now - state.lastSpokenAt > HOLD_MS);
-    if(isNew){
-     state.lastSpoken=finalText;
-     state.lastSpokenAt=now;
-     state.stableText=finalText;
-     // Interrupt previous speech if a new line arrived (GTA talks fast)
-     if(state.speaking && !($('waitSpeech')&&$('waitSpeech').checked)){
-      try{speechSynthesis.cancel();}catch{}
-      state.speaking=false;
-     }
-     showAndSpeak(finalText);
-     setStatus('Озвучиваю · '+(performance.now()-t0|0)+' мс','ok');
-    }else{
-     state.stableText=betterText(state.stableText, finalText);
-     $('recognized').textContent=state.stableText;
-     setStatus('Та же фраза','ok');
-    }
-    state.candidateCount=need;
-   }else{
-    setStatus('Стаб. '+state.candidateCount+'/'+need+': «'+short+'»');
-   }
-  }else{
-   if(state.candidateCount>0){
-    state.candidateCount=Math.max(0, state.candidateCount-1);
-    if(state.candidateCount===0){state.candidate='';state.candidateBest='';}
-   }
-   if(text&&text.length>4)setStatus('Шум OCR («'+text.slice(0,24)+(text.length>24?'…':'')+'»)');
-   else if(!state.stableText)setStatus('Слушаю…');
-   else setStatus('Слушаю…','ok');
+  if(!state.loop||state.paused||state.stream!==stream)return;
+  const text=cleanText(data.text), now=Date.now(), letters=text.match(/\p{L}/gu)||[];
+  const conf=Number(data.confidence)||0;
+  metrics.scans++;metrics.ms=Math.round(performance.now()-t0);
+  $('diagnostics').textContent=`OCR ${metrics.ms} мс · ${Math.round(conf)}% · кадров ${metrics.scans} · принято ${metrics.accepted} · шум ${metrics.rejected} · повторы ${metrics.duplicates}`;
+  const named=parseSpeaker(text).name;
+  const lines=(data.lines||[]).filter(l=>l.bbox&&l.confidence>=60);
+  const bounds=lines.length?{x0:Math.min(...lines.map(l=>l.bbox.x0))/canvas.width,x1:Math.max(...lines.map(l=>l.bbox.x1))/canvas.width,y0:Math.min(...lines.map(l=>l.bbox.y0))/canvas.height,y1:Math.max(...lines.map(l=>l.bbox.y1))/canvas.height}:null;
+  const center=bounds?rect.x+rect.w*(bounds.x0+bounds.x1)/2:null;
+  if(cal){
+   if(named&&bounds&&conf>=70&&!cal.samples.some(a=>similarText(a.text,text))){cal.samples.push({text,x0:rect.x+rect.w*bounds.x0,x1:rect.x+rect.w*bounds.x1,y0:rect.y+rect.h*bounds.y0,y1:rect.y+rect.h*bounds.y1});$('calInfo').textContent=`Калибровка: ${cal.samples.length}/5 · ${text}`;$('applyCal').disabled=cal.samples.length<5;}
+   return;
   }
- }catch(e){setStatus('Ошибка OCR: '+(e.message||e),'error');}
- finally{state.busy=false;}
+  const offCenter=$('adaptiveCenter').checked&&!named&&center!==null&&centers.length>=9&&Math.abs(center-[...centers].sort((a,b)=>a-b)[Math.floor(centers.length/2)])>.18;
+  const caps=letters.length>=4 && text===text.toUpperCase() && !parseSpeaker(text).name;
+  const valid=looksLikeSubtitle(text)&&conf>=Number($('minConf').value||60)&&!offCenter&&!($('ignoreCaps').checked&&caps);
+  if(!valid){
+   metrics.rejected++;
+   state.candidate='';state.candidateCount=0;state.candidateBest='';
+   if(!state.absentSince)state.absentSince=now;
+   if(now-state.absentSince>=Number($('repeatGap').value||1.5)*1000){state.stableText='';state.lastSpoken='';}
+   setStatus('Жду субтитры · '+Math.round(conf)+'%');return;
+  }
+  state.absentSince=0;
+  if(state.stableText&&similarText(text,state.stableText)){metrics.duplicates++;state.candidate='';state.candidateCount=0;return;}
+  if(state.candidate&&similarText(text,state.candidate)){state.candidateCount++;if(conf>=state.candidateConf){state.candidateBest=text;state.candidateConf=conf;}}
+  else{state.candidate=text;state.candidateBest=text;state.candidateCount=1;state.candidateConf=conf;}
+  const need=conf>=Number($('instant').value||90)&&(letters.length>=Number($('minLetters').value||8)||named&&state.speakers[named.toLowerCase()])?1:Math.max(2,Number($('confidence').value)||2);
+  if(state.candidateCount<need){setStatus('Проверка '+state.candidateCount+'/'+need+' · '+Math.round(conf)+'%');return;}
+  const line=state.candidateBest;state.lastSpoken=line;state.lastSpokenAt=now;
+  state.candidate='';state.candidateCount=0;metrics.accepted++;if(named&&center!==null){centers.push(center);centers=centers.slice(-25);}showAndSpeak(line);
+  setStatus('OCR '+Math.round(conf)+'% · '+Math.round(performance.now()-t0)+' мс','ok');
+ }catch(e){setStatus('Ошибка OCR: '+(e.message||e),'error');}finally{state.busy=false;}
 }
-
 async function scanLoop(){
- if(!state.loop)return;
- await scanOnce();
- if(!state.loop)return;
- // Schedule next scan with minimal gap after finish (not from start)
- // This keeps cadence tight even when OCR itself takes 400–900 ms
- const gap=Number($('interval').value)||1000;
- const minGap=Math.max(200, gap - 400); // overlap a bit with processing time feel
- state.scanTimer=setTimeout(scanLoop, Math.max(250, minGap));
+ if(!state.loop)return;const stream=state.stream,t=performance.now();await scanOnce();
+ if(!state.loop||state.stream!==stream)return;
+ state.scanTimer=setTimeout(scanLoop,Math.max(60,Number($('interval').value||700)-(performance.now()-t)));
 }
 
 async function requestWakeLock(){
@@ -999,7 +953,7 @@ async function startCamera(){
   setStatus('Запрашиваю камеру…');
   const stream=await navigator.mediaDevices.getUserMedia({
    audio:false,
-   video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}
+   video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}
   });
   await beginFromStream(stream,'camera');
  }catch(e){
@@ -1049,10 +1003,10 @@ function stopCapture(){
  $('stop').disabled=true;$('testFrame').disabled=true;
  if($('pauseScan'))$('pauseScan').disabled=true;
  state.paused=false;
- state.captureMode=null;
+ state.captureMode=null;cal=null;centers=[];$('applyCal').disabled=true;
  state.candidate='';state.candidateBest='';state.candidateCount=0;
  state.recentTexts=[];state.stableText='';state.lastSpoken='';state.lastSpokenAt=0;
- state.lastFrameSig=0;state.consecutiveSame=0;
+ state.lastFrameSig=0;state.consecutiveSame=0;state.absentSince=0;
  setBadge('ОСТАНОВЛЕНО');
  stopSpeech(false);
  setStatus('Остановлено.');
@@ -1154,6 +1108,14 @@ const __load=loadSettings;
 loadSettings=function(){__load();try{const s=JSON.parse(localStorage.getItem('ReaderSettings')||'{}');if(s.voiceVol&&$('voiceVol')){$('voiceVol').value=s.voiceVol;if($('volValue'))$('volValue').textContent=Number(s.voiceVol).toFixed(2);}if(s.contrast!=null&&$('contrast')){$('contrast').value=s.contrast;const L=['мягкий','норма','жёсткий'];if($('contrastValue'))$('contrastValue').textContent=L[Number(s.contrast)]||'норма';}}catch{}};
 
 
+const oldSave=saveSettings,oldLoad=loadSettings;
+saveSettings=function(){oldSave();try{const v=JSON.parse(localStorage.getItem('ReaderSettings')||'{}');for(const id of extraIds)v[id]=$(id).type==='checkbox'?$(id).checked:$(id).value;localStorage.setItem('ReaderSettings',JSON.stringify(v));}catch{}};
+loadSettings=function(){oldLoad();try{const v=JSON.parse(localStorage.getItem('ReaderSettings')||'{}');for(const id of extraIds)if(v[id]!=null){if($(id).type==='checkbox')$(id).checked=!!v[id];else $(id).value=v[id];}}catch{}};
+for(const id of extraIds)$(id).addEventListener('change',()=>saveSettings());
+$('calibrate').onclick=()=>{if(!state.loop){setStatus('Сначала запустите камеру или экран.');return;}stopSpeech(false);cal={samples:[]};$('applyCal').disabled=true;$('calInfo').textContent='Калибровка: 0/5. Включите имена персонажей в игре.';};
+$('cancelCal').onclick=()=>{cal=null;$('applyCal').disabled=true;$('calInfo').textContent='Калибровка отменена.';};
+$('applyCal').onclick=()=>{if(!cal||cal.samples.length<5)return;const a=cal.samples;const x=clamp(Math.min(...a.map(v=>v.x0))-.05,0,.95),y=clamp(Math.min(...a.map(v=>v.y0))-.025,0,.95);rect={x,y,w:Math.min(1-x,Math.max(.15,Math.max(...a.map(v=>v.x1))+.05-x)),h:Math.min(1-y,Math.max(.08,Math.max(...a.map(v=>v.y1))+.025-y))};renderRect();saveRect();cal=null;centers=[];$('applyCal').disabled=true;$('calInfo').textContent='Область сохранена. При необходимости расширьте рамку вручную.';};
+$('dim').onclick=()=>{document.body.classList.toggle('dim');$('dim').textContent=document.body.classList.contains('dim')?'Вернуть яркость':'Затемнить экран';};
 loadSettings();
 })();
 </script>
