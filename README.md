@@ -1,1 +1,1 @@
-# Live_Reader
+Live Reader 3.1 experimental. PaddleOCR recognition model bundled; line segmentation is heuristic. ONNX Runtime Web loads from jsDelivr. Auto falls back to Tesseract on error. Test on iPhone required.

@@ -33,7 +33,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
 <body>
 <main>
 <header class="top">
- <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.0.6</div></div></div>
+ <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.1.0</div></div></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 
@@ -124,7 +124,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
    </select>
   </div>
   <div>
-   <label for="ocrLang">Язык OCR</label>
+   <label for="ocrEngine">Движок OCR</label><select id="ocrEngine"><option value="auto">Авто (PaddleOCR с резервом)</option><option value="paddle">PaddleOCR (тест)</option><option value="tesseract">Tesseract</option></select><label for="ocrLang">Язык OCR</label>
    <select id="ocrLang">
     <option value="rus" selected>Только русский</option>
     <option value="rus+eng">Русский + английский</option>
@@ -182,7 +182,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
 </div>
 </section>
 
-<div class="foot">Live Reader 3.0.6 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
+<div class="foot">Live Reader 3.1.0 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
 </main>
 <canvas id="workCanvas" hidden></canvas>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
@@ -214,8 +214,8 @@ const extraIds=['instant','repeatGap','ignoreCaps','smartRate','minLetters','min
 const metrics={scans:0,rejected:0,duplicates:0,accepted:0,ms:0};
 let cal=null, centers=[], speechEpoch=0;
 const speechQueue=[]; let lastArrival=0, cadence=3500;
-function pruneQueue(now){while(speechQueue.length && now-speechQueue[0].at>6500)speechQueue.shift();}
-function enqueueSpeech(raw,now){pruneQueue(now);speechQueue.push({raw,at:now});while(speechQueue.length>3)speechQueue.shift();}
+function pruneQueue(now){while(speechQueue.length && now-speechQueue[0].at>12000){speechQueue.shift();metrics.dropped=(metrics.dropped||0)+1;}}
+function enqueueSpeech(raw,now){pruneQueue(now);speechQueue.push({raw,at:now});while(speechQueue.length>6){speechQueue.shift();metrics.dropped=(metrics.dropped||0)+1;}}
 function drainSpeech(){pruneQueue(Date.now());if(state.loop && $("autoSpeak").checked && speechQueue.length) playLine(speechQueue.shift().raw);else speechQueue.length=0;}
 const defaults={x:.05,y:.68,w:.90,h:.25};
 let rect={...defaults};
@@ -245,6 +245,7 @@ function loadSettings(){
   if(s.keepHistory!=null)$('keepHistory').checked=!!s.keepHistory;
   if(s.interval)$('interval').value=s.interval;
   if(s.confidence)$('confidence').value=s.confidence;
+  if(s.ocrEngine)$('ocrEngine').value=s.ocrEngine;
   if(s.ocrLang)$('ocrLang').value=s.ocrLang;
   if(s.voiceRate){
    $('voiceRate').value=s.voiceRate;
@@ -266,7 +267,7 @@ function saveSettings(){
    keepHistory:$('keepHistory').checked,
    interval:$('interval').value,
    confidence:$('confidence').value,
-   ocrLang:$('ocrLang').value,
+   ocrEngine:$('ocrEngine').value,ocrLang:$('ocrLang').value,
    voiceRate:$('voiceRate').value,
    history:$('keepHistory').checked?state.history:[],
    speakers:state.speakers,
@@ -761,9 +762,20 @@ function sameCore(a,b){
  }
  return false;
 }
-function recentDuplicate(text,now){
- // Only the immediately preceding visible subtitle is a duplicate.
+function coreMatch(a,b){
+ const x=normKey(a).split(' '), y=normKey(b).split(' ');
+ if(!x[0]||!y[0])return false;
+ const short=x.length<=y.length?x:y, long=x.length<=y.length?y:x;
+ for(let n=short.length;n>=Math.max(2,short.length-2);n--){
+  for(let i=0;i+n<=short.length;i++)for(let j=0;j+n<=long.length;j++){
+   const u=short.slice(i,i+n).join(''),v=long.slice(j,j+n).join('');
+   if(u.length>=9 && n>=Math.ceil(Math.max(x.length,y.length)*.55) && levenshtein(u,v)<=Math.floor(u.length*.12))return true;
+  }
+ }
  return false;
+}
+function recentDuplicate(text,now){
+ return state.recentTexts.some(r=>now-r.at<3500 && (normKey(r.text)===normKey(text)||coreMatch(r.text,text)));
 }
 function cleanEdges(text){
  // Remove isolated OCR junk before a capitalized sentence, preserving normal conjunctions.
@@ -793,7 +805,7 @@ function relation(oldText,newText){
  if(Math.min(a.length,b.length)>=5&&Math.abs(a.length-b.length)<=1&&levenshtein(a,b)<=1)return 'same';
  if(b.startsWith(a+' '))return 'extension';
  if(a.startsWith(b+' ')||a.endsWith(' '+b)||a.includes(' '+b+' '))return 'fragment';
- if(similarText(a,b)||sameCore(oldText,newText))return 'same';
+ if(similarText(a,b)||sameCore(oldText,newText)||coreMatch(oldText,newText))return 'same';
  return 'new';
 }
 function extensionTail(oldText,newText){
@@ -841,14 +853,25 @@ function getOcrLangs(){
  return ['rus'];
 }
 
+async function makePaddle(){
+ const w=new Worker('./paddle-worker.js');let seq=0;const pending=new Map();let dead=false;
+ function fail(e){dead=true;for(const p of pending.values()){clearTimeout(p.timer);p.reject(e);}pending.clear();w.terminate();}
+ w.onerror=e=>fail(Error(e.message||'Paddle worker error'));
+ w.onmessage=({data:m})=>{const p=pending.get(m.id);if(!p)return;pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(m.error)):p.resolve(m);};
+ function call(m,transfer=[]){return new Promise((resolve,reject)=>{if(dead)return reject(Error('Paddle stopped'));const id=++seq;const timer=setTimeout(()=>fail(Error('Paddle timeout')),m.init?90000:15000);pending.set(id,{resolve,reject,timer});w.postMessage({...m,id},transfer);});}
+ try{await call({init:true});}catch(e){fail(e);throw e;}
+ return {recognize(c){const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return call({pixels,w:c.width,h:c.height},[pixels.buffer]);},terminate(){fail(Error('Stopped'));}};
+}
 async function ensureWorker(forceReload=false){
  const langs=getOcrLangs();
- const key=langs.join('+');
+ const mode=$('ocrEngine').value;const key=mode+':'+langs.join('+');
  if(state.worker && state.workerLangKey===key && !forceReload)return;
  if(state.worker){
   try{await state.worker.terminate();}catch{}
   state.worker=null;
  }
+ if(mode!=='tesseract'){try{setStatus('Загружаю PaddleOCR…');progress(true);state.worker=await makePaddle();state.workerLangKey=key;state.activeEngine='PaddleOCR';progress(false);return;}catch(e){progress(false);if(mode==='paddle')throw e;setStatus('Paddle недоступен, резерв Tesseract');}}
+ state.activeEngine='Tesseract';
  if(!window.Tesseract)throw new Error('OCR библиотека не загрузилась. Проверь интернет.');
  const label=langs.join(' + ');
  setStatus('Загружаю OCR-модель ('+label+')…');progress(true);
@@ -860,7 +883,7 @@ async function ensureWorker(forceReload=false){
   }
  });
  await state.worker.setParameters({
-  tessedit_pageseg_mode:Tesseract.PSM.SINGLE_BLOCK,
+  tessedit_pageseg_mode:Tesseract.PSM.SPARSE_TEXT,
   preserve_interword_spaces:'1',
   // Limit alphabet to dialogue characters — less confusion, slightly faster
   tessedit_char_whitelist:'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюяABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?;:—–-…«»()[]'
@@ -870,6 +893,7 @@ async function ensureWorker(forceReload=false){
 }
 
 // Recreate worker when user changes OCR language (if camera already running)
+$('ocrEngine').addEventListener('change',()=>{$('ocrLang').dispatchEvent(new Event('change'));});
 $('ocrLang').addEventListener('change',async()=>{
  saveSettings();
  if(!state.loop)return;
@@ -910,12 +934,12 @@ async function scanOnce(){
  state.busy=true; const t0=performance.now(), stream=state.stream;
  try{
   drawCrop();
-  const {data}=await state.worker.recognize(canvas);
+  let result;try{result=await state.worker.recognize(canvas);}catch(e){if(state.activeEngine!=='PaddleOCR'||$('ocrEngine').value!=='auto')throw e;$('ocrEngine').value='tesseract';saveSettings();await ensureWorker(true);result=await state.worker.recognize(canvas);}const {data}=result;
   if(!state.loop||state.paused||state.stream!==stream)return;
   const text=cleanEdges(cleanText(data.text)), now=Date.now(), letters=text.match(/\p{L}/gu)||[];
   const conf=Number(data.confidence)||0;
   metrics.scans++;metrics.ms=Math.round(performance.now()-t0);
-  $('diagnostics').textContent=`Текст: ${text.slice(0,160)||'—'} · OCR ${metrics.ms} мс · ${Math.round(conf)}% · кадров ${metrics.scans} · принято ${metrics.accepted} · шум ${metrics.rejected} · повторы ${metrics.duplicates}`;
+  $('diagnostics').textContent=`${state.activeEngine} · Текст: ${text.slice(0,160)||'—'} · OCR ${metrics.ms} мс · ${Math.round(conf)}% · кадров ${metrics.scans} · принято ${metrics.accepted} · шум ${metrics.rejected} · повторы ${metrics.duplicates} · очередь ${speechQueue.length} · пропущено очередью ${metrics.dropped||0}`;
   const named=parseSpeaker(text).name;
   const lines=(data.lines||[]).filter(l=>l.bbox&&l.confidence>=60);
   const bounds=lines.length?{x0:Math.min(...lines.map(l=>l.bbox.x0))/canvas.width,x1:Math.max(...lines.map(l=>l.bbox.x1))/canvas.width,y0:Math.min(...lines.map(l=>l.bbox.y0))/canvas.height,y1:Math.max(...lines.map(l=>l.bbox.y1))/canvas.height}:null;
@@ -926,7 +950,7 @@ async function scanOnce(){
   }
   const offCenter=$('adaptiveCenter').checked&&!named&&center!==null&&centers.length>=9&&Math.abs(center-[...centers].sort((a,b)=>a-b)[Math.floor(centers.length/2)])>.28;
   const caps=letters.length>=4 && text===text.toUpperCase() && !parseSpeaker(text).name && /^(ВЗЯТЬ|ОТКРЫТЬ|НАЖМИТЕ|ПРОПУСТИТЬ|ПРОДОЛЖИТЬ|TAKE|OPEN|PRESS|SKIP)(?:\s|$)/iu.test(text);
-  const valid=looksLikeSubtitle(text)&&conf>=Number($('minConf').value||45)&&!offCenter&&!($('ignoreCaps').checked&&caps);
+  const valid=looksLikeSubtitle(text)&&!/(?:^|\s)сезоны и серии(?:\s|$)/iu.test(text)&&conf>=Number($('minConf').value||45)&&!offCenter&&!($('ignoreCaps').checked&&caps);
   if(!valid){
    metrics.rejected++;
    state.candidate='';state.candidateCount=0;state.candidateBest='';
@@ -941,7 +965,7 @@ async function scanOnce(){
   if(rel==='same'||rel==='fragment'||(rel!=='extension'&&recentDuplicate(text,now))){metrics.duplicates++;state.candidate='';state.candidateCount=0;return;}
   if(state.candidate&&(similarText(text,state.candidate)||sameCore(text,state.candidate))){state.candidateCount++;if(conf>=state.candidateConf){state.candidateBest=text;state.candidateConf=conf;}}
   else{state.candidate=text;state.candidateBest=text;state.candidateCount=1;state.candidateConf=conf;}
-  const need=conf>=Number($('instant').value||78)&&(letters.length>=Number($('minLetters').value||8)||conf>=88)?1:(conf>=65&&letters.length>=5?1:Math.max(2,Number($('confidence').value)||1));
+  const need=conf>=Number($('instant').value||78)&&(letters.length>=Number($('minLetters').value||8)||conf>=88)?1:(conf>=65&&letters.length>=2?1:Math.max(2,Number($('confidence').value)||1));
   if(state.candidateCount<need){setStatus('Проверка '+state.candidateCount+'/'+need+' · '+Math.round(conf)+'%');return;}
   const line=state.candidateBest;
   const finalRel=relation(state.stableText,line);
@@ -956,7 +980,7 @@ async function scanOnce(){
 async function scanLoop(){
  if(!state.loop)return;const stream=state.stream,t=performance.now();await scanOnce();
  if(!state.loop||state.stream!==stream)return;
- state.scanTimer=setTimeout(scanLoop,Math.max(60,Number($('interval').value||700)-(performance.now()-t)));
+ state.scanTimer=setTimeout(scanLoop,Math.max(0,Number($('interval').value||700)-(performance.now()-t)));
 }
 
 async function requestWakeLock(){
