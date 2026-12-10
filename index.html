@@ -33,7 +33,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
 <body>
 <main>
 <header class="top">
- <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.1.0</div></div></div>
+ <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.2.0</div></div></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 
@@ -162,7 +162,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
  <div class="switchline"><span>Разные голоса / тембр по имени</span><input type="checkbox" id="useSpeakers" checked></div>
  <div class="switchline"><span>Не произносить имя вслух</span><input type="checkbox" id="skipName" checked></div>
  <div class="switchline"><span>Не перебивать: ждать конца фразы</span><input type="checkbox" id="waitSpeech" checked></div>
- <div id="speakerList" class="history" style="max-height:200px;margin-top:8px"><div class="empty">Пока нет персонажей. Появятся из субтитров «Имя: текст».</div></div>
+ <button class="secondary" id="gtaVoices">Добавить Джейсона и Люсию (GTA VI)</button><div class="grid2" style="margin-top:8px"><input id="newSpeaker" placeholder="Имя персонажа"><button class="secondary" id="addSpeaker">Добавить</button></div><div id="speakerList" class="history" style="max-height:200px;margin-top:8px"><div class="empty">Пока нет персонажей. Появятся из субтитров «Имя: текст».</div></div>
  <div class="grid2" style="margin-top:8px">
   <button class="secondary" id="resetSpeakers">Сбросить персонажей</button>
   <button class="secondary" id="replayLast">↻ Повторить последнюю</button>
@@ -182,7 +182,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
 </div>
 </section>
 
-<div class="foot">Live Reader 3.1.0 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
+<div class="foot">Live Reader 3.2.0 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
 </main>
 <canvas id="workCanvas" hidden></canvas>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
@@ -319,14 +319,24 @@ function loadVoices(){
  if(old)sel.value=old;
  renderSpeakers();
 }
-if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,0);}
 
 
 // ——— Speakers / character voices ———
+function speakerKey(name){
+ const k=String(name).toLowerCase().trim().replace(/ё/g,'е');
+ if(/^(jason|джейсон|джейзен|jason duval|джейсон дюваль)$/.test(k))return 'джейсон';
+ if(/^(lucia|люсия|лусия|луция|lucia caminos|люсия каминос|лусия каминос)$/.test(k))return 'люсия';
+ return k;
+}
 function parseSpeaker(text){
   // "Люсия: привет", "Lucia — hello", "ДЖЕКСОН:"
   const m=String(text||'').match(/^\s*([\p{L}][\p{L}\p{N}'’\-]{0,28})\s*[:—–-]\s*(.+)$/u);
-  if(!m)return {name:null, line:String(text||'').trim()};
+  if(!m){
+   const known=String(text||'').match(/^\s*(Jason|Lucia|Джейсон|Люсия|Лусия|Луция)\s+(.+)$/iu);
+   if(known)return {name:known[1],line:known[2].trim()};
+   return {name:null, line:String(text||'').trim()};
+  }
   const name=m[1].trim();
   const line=m[2].trim();
   if(name.length<2||line.length<1)return {name:null, line:String(text||'').trim()};
@@ -345,16 +355,18 @@ const TIMBRE_PRESETS=[
 ];
 
 function ensureSpeaker(name){
-  const key=name.toLowerCase();
+  const key=speakerKey(name);
   if(state.speakers[key])return state.speakers[key];
   const idx=state.speakerOrder.length;
-  const preset=TIMBRE_PRESETS[idx % TIMBRE_PRESETS.length];
+  const presetIndex=key==='джейсон'?6:key==='люсия'?5:idx % TIMBRE_PRESETS.length;
+  const preset=TIMBRE_PRESETS[presetIndex];
   const conf={
-    display:name,
+    display:key==='джейсон'?'Джейсон':key==='люсия'?'Люсия':name,
+    voiceURI:state.voices.length>1?state.voices[idx % state.voices.length].voiceURI:null,
     voiceIndex: state.voices.length>1 ? (idx % state.voices.length) : -1,
     pitch: preset.pitch,
     rateMul: preset.rateMul,
-    timbre: idx % TIMBRE_PRESETS.length
+    timbre: presetIndex
   };
   state.speakers[key]=conf;
   state.speakerOrder.push(key);
@@ -423,16 +435,22 @@ function renderSpeakers(){
       const o=document.createElement('option');
       o.value=String(i);
       o.textContent=v.name+' · '+v.lang;
-      if(Number(conf.voiceIndex)===i)o.selected=true;
+      if(conf.voiceURI ? conf.voiceURI===v.voiceURI : Number(conf.voiceIndex)===i)o.selected=true;
       voiceSel.append(o);
     });
-    voiceSel.onchange=()=>{conf.voiceIndex=Number(voiceSel.value);saveSettings();};
+    voiceSel.onchange=()=>{conf.voiceIndex=Number(voiceSel.value);conf.voiceURI=state.voices[conf.voiceIndex]?.voiceURI||null;saveSettings();};
 
-    wrap.append(top, timbreSel, voiceSel);
+    const sliders=document.createElement('div');
+    for(const [field,label,min,max] of [['pitch','Высота',0.65,1.4],['rateMul','Темп',0.8,1.2]]){
+      const l=document.createElement('label'), r=document.createElement('input');r.type='range';r.min=min;r.max=max;r.step=.05;r.value=conf[field]||1;l.textContent=label+' '+Number(r.value).toFixed(2);r.oninput=()=>{conf[field]=Number(r.value);l.textContent=label+' '+Number(r.value).toFixed(2);saveSettings();};sliders.append(l,r);
+    }
+    wrap.append(top, timbreSel, voiceSel,sliders);
     el.append(wrap);
   });
 }
 
+$('gtaVoices').onclick=()=>{ensureSpeaker('Джейсон');ensureSpeaker('Люсия');};
+$('addSpeaker').onclick=()=>{const n=$('newSpeaker').value.trim();if(n){ensureSpeaker(n);$('newSpeaker').value='';}};
 if($('resetSpeakers')){
   $('resetSpeakers').onclick=()=>{
     state.speakers={};state.speakerOrder=[];
@@ -511,8 +529,9 @@ function doSpeak(text,forceUser=false,speakerConf=null){
  u.rate=Math.min($("smartRate").checked&&!forceUser?1.65:2,baseRate*adaptive*(speakerConf?.rateMul||1));
  u.pitch=speakerConf && speakerConf.pitch ? speakerConf.pitch : 1;
  u.volume=Number(($('voiceVol')&&$('voiceVol').value)||1);
- if(speakerConf && Number(speakerConf.voiceIndex)>=0 && state.voices[speakerConf.voiceIndex]){
-  u.voice=state.voices[speakerConf.voiceIndex];
+ const assigned=speakerConf && (speakerConf.voiceURI ? state.voices.find(v=>v.voiceURI===speakerConf.voiceURI) : state.voices[speakerConf.voiceIndex]);
+ if(assigned){
+  u.voice=assigned;
  }else{
   const ix=$('voiceSelect').value;
   if(ix!==''&&state.voices[Number(ix)])u.voice=state.voices[Number(ix)];
