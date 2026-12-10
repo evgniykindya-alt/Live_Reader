@@ -33,7 +33,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
 <body>
 <main>
 <header class="top">
- <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.2.0</div></div></div>
+ <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.3.1</div></div></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 
@@ -62,7 +62,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
   <button class="secondary" id="copyText">📋 Копировать текст</button>
   <span></span>
  </div>
- <div class="grid2"><button id="calibrate">Калибровка</button><button id="dim">Затемнить экран</button></div><div class="calibration" id="calInfo">Калибровка: наведите рамку на диалоги, затем соберите 5 реплик с именами или без них.</div><div class="grid2"><button id="applyCal" disabled>Применить область</button><button id="cancelCal">Отмена калибровки</button></div><div class="mini" id="diagnostics" aria-live="off"></div><div class="progress" id="progress"><i></i></div>
+ <div class="grid2"><button id="calibrate">Калибровка</button><button id="dim">Затемнить экран</button></div><div class="calibration" id="calInfo">Калибровка: наведите рамку на диалоги, затем соберите 5 реплик с именами или без них.</div><div class="grid2"><button id="applyCal" disabled>Применить область</button><button id="cancelCal">Отмена калибровки</button></div><label class="switchline">Smart OCR: буфер кадров <input type="checkbox" id="smartFrames" checked></label><button class="secondary" id="exportDiag">Экспорт диагностики</button><div class="mini" id="diagnostics" aria-live="off"></div><div class="progress" id="progress"><i></i></div>
  <div class="status" id="status">HTTPS обязателен. ПК: Chrome/Edge → «Экран» → окно Remote Play. Первый запуск скачает модель OCR.</div>
  <div class="note" id="pcNote" style="display:none;margin-top:10px"><b>ПК + PS Remote Play:</b> 1) Открой Remote Play и зайди в игру. 2) Нажми «Экран (PC)». 3) В списке выбери <b>окно</b> «PS Remote Play» (не весь экран). 4) Подгони зелёную рамку только на строки субтитров. Картинка стабильная — OCR быстрее и чище, чем с камеры.</div>
 </div>
@@ -162,7 +162,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
  <div class="switchline"><span>Разные голоса / тембр по имени</span><input type="checkbox" id="useSpeakers" checked></div>
  <div class="switchline"><span>Не произносить имя вслух</span><input type="checkbox" id="skipName" checked></div>
  <div class="switchline"><span>Не перебивать: ждать конца фразы</span><input type="checkbox" id="waitSpeech" checked></div>
- <button class="secondary" id="gtaVoices">Добавить Джейсона и Люсию (GTA VI)</button><div class="grid2" style="margin-top:8px"><input id="newSpeaker" placeholder="Имя персонажа"><button class="secondary" id="addSpeaker">Добавить</button></div><div id="speakerList" class="history" style="max-height:200px;margin-top:8px"><div class="empty">Пока нет персонажей. Появятся из субтитров «Имя: текст».</div></div>
+ <div class="grid2"><select id="gameProfile"></select><button class="secondary" id="addGame">+ Игра</button></div><div class="grid2"><button class="secondary" id="renameGame">Переименовать игру</button><button class="secondary" id="deleteGame">Удалить игру</button></div><button class="secondary" id="gtaVoices">Добавить Джейсона и Люсию (GTA VI)</button><div class="grid2" style="margin-top:8px"><input id="newSpeaker" placeholder="Имя персонажа"><button class="secondary" id="addSpeaker">Добавить</button></div><div id="speakerList" class="history" style="max-height:480px;margin-top:8px"><div class="empty">Пока нет персонажей. Появятся из субтитров «Имя: текст».</div></div>
  <div class="grid2" style="margin-top:8px">
   <button class="secondary" id="resetSpeakers">Сбросить персонажей</button>
   <button class="secondary" id="replayLast">↻ Повторить последнюю</button>
@@ -182,7 +182,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
 </div>
 </section>
 
-<div class="foot">Live Reader 3.2.0 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
+<div class="foot">Live Reader 3.3.1 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
 </main>
 <canvas id="workCanvas" hidden></canvas>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
@@ -207,10 +207,12 @@ const state={
  speechUnlocked:false, scanTimer:null,
  wakeLock:null, pendingText:'', speaking:false, paused:false,
  speakers:{}, // name -> {voiceIndex, pitch, rate}
- speakerOrder:[]
+ speakerOrder:[], gameProfiles:{}, activeGame:"Основной"
 };
 
-const extraIds=['instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter'];
+const extraIds=['instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter','smartFrames'];
+const frameQueue=[], journal=[]; let frameTimer=null,lastSample=null,activeFrame=null;
+function logOCR(reason,text='',conf=0){journal.push({time:new Date().toISOString(),reason,text,conf,engine:state.activeEngine,ocrMs:metrics.ms,queue:speechQueue.length});if(journal.length>500)journal.shift();}
 const metrics={scans:0,rejected:0,duplicates:0,accepted:0,ms:0};
 let cal=null, centers=[], speechEpoch=0;
 const speechQueue=[]; let lastArrival=0, cadence=3500;
@@ -257,7 +259,9 @@ function loadSettings(){
   if(s.useSpeakers!=null)$('useSpeakers').checked=!!s.useSpeakers;
   if(s.skipName!=null)$('skipName').checked=!!s.skipName;
   if(s.waitSpeech!=null&&$('waitSpeech'))$('waitSpeech').checked=!!s.waitSpeech;
-  renderSpeakers();
+  if(s.gameProfiles && typeof s.gameProfiles==='object')state.gameProfiles=s.gameProfiles;
+  state.activeGame=s.activeGame||"Основной";
+  renderGames();renderSpeakers();
  }catch{}
 }
 function saveSettings(){
@@ -270,6 +274,7 @@ function saveSettings(){
    ocrEngine:$('ocrEngine').value,ocrLang:$('ocrLang').value,
    voiceRate:$('voiceRate').value,
    history:$('keepHistory').checked?state.history:[],
+   gameProfiles:{...state.gameProfiles,[state.activeGame]:{speakers:state.speakers,order:state.speakerOrder}}, activeGame:state.activeGame,
    speakers:state.speakers,
    speakerOrder:state.speakerOrder,
    useSpeakers:$('useSpeakers').checked,
@@ -325,22 +330,21 @@ if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=loadVoices;setTim
 // ——— Speakers / character voices ———
 function speakerKey(name){
  const k=String(name).toLowerCase().trim().replace(/ё/g,'е');
+ for(const key of state.speakerOrder){const c=state.speakers[key];if(c && [c.display,...(c.aliases||[])].some(a=>String(a).toLowerCase().trim().replace(/ё/g,'е')===k))return key;}
+ const latin=k.replace(/[аосенрхі]/g,c=>({'а':'a','о':'o','с':'c','е':'e','н':'n','р':'p','х':'x','і':'i'})[c]).replace(/0/g,'o').replace(/1/g,'i');
+ if(latin==='jason')return 'джейсон';if(latin==='lucia')return 'люсия';
  if(/^(jason|джейсон|джейзен|jason duval|джейсон дюваль)$/.test(k))return 'джейсон';
  if(/^(lucia|люсия|лусия|луция|lucia caminos|люсия каминос|лусия каминос)$/.test(k))return 'люсия';
  return k;
 }
 function parseSpeaker(text){
   // "Люсия: привет", "Lucia — hello", "ДЖЕКСОН:"
-  const m=String(text||'').match(/^\s*([\p{L}][\p{L}\p{N}'’\-]{0,28})\s*[:—–-]\s*(.+)$/u);
-  if(!m){
-   const known=String(text||'').match(/^\s*(Jason|Lucia|Джейсон|Люсия|Лусия|Луция)\s+(.+)$/iu);
-   if(known)return {name:known[1],line:known[2].trim()};
-   return {name:null, line:String(text||'').trim()};
-  }
-  const name=m[1].trim();
-  const line=m[2].trim();
-  if(name.length<2||line.length<1)return {name:null, line:String(text||'').trim()};
-  return {name, line};
+  const raw=String(text||'').trim();
+  const names=state.speakerOrder.flatMap(k=>{const c=state.speakers[k];return c?[c.display,...(c.aliases||[])]:[];}).filter(Boolean).sort((a,b)=>b.length-a.length);
+  for(const n of names){const prefix=raw.slice(0,n.length);if(prefix.toLowerCase().replace(/ё/g,'е')!==n.toLowerCase().replace(/ё/g,'е'))continue;const tail=raw.slice(n.length);if(!/^[\s:—–-]/u.test(tail))continue;const line=tail.replace(/^\s*[:—–-]?\s*/u,'');if(line)return {name:n,line};}
+  const m=raw.match(/^([\p{L}][\p{L}\p{N}'’\-]*(?:[ \t]+[\p{L}][\p{L}'’\-]*){0,2})\s*[:—–]\s*(.+)$/u);
+  if(m && m[1].length<=40)return {name:m[1],line:m[2].trim()};
+  return {name:null,line:raw};
 }
 
 // Noticeable pitch steps so characters differ even with one iOS voice (Milena)
@@ -356,12 +360,14 @@ const TIMBRE_PRESETS=[
 
 function ensureSpeaker(name){
   const key=speakerKey(name);
-  if(state.speakers[key])return state.speakers[key];
+  if(Object.hasOwn(state.speakers,key))return state.speakers[key];
+  if(['__proto__','constructor','prototype'].includes(key))return null;
   const idx=state.speakerOrder.length;
   const presetIndex=key==='джейсон'?6:key==='люсия'?5:idx % TIMBRE_PRESETS.length;
   const preset=TIMBRE_PRESETS[presetIndex];
   const conf={
     display:key==='джейсон'?'Джейсон':key==='люсия'?'Люсия':name,
+    aliases:key==='джейсон'?['Jason','Джейсон Дюваль','Jason Duval']:key==='люсия'?['Lucia','Лусия','Луция','Люсия Каминос','Lucia Caminos']:[],
     voiceURI:state.voices.length>1?state.voices[idx % state.voices.length].voiceURI:null,
     voiceIndex: state.voices.length>1 ? (idx % state.voices.length) : -1,
     pitch: preset.pitch,
@@ -444,11 +450,20 @@ function renderSpeakers(){
     for(const [field,label,min,max] of [['pitch','Высота',0.65,1.4],['rateMul','Темп',0.8,1.2]]){
       const l=document.createElement('label'), r=document.createElement('input');r.type='range';r.min=min;r.max=max;r.step=.05;r.value=conf[field]||1;l.textContent=label+' '+Number(r.value).toFixed(2);r.oninput=()=>{conf[field]=Number(r.value);l.textContent=label+' '+Number(r.value).toFixed(2);saveSettings();};sliders.append(l,r);
     }
-    wrap.append(top, timbreSel, voiceSel,sliders);
+    const edit=document.createElement('button');edit.className='secondary';edit.textContent='Изменить имя / варианты';edit.onclick=()=>{const n=prompt('Имя персонажа',conf.display);if(n===null||!n.trim())return;const other=speakerKey(n);if(other!==key&&state.speakers[other]){alert('Имя уже используется');return;}const a=prompt('Другие варианты имени через запятую',(conf.aliases||[]).join(', '));if(a===null)return;conf.display=n.trim();conf.aliases=a.split(',').map(x=>x.trim()).filter(Boolean);saveSettings();renderSpeakers();};
+    const del=document.createElement('button');del.className='secondary';del.textContent='Удалить';del.onclick=()=>{if(!confirm('Удалить '+conf.display+'?'))return;delete state.speakers[key];state.speakerOrder=state.speakerOrder.filter(k=>k!==key);saveSettings();renderSpeakers();};
+    wrap.append(top, edit,del,timbreSel, voiceSel,sliders);
     el.append(wrap);
   });
 }
 
+function storeGame(){state.gameProfiles[state.activeGame]={speakers:state.speakers,order:state.speakerOrder};}
+function renderGames(){const el=$('gameProfile');el.replaceChildren();for(const n of new Set([...Object.keys(state.gameProfiles),state.activeGame])){const o=document.createElement('option');o.value=n;o.textContent=n;el.append(o);}el.value=state.activeGame;}
+function switchGame(n){storeGame();state.activeGame=n;const p=state.gameProfiles[n]||{speakers:{},order:[]};state.speakers=p.speakers;state.speakerOrder=p.order;storeGame();saveSettings();renderGames();renderSpeakers();}
+$('gameProfile').onchange=()=>switchGame($('gameProfile').value);
+$('addGame').onclick=()=>{const n=prompt('Название игры')?.trim();if(n&&!['__proto__','constructor','prototype'].includes(n))switchGame(n);};
+$('renameGame').onclick=()=>{const n=prompt('Название игры',state.activeGame)?.trim();if(!n||n===state.activeGame||Object.hasOwn(state.gameProfiles,n)||['__proto__','constructor','prototype'].includes(n))return;delete state.gameProfiles[state.activeGame];state.activeGame=n;storeGame();saveSettings();renderGames();};
+$('deleteGame').onclick=()=>{if(!confirm('Удалить профиль игры и её персонажей?'))return;delete state.gameProfiles[state.activeGame];state.activeGame=Object.keys(state.gameProfiles)[0]||'Основной';const p=state.gameProfiles[state.activeGame]||{speakers:{},order:[]};state.speakers=p.speakers;state.speakerOrder=p.order;saveSettings();renderGames();renderSpeakers();};
 $('gtaVoices').onclick=()=>{ensureSpeaker('Джейсон');ensureSpeaker('Люсия');};
 $('addSpeaker').onclick=()=>{const n=$('newSpeaker').value.trim();if(n){ensureSpeaker(n);$('newSpeaker').value='';}};
 if($('resetSpeakers')){
@@ -841,7 +856,7 @@ function showAndSpeak(text, spoken=text){
   renderHistory();
   saveSettings();
  }
- if(spoken)speakRecognized(spoken);
+ if(spoken){const name=parseSpeaker(text).name;speakRecognized(spoken!==text&&name&&!parseSpeaker(spoken).name?name+': '+spoken:spoken);}
 }
 function renderHistory(){
  const el=$('history');el.innerHTML='';
@@ -924,7 +939,8 @@ $('ocrLang').addEventListener('change',async()=>{
  }catch(e){setStatus('Не удалось сменить язык OCR: '+(e.message||e),'error');}
 });
 
-function drawCrop(){
+const windowCrop=canvas;
+function drawCrop(canvas=windowCrop,ctx=canvas.getContext('2d',{willReadFrequently:true})){
  const vw=video.videoWidth,vh=video.videoHeight;
  if(!vw||!vh)return 0;
  const sx=Math.round(rect.x*vw),sy=Math.round(rect.y*vh);
@@ -948,17 +964,45 @@ function drawCrop(){
  return sig;
 }
 
+
+const sampleCanvas=document.createElement('canvas');
+function frameSignature(c){
+ const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height;
+ const bins=new Float32Array(24*8);let edges=0;
+ for(let y=1;y<h-1;y+=2)for(let x=1;x<w-1;x+=2){const i=(y*w+x)*4;if(d[i]>200&&(d[i-4]<100||d[i+4]<100)){bins[Math.min(7,Math.floor(y*8/h))*24+Math.min(23,Math.floor(x*24/w))]++;edges++;}}
+ return {bins,edges};
+}
+function frameDistance(a,b){if(!a||!b)return 1;let diff=0,total=0;for(let i=0;i<a.bins.length;i++){diff+=Math.abs(a.bins[i]-b.bins[i]);total+=Math.max(a.bins[i],b.bins[i]);}return diff/Math.max(1,total);}
+function sampleFrame(){
+ if(!state.loop||state.paused||!$('smartFrames').checked||state.activeEngine!=='PaddleOCR'||video.readyState<2)return;
+ drawCrop(sampleCanvas);const sig=frameSignature(sampleCanvas),now=Date.now();
+ const changed=frameDistance(sig,lastSample?.sig)>.30;
+ if(!changed&&lastSample&&now-lastSample.at<650)return;
+ const c=document.createElement('canvas');c.width=sampleCanvas.width;c.height=sampleCanvas.height;c.getContext('2d').drawImage(sampleCanvas,0,0);
+ const item={c,sig,at:now};lastSample=item;
+ const tail=frameQueue.at(-1);
+ if(tail&&frameDistance(tail.sig,sig)<.20){if(sig.edges>=tail.sig.edges*.9)frameQueue[frameQueue.length-1]=item;}
+ else frameQueue.push(item);
+ while(frameQueue.length>4){frameQueue.shift();metrics.frameDrops=(metrics.frameDrops||0)+1;logOCR('buffer overflow');}
+}
+function clearFrames(){frameQueue.length=0;lastSample=null;activeFrame=null;}
+
 async function scanOnce(){
  if(!state.loop||state.paused||state.busy||!state.worker||!state.stream||video.readyState<2)return;
  state.busy=true; const t0=performance.now(), stream=state.stream;
  try{
-  drawCrop();
+  activeFrame=null;
+  if($('smartFrames').checked&&state.activeEngine==='PaddleOCR'){
+   while(frameQueue.length&&Date.now()-frameQueue[0].at>2200){frameQueue.shift();metrics.frameDrops=(metrics.frameDrops||0)+1;logOCR('stale frame');}
+   activeFrame=frameQueue.shift()||null;
+  }
+  if(activeFrame){canvas.width=activeFrame.c.width;canvas.height=activeFrame.c.height;ctx.drawImage(activeFrame.c,0,0);}else drawCrop();
   let result;try{result=await state.worker.recognize(canvas);}catch(e){if(state.activeEngine!=='PaddleOCR'||$('ocrEngine').value!=='auto')throw e;$('ocrEngine').value='tesseract';saveSettings();await ensureWorker(true);result=await state.worker.recognize(canvas);}const {data}=result;
   if(!state.loop||state.paused||state.stream!==stream)return;
   const text=cleanEdges(cleanText(data.text)), now=Date.now(), letters=text.match(/\p{L}/gu)||[];
   const conf=Number(data.confidence)||0;
   metrics.scans++;metrics.ms=Math.round(performance.now()-t0);
-  $('diagnostics').textContent=`${state.activeEngine} · Текст: ${text.slice(0,160)||'—'} · OCR ${metrics.ms} мс · ${Math.round(conf)}% · кадров ${metrics.scans} · принято ${metrics.accepted} · шум ${metrics.rejected} · повторы ${metrics.duplicates} · очередь ${speechQueue.length} · пропущено очередью ${metrics.dropped||0}`;
+  $('diagnostics').textContent=`${state.activeEngine} · Текст: ${text.slice(0,160)||'—'} · OCR ${metrics.ms} мс · ${Math.round(conf)}% · кадров ${metrics.scans} · принято ${metrics.accepted} · шум ${metrics.rejected} · повторы ${metrics.duplicates} · очередь ${speechQueue.length} · пропущено очередью ${metrics.dropped||0} · буфер ${frameQueue.length} · потери кадров ${metrics.frameDrops||0}`;
   const named=parseSpeaker(text).name;
   const lines=(data.lines||[]).filter(l=>l.bbox&&l.confidence>=60);
   const bounds=lines.length?{x0:Math.min(...lines.map(l=>l.bbox.x0))/canvas.width,x1:Math.max(...lines.map(l=>l.bbox.x1))/canvas.width,y0:Math.min(...lines.map(l=>l.bbox.y0))/canvas.height,y1:Math.max(...lines.map(l=>l.bbox.y1))/canvas.height}:null;
@@ -971,7 +1015,7 @@ async function scanOnce(){
   const caps=letters.length>=4 && text===text.toUpperCase() && !parseSpeaker(text).name && /^(ВЗЯТЬ|ОТКРЫТЬ|НАЖМИТЕ|ПРОПУСТИТЬ|ПРОДОЛЖИТЬ|TAKE|OPEN|PRESS|SKIP)(?:\s|$)/iu.test(text);
   const valid=looksLikeSubtitle(text)&&!/(?:^|\s)сезоны и серии(?:\s|$)/iu.test(text)&&conf>=Number($('minConf').value||45)&&!offCenter&&!($('ignoreCaps').checked&&caps);
   if(!valid){
-   metrics.rejected++;
+   metrics.rejected++;logOCR("rejected",text,conf);
    state.candidate='';state.candidateCount=0;state.candidateBest='';
    // Only empty OCR frames count as disappearance; rejected noise is not proof.
    if(!letters.length){if(!state.absentSince)state.absentSince=now;state.blankFrames=(state.blankFrames||0)+1;}
@@ -981,25 +1025,25 @@ async function scanOnce(){
   if(state.absentSince && state.blankFrames>=2 && now-state.absentSince>=Number($('repeatGap').value||1.5)*1000){state.stableText='';state.lastSpoken='';state.recentTexts=[];}
   state.absentSince=0;state.blankFrames=0;
   const rel=relation(state.stableText,text);
-  if(rel==='same'||rel==='fragment'||(rel!=='extension'&&recentDuplicate(text,now))){metrics.duplicates++;state.candidate='';state.candidateCount=0;return;}
+  if(rel==='same'||rel==='fragment'||(rel!=='extension'&&recentDuplicate(text,now))){metrics.duplicates++;logOCR("duplicate",text,conf);state.candidate='';state.candidateCount=0;return;}
   if(state.candidate&&(similarText(text,state.candidate)||sameCore(text,state.candidate))){state.candidateCount++;if(conf>=state.candidateConf){state.candidateBest=text;state.candidateConf=conf;}}
   else{state.candidate=text;state.candidateBest=text;state.candidateCount=1;state.candidateConf=conf;}
   const need=conf>=Number($('instant').value||78)&&(letters.length>=Number($('minLetters').value||8)||conf>=88)?1:(conf>=65&&letters.length>=2?1:Math.max(2,Number($('confidence').value)||1));
-  if(state.candidateCount<need){setStatus('Проверка '+state.candidateCount+'/'+need+' · '+Math.round(conf)+'%');return;}
+  if(state.candidateCount<need){logOCR("confirmation",text,conf);setStatus('Проверка '+state.candidateCount+'/'+need+' · '+Math.round(conf)+'%');return;}
   const line=state.candidateBest;
   const finalRel=relation(state.stableText,line);
   const spoken=finalRel==='extension'?extensionTail(state.stableText,line):line;
-  if(finalRel==='same'||finalRel==='fragment'||(finalRel!=='extension'&&recentDuplicate(line,now))){metrics.duplicates++;state.candidate='';state.candidateCount=0;return;}
+  if(finalRel==='same'||finalRel==='fragment'||(finalRel!=='extension'&&recentDuplicate(line,now))){metrics.duplicates++;logOCR("duplicate",text,conf);state.candidate='';state.candidateCount=0;return;}
   state.recentTexts=state.recentTexts.filter(r=>now-r.at<12000).slice(-12);state.recentTexts.push({text:line,at:now});
   state.lastSpoken=line;state.lastSpokenAt=now;
-  state.candidate='';state.candidateCount=0;metrics.accepted++;if(center!==null&&conf>=75){centers.push(center);centers=centers.slice(-25);}showAndSpeak(line,spoken);
+  state.candidate='';state.candidateCount=0;metrics.accepted++;logOCR("accepted",line,conf);if(center!==null&&conf>=75){centers.push(center);centers=centers.slice(-25);}showAndSpeak(line,spoken);
   setStatus('OCR '+Math.round(conf)+'% · '+Math.round(performance.now()-t0)+' мс','ok');
  }catch(e){setStatus('Ошибка OCR: '+(e.message||e),'error');}finally{state.busy=false;}
 }
 async function scanLoop(){
  if(!state.loop)return;const stream=state.stream,t=performance.now();await scanOnce();
  if(!state.loop||state.stream!==stream)return;
- state.scanTimer=setTimeout(scanLoop,Math.max(0,Number($('interval').value||700)-(performance.now()-t)));
+ state.scanTimer=setTimeout(scanLoop,Math.max(0,(frameQueue.length?120:Number($('interval').value||700))-(performance.now()-t)));
 }
 
 async function requestWakeLock(){
@@ -1045,6 +1089,7 @@ async function beginFromStream(stream, mode){
       if(state.loop){setStatus('Захват экрана остановлен системой.','error');stopCapture();}
     });
   });
+  clearFrames();clearInterval(frameTimer);frameTimer=setInterval(sampleFrame,120);
   scanLoop();
 }
 
@@ -1094,7 +1139,7 @@ async function startScreen(){
 }
 
 function stopCapture(){
- state.loop=false;
+ state.loop=false;clearInterval(frameTimer);clearFrames();
  if(state.scanTimer)clearTimeout(state.scanTimer);
  state.scanTimer=null;
  if(state.stream){state.stream.getTracks().forEach(t=>t.stop());state.stream=null;}
@@ -1117,6 +1162,8 @@ function stopCapture(){
 // aliases for older handlers
 const stopCamera=stopCapture;
 
+$('exportDiag').onclick=()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify({metrics,events:journal},null,2)],{type:'application/json'}));a.href=url;a.download='live-reader-diagnostics.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('smartFrames').addEventListener('change',()=>{clearFrames();saveSettings();});
 $('start').onclick=startCamera;
 if($('startScreen'))$('startScreen').onclick=startScreen;
 $('stop').onclick=stopCapture;
