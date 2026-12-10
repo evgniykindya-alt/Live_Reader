@@ -33,7 +33,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
 <body>
 <main>
 <header class="top">
- <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.0.4</div></div></div>
+ <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.0.5</div></div></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 
@@ -182,7 +182,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
 </div>
 </section>
 
-<div class="foot">Live Reader 3.0.4 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
+<div class="foot">Live Reader 3.0.5 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
 </main>
 <canvas id="workCanvas" hidden></canvas>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
@@ -746,6 +746,27 @@ function similarText(a,b){
  return levenshtein(na,nb)<=maxDist;
 }
 
+// Match a stable contiguous phrase despite noisy OCR edges.
+function sameCore(a,b){
+ const pa=parseSpeaker(a),pb=parseSpeaker(b);
+ if(pa.name&&pb.name&&normKey(pa.name)!==normKey(pb.name))return false;
+ const x=normKey(pa.line).split(' '),y=normKey(pb.line).split(' ');
+ let best=0;
+ for(let i=0;i<x.length;i++)for(let j=0;j<y.length;j++){
+  let k=0,chars=0;
+  while(i+k<x.length&&j+k<y.length){
+   const u=x[i+k],v=y[j+k];
+   if(u!==v&&!(Math.min(u.length,v.length)>=5&&levenshtein(u,v)<=1))break;
+   chars+=Math.min(u.length,v.length);k++;
+   if(k>=3&&chars>=12)best=Math.max(best,chars);
+  }
+ }
+ const small=Math.min(x.join('').length,y.join('').length);
+ return best>=12&&best>=small*.68;
+}
+function recentDuplicate(text,now){
+ return state.recentTexts.some(r=>now-r.at<12000&&(similarText(r.text,text)||sameCore(r.text,text)));
+}
 /** Prefer longer / more complete candidate when similar */
 function betterText(a,b){
  if(!a)return b||'';
@@ -768,7 +789,7 @@ function relation(oldText,newText){
  if(a===b)return 'same';
  if(b.startsWith(a+' '))return 'extension';
  if(a.startsWith(b+' ')||a.endsWith(' '+b)||a.includes(' '+b+' '))return 'fragment';
- if(similarText(a,b))return 'same';
+ if(similarText(a,b)||sameCore(oldText,newText))return 'same';
  return 'new';
 }
 function extensionTail(oldText,newText){
@@ -906,14 +927,14 @@ async function scanOnce(){
    metrics.rejected++;
    state.candidate='';state.candidateCount=0;state.candidateBest='';
    // Only empty OCR frames count as disappearance; rejected noise is not proof.
-   if(!letters.length){if(!state.absentSince)state.absentSince=now;}
-   else state.absentSince=0;
+   if(!letters.length){if(!state.absentSince)state.absentSince=now;state.blankFrames=(state.blankFrames||0)+1;}
+   else {state.absentSince=0;state.blankFrames=0;}
    setStatus('Жду субтитры · '+Math.round(conf)+'%');return;
   }
-  if(state.absentSince && now-state.absentSince>=Number($('repeatGap').value||1.5)*1000){state.stableText='';state.lastSpoken='';}
-  state.absentSince=0;
+  if(state.absentSince && state.blankFrames>=2 && now-state.absentSince>=Number($('repeatGap').value||1.5)*1000){state.stableText='';state.lastSpoken='';state.recentTexts=[];}
+  state.absentSince=0;state.blankFrames=0;
   const rel=relation(state.stableText,text);
-  if(rel==='same'||rel==='fragment'){metrics.duplicates++;state.candidate='';state.candidateCount=0;return;}
+  if(rel==='same'||rel==='fragment'||(rel!=='extension'&&recentDuplicate(text,now))){metrics.duplicates++;state.candidate='';state.candidateCount=0;return;}
   if(state.candidate&&similarText(text,state.candidate)){state.candidateCount++;if(conf>=state.candidateConf){state.candidateBest=text;state.candidateConf=conf;}}
   else{state.candidate=text;state.candidateBest=text;state.candidateCount=1;state.candidateConf=conf;}
   const need=conf>=Number($('instant').value||78)&&(letters.length>=Number($('minLetters').value||8)||conf>=88)?1:Math.max(conf>=65?1:2,Number($('confidence').value)||1);
@@ -921,6 +942,8 @@ async function scanOnce(){
   const line=state.candidateBest;
   const finalRel=relation(state.stableText,line);
   const spoken=finalRel==='extension'?extensionTail(state.stableText,line):line;
+  if(finalRel==='same'||finalRel==='fragment'||(finalRel!=='extension'&&recentDuplicate(line,now))){metrics.duplicates++;state.candidate='';state.candidateCount=0;return;}
+  state.recentTexts=state.recentTexts.filter(r=>now-r.at<12000).slice(-12);state.recentTexts.push({text:line,at:now});
   state.lastSpoken=line;state.lastSpokenAt=now;
   state.candidate='';state.candidateCount=0;metrics.accepted++;if(center!==null&&conf>=75){centers.push(center);centers=centers.slice(-25);}showAndSpeak(line,spoken);
   setStatus('OCR '+Math.round(conf)+'% · '+Math.round(performance.now()-t0)+' мс','ok');
@@ -1039,7 +1062,7 @@ function stopCapture(){
  state.captureMode=null;cal=null;centers=[];$('applyCal').disabled=true;
  state.candidate='';state.candidateBest='';state.candidateCount=0;
  state.recentTexts=[];state.stableText='';state.lastSpoken='';state.lastSpokenAt=0;
- state.lastFrameSig=0;state.consecutiveSame=0;state.absentSince=0;
+ state.lastFrameSig=0;state.consecutiveSame=0;state.absentSince=0;state.blankFrames=0;
  setBadge('ОСТАНОВЛЕНО');
  stopSpeech(false);
  setStatus('Остановлено.');
