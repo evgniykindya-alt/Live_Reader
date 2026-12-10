@@ -33,7 +33,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
 <body>
 <main>
 <header class="top">
- <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.0.5</div></div></div>
+ <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.0.6</div></div></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 
@@ -182,7 +182,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
 </div>
 </section>
 
-<div class="foot">Live Reader 3.0.5 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
+<div class="foot">Live Reader 3.0.6 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
 </main>
 <canvas id="workCanvas" hidden></canvas>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
@@ -681,7 +681,7 @@ function looksLikeSubtitle(s){
  if(letters>5&&letterRatio<0.12)return false;
 
  // Too many consecutive consonants → usually noise
- if(/[бвгджзйклмнпрстфхцчшщъьБВГДЖЗЙКЛМНПРСТФХЦЧШЩЪЬbcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ]{7,}/.test(s))return false;
+ if(words.length<=2&&/[бвгджзйклмнпрстфхцчшщъьБВГДЖЗЙКЛМНПРСТФХЦЧШЩЪЬbcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ]{7,}/.test(s))return false;
 
  // Single very long "word" of random letters
  if(words.length===1&&words[0].length>18&&letterRatio<0.25)return false;
@@ -748,24 +748,26 @@ function similarText(a,b){
 
 // Match a stable contiguous phrase despite noisy OCR edges.
 function sameCore(a,b){
- const pa=parseSpeaker(a),pb=parseSpeaker(b);
- if(pa.name&&pb.name&&normKey(pa.name)!==normKey(pb.name))return false;
- const x=normKey(pa.line).split(' '),y=normKey(pb.line).split(' ');
- let best=0;
- for(let i=0;i<x.length;i++)for(let j=0;j<y.length;j++){
-  let k=0,chars=0;
-  while(i+k<x.length&&j+k<y.length){
-   const u=x[i+k],v=y[j+k];
-   if(u!==v&&!(Math.min(u.length,v.length)>=5&&levenshtein(u,v)<=1))break;
-   chars+=Math.min(u.length,v.length);k++;
-   if(k>=3&&chars>=12)best=Math.max(best,chars);
-  }
+ const x=normKey(parseSpeaker(a).line).split(' '),y=normKey(parseSpeaker(b).line).split(' ');
+ if(!x[0]||!y[0])return false;
+ const short=x.length<=y.length?x:y,long=x.length<=y.length?y:x;
+ const chars=short.join('').length;
+ if(chars<5)return false;
+ for(let i=0;i<=long.length-short.length;i++){
+  const extra=long.length-short.length;
+  if(extra>2)continue;
+  const u=short.join(''),v=long.slice(i,i+short.length).join('');
+  if(levenshtein(u,v)<=Math.max(1,Math.floor(chars*.10)))return true;
  }
- const small=Math.min(x.join('').length,y.join('').length);
- return best>=12&&best>=small*.68;
+ return false;
 }
 function recentDuplicate(text,now){
- return state.recentTexts.some(r=>now-r.at<12000&&(similarText(r.text,text)||sameCore(r.text,text)));
+ // Only the immediately preceding visible subtitle is a duplicate.
+ return false;
+}
+function cleanEdges(text){
+ // Remove isolated OCR junk before a capitalized sentence, preserving normal conjunctions.
+ return text.replace(/^(?:(?:[а-яёa-z]{1,2}|[А-ЯЁA-Z]{1,2}|\d{1,3})[;,.»]?\s+){1,3}(?=[А-ЯЁA-Z][а-яёa-z]{2,})/u, m=>/^(?:И|А|Но|Я|Он|Мы|Вы)\s$/u.test(m)?m:'');
 }
 /** Prefer longer / more complete candidate when similar */
 function betterText(a,b){
@@ -787,6 +789,8 @@ function relation(oldText,newText){
  const a=normKey(oldText),b=normKey(newText);
  if(!a||!b)return 'new';
  if(a===b)return 'same';
+ if(a.replace(/ /g,'')===b.replace(/ /g,''))return 'same';
+ if(Math.min(a.length,b.length)>=5&&Math.abs(a.length-b.length)<=1&&levenshtein(a,b)<=1)return 'same';
  if(b.startsWith(a+' '))return 'extension';
  if(a.startsWith(b+' ')||a.endsWith(' '+b)||a.includes(' '+b+' '))return 'fragment';
  if(similarText(a,b)||sameCore(oldText,newText))return 'same';
@@ -856,7 +860,7 @@ async function ensureWorker(forceReload=false){
   }
  });
  await state.worker.setParameters({
-  tessedit_pageseg_mode:Tesseract.PSM.SPARSE_TEXT,
+  tessedit_pageseg_mode:Tesseract.PSM.SINGLE_BLOCK,
   preserve_interword_spaces:'1',
   // Limit alphabet to dialogue characters — less confusion, slightly faster
   tessedit_char_whitelist:'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюяABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?;:—–-…«»()[]'
@@ -908,7 +912,7 @@ async function scanOnce(){
   drawCrop();
   const {data}=await state.worker.recognize(canvas);
   if(!state.loop||state.paused||state.stream!==stream)return;
-  const text=cleanText(data.text), now=Date.now(), letters=text.match(/\p{L}/gu)||[];
+  const text=cleanEdges(cleanText(data.text)), now=Date.now(), letters=text.match(/\p{L}/gu)||[];
   const conf=Number(data.confidence)||0;
   metrics.scans++;metrics.ms=Math.round(performance.now()-t0);
   $('diagnostics').textContent=`Текст: ${text.slice(0,160)||'—'} · OCR ${metrics.ms} мс · ${Math.round(conf)}% · кадров ${metrics.scans} · принято ${metrics.accepted} · шум ${metrics.rejected} · повторы ${metrics.duplicates}`;
@@ -935,9 +939,9 @@ async function scanOnce(){
   state.absentSince=0;state.blankFrames=0;
   const rel=relation(state.stableText,text);
   if(rel==='same'||rel==='fragment'||(rel!=='extension'&&recentDuplicate(text,now))){metrics.duplicates++;state.candidate='';state.candidateCount=0;return;}
-  if(state.candidate&&similarText(text,state.candidate)){state.candidateCount++;if(conf>=state.candidateConf){state.candidateBest=text;state.candidateConf=conf;}}
+  if(state.candidate&&(similarText(text,state.candidate)||sameCore(text,state.candidate))){state.candidateCount++;if(conf>=state.candidateConf){state.candidateBest=text;state.candidateConf=conf;}}
   else{state.candidate=text;state.candidateBest=text;state.candidateCount=1;state.candidateConf=conf;}
-  const need=conf>=Number($('instant').value||78)&&(letters.length>=Number($('minLetters').value||8)||conf>=88)?1:Math.max(conf>=65?1:2,Number($('confidence').value)||1);
+  const need=conf>=Number($('instant').value||78)&&(letters.length>=Number($('minLetters').value||8)||conf>=88)?1:(conf>=65&&letters.length>=5?1:Math.max(2,Number($('confidence').value)||1));
   if(state.candidateCount<need){setStatus('Проверка '+state.candidateCount+'/'+need+' · '+Math.round(conf)+'%');return;}
   const line=state.candidateBest;
   const finalRel=relation(state.stableText,line);
