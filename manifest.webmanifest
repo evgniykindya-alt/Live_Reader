@@ -1,11 +1,11 @@
 {
-  "name": "GTA Live Reader",
-  "short_name": "GTA Reader",
+  "name": "Live Reader",
+  "short_name": "Live Reader",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080b12",
-  "theme_color": "#080b12",
+  "background_color": "#0b1013",
+  "theme_color": "#0b1013",
   "orientation": "portrait",
   "icons": [
     {

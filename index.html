@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#0b1013">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Reader">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <title>Live Reader</title>
 <style>
-:root{color-scheme:dark;--bg:#080b12;--panel:#141a26;--panel2:#1d2635;--text:#f5f7fc;--muted:#9aa6ba;--line:#2a3548;--green:#54dda0}
+:root{color-scheme:dark;--bg:#0b1013;--panel:#141a26;--panel2:#1d2635;--text:#f5f7fc;--muted:#9aa6ba;--line:#2a3548;--green:#54dda0}
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 13px calc(24px + env(safe-area-inset-bottom));}
 main{max-width:760px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;padding:15px 3px 17px}.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.45px}.logo{width:40px;height:40px;border-radius:14px;background:#173e30;display:grid;place-items:center;color:var(--green);font-size:21px}.subbrand{font-size:10px;color:var(--muted);font-weight:650;letter-spacing:1px;margin-top:2px}.pill{font-size:10px;padding:7px 10px;border-radius:99px;background:#293243;color:var(--muted);font-weight:800;letter-spacing:.4px}.pill.live{background:#123e2c;color:#7df0b7}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:14px;margin-bottom:12px}.section-title{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:850;margin-bottom:11px}.preview{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;touch-action:pan-y;user-select:none}.preview video{display:none;width:100%;height:100%;object-fit:fill}.placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#9aa6ba;padding:18px;font-size:13px}.placeholder strong{display:block;color:white;margin:7px 0 4px;font-size:15px}.selection{position:absolute;left:5%;top:69%;width:90%;height:24%;border:2px solid var(--green);border-radius:8px;box-shadow:0 0 0 999px #0005;display:none;touch-action:none;cursor:move}.selection:before{content:"ПЕРЕТАЩИ РАМКУ";position:absolute;left:0;top:-21px;background:#123e2c;color:#8df4bf;padding:3px 7px;border-radius:5px;font-size:9px;font-weight:800;letter-spacing:.4px}.handle{position:absolute;width:22px;height:22px;right:-7px;bottom:-7px;border:2px solid #06110c;background:var(--green);border-radius:7px;touch-action:none;cursor:nwse-resize}.preview-hint{font-size:11px;color:var(--muted);margin:8px 1px 0}
@@ -28,85 +28,67 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input[ty
 .chip.active{border-color:var(--green);color:#8af0b9;background:#123e2c}
 .mini{font-size:11px;color:var(--muted);margin-top:6px}
 @media(max-width:380px){body{padding-left:9px;padding-right:9px}.card{padding:11px}.grid2 button{font-size:12px}.source{font-size:16px}}
-input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:16px}.card{background:linear-gradient(145deg,#202c40d9,#141a26e8);box-shadow:0 8px 28px #0003;backdrop-filter:blur(16px)}body{background:radial-gradient(ellipse at top,#23334b,#080b12 65%)}button{border:1px solid #ffffff18;border-radius:16px}.dim main{opacity:.22}.dim .top{opacity:1}#diagnostics{font-variant-numeric:tabular-nums;white-space:pre-wrap}.calibration{padding:10px;background:#0d1624;border-radius:12px;margin-top:8px} @media(orientation:landscape) and (max-height:550px){main{max-width:950px}.preview{max-height:48vh;aspect-ratio:auto;height:48vh}.top{padding:5px}} </style>
+input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:16px}.card{background:linear-gradient(145deg,#202c40d9,#141a26e8);box-shadow:0 8px 28px #0003;backdrop-filter:blur(16px)}body{background:radial-gradient(ellipse at top,#23334b,#0b1013 65%)}button{border:1px solid #ffffff18;border-radius:16px}.dim main{opacity:.22}.dim .top{opacity:1}#diagnostics{font-variant-numeric:tabular-nums;white-space:pre-wrap}.calibration{padding:10px;background:#0d1624;border-radius:12px;margin-top:8px} @media(orientation:landscape) and (max-height:550px){main{max-width:950px}.preview{max-height:48vh;aspect-ratio:auto;height:48vh}.top{padding:5px}} :root{--bg:#0b1013;--panel:#141c20;--panel2:#1e292e;--line:#2b383d;--green:#baff78;--muted:#a6b7bb}
+body{background:var(--bg);min-height:100vh;font-family:system-ui,sans-serif}main{max-width:1120px}
+.top{padding:22px 0}.brand{font-size:21px;letter-spacing:-.7px}.brand small,.profiles label,#saveState,.tag{font-size:11px;letter-spacing:.7px;color:var(--muted)}.pill,.pill.live{display:flex;align-items:center;gap:7px;background:#1c2829;color:#c0d1cd}.pill:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}.pill.live{color:var(--green)}
+.profiles{display:flex;gap:12px;align-items:center}.profiles label{font-weight:700;margin:0}.profiles select{width:min(320px,44%);font-weight:650}.profiles button{color:var(--green)}#saveState{margin-left:auto;letter-spacing:0}
+nav{display:flex;gap:12px;border-bottom:1px solid var(--line);margin:14px 0 20px}nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;display:flex;align-items:center;gap:8px;color:var(--muted);padding:14px;min-height:50px;font-size:14px}nav svg,.placeholder svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav [aria-pressed=true]{color:var(--green);border-color:var(--green)}
+[hidden]{display:none!important}.view{display:grid;grid-template-columns:1.24fr 1fr;gap:18px;align-items:start}.view>*,.grid2>*,.settings-grid>*{min-width:0}
+.card{background:var(--panel);border-radius:18px;border-color:#253135;padding:20px;box-shadow:none;backdrop-filter:none;margin-bottom:14px}h2{font-size:17px;font-weight:680;letter-spacing:-.2px;margin:0 0 16px;overflow-wrap:anywhere}p,.mini,.status,.note{font-size:13px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}.note,.calibration{background:#10171a}
+.preview{background:radial-gradient(ellipse at center,#172c2b99,transparent 70%),linear-gradient(90deg,#20303255 1px,transparent 1px),linear-gradient(#20303255 1px,transparent 1px),#090f12;background-size:auto,34px 34px,34px 34px,auto;border:1px solid #27383a}
+.placeholder{color:var(--muted);font-size:13px;justify-items:center}.placeholder strong{font-size:17px;font-weight:600;letter-spacing:-.3px;margin:15px 0 5px}.placeholder svg{color:var(--green);width:70px;height:49px;stroke-width:3}
+button,button.secondary,select,textarea,input#newSpeaker{border-radius:11px;background:#243137;border:1px solid #344348;color:#eef5f5;font-family:inherit;padding:11px;font-size:14px;min-height:44px}button,summary{cursor:pointer}button{font-weight:600}button.primary{color:#152309;background:var(--green);border-color:transparent}button.danger{background:#342329;color:#ffb6bd;border-color:#493138}button:disabled{cursor:default;opacity:.46}button:not(:disabled):hover{filter:brightness(1.15)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+#tabs button{background:none;border:0;border-radius:0;color:var(--muted);border-bottom:2px solid transparent}#tabs [aria-pressed=true]{color:var(--green);border-bottom-color:var(--green)}
+.grid2,.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}summary{color:var(--muted);font-weight:600;font-size:13px;padding:14px 0 0}details,.switchline{border-top:1px solid var(--line);margin-top:12px}.switchline{font-size:14px;padding:12px 0 0;gap:12px}
+input[type=checkbox]{accent-color:var(--green)}.switchline input{appearance:none;width:41px;min-width:41px;height:24px;border-radius:20px;background:#405056;margin:0;display:grid;align-items:center;padding:3px;cursor:pointer}.switchline input:before{content:"";width:18px;height:18px;border-radius:50%;background:white}.switchline input:checked{background:var(--green)}.switchline input:checked:before{background:#152114;transform:translateX(17px)}
+.transcript{background:#0b1215;border-color:#29373b;min-height:106px;margin-bottom:10px;padding:16px}.source{color:#e7eded;font-weight:540;font-size:20px}#translated,.status.ok{color:var(--green)}.value{float:right;color:var(--green)}label{font-size:13px}input[type=range]{min-height:24px;margin:7px 0}#testBeep,#quickMark{background:transparent;color:var(--muted);font-size:12px;padding:6px 10px;min-height:34px}#testBeep,#deleteGame,#gtaVoices,#applyCal{margin-top:10px}
+.history{max-height:60vh}#speakerList{max-height:none}.history-item{background:#10171a;padding:14px;border-radius:13px;border:1px solid var(--line);margin:9px 0}.history-item div{color:#e3eced}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stats>div{background:#0e1518;padding:14px;border-radius:12px;color:var(--muted);font-size:12px}.stats b{display:block;font-size:22px;color:var(--green);font-variant-numeric:tabular-nums;margin-top:5px}
+footer{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;margin:6px 0 18px}
+@media(max-width:800px){main{max-width:610px}.view{display:block}.top{padding:15px 0}.card{padding:14px}.profiles{gap:8px}.profiles label{display:none}.profiles select{flex:1;min-width:0}.profiles button{white-space:nowrap}nav{gap:0;margin:8px 0 14px}#tabs button{flex:1;flex-direction:column;gap:5px;font-size:12px;padding:10px 2px}h2{font-size:16px;margin-bottom:10px}.placeholder strong{font-size:14px}.placeholder svg{width:54px;height:36px}.placeholder{font-size:12px}.source{font-size:17px}select,textarea,input#newSpeaker{font-size:16px;padding:8px}button,button.secondary{font-size:13px;padding:9px 6px}.profiles #saveState{max-width:85px}.pill{max-width:47%;font-size:9px}.brand{font-size:18px;gap:6px}.brand small{display:none}}
+@media(max-width:520px){.castSelect{grid-template-columns:1fr}.settings-grid:has(#ocrEngine){grid-template-columns:1fr}}.settings-grid select,.settings-grid input{min-width:0}.profiles select{overflow:hidden;text-overflow:ellipsis}#cast select{white-space:nowrap;text-overflow:ellipsis}
+</style>
 </head>
 <body>
 <main>
 <header class="top">
- <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.8.0</div></div></div>
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.0</small></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
-
-<section class="card">
- <div class="section-title">1 · ИСТОЧНИК И ОБЛАСТЬ СУБТИТРОВ<span class="chev">▸</span></div>
- <div class="card-body">
- <div class="preview" id="preview">
+<div class="profiles"><label for="gameProfile">ПРОФИЛЬ ИГРЫ</label><select id="gameProfile"></select><button id="addGame" aria-label="Новая игра">＋ Игра</button><span id="saveState"></span></div>
+<nav id="tabs" aria-label="Разделы"><button data-tab="live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M7 10h5 M7 14h10"/></svg>Эфир</button><button data-tab="cast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4 M7 6v12 M12 3v18 M17 7v10 M21 10v4"/></svg>Голоса</button><button data-tab="prefs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6m4 0h8M3 17h10m4 0h4 M9 5h4v4H9z M13 15h4v4h-4z"/></svg>Настройки</button><button data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Отчёт</button></nav><div class="view" id="live"><section class="card"><h2>Захват</h2> <div class="preview" id="preview">
   <video id="video" autoplay muted playsinline></video>
-  <div class="placeholder" id="placeholder">▣<strong>Источник не выбран</strong>Телефон: камера на ТВ.<br>ПК: «Экран» → окно PS Remote Play → рамка на субтитры.</div>
+  <div class="placeholder" id="placeholder"><svg viewBox="0 0 92 62" aria-hidden="true"><path d="M2 18V3h17m54 0h17v15M2 44v15h17m54 0h17V44"/><path d="M21 27h16m8 0h26M21 37h32m8 0h10" stroke-width="5"/></svg><strong>Наведите камеру на субтитры</strong>или выберите окно игры на ПК</div>
   <div class="selection" id="selection" aria-label="Область субтитров"><span class="handle" id="resizeHandle"></span></div>
  </div>
- <div class="preview-hint">Перемещение: тяни за рамку. Размер: тяни за зелёный угол. На ПК выбирай именно окно Remote Play, не весь экран.</div>
- <div class="grid2">
-  <button class="primary" id="start">▶ Камера</button>
-  <button class="primary" id="startScreen" style="background:#1a4a7a">🖥 Экран (PC)</button>
+<div class="grid2">
+<button class="primary" id="start">Включить камеру</button><button id="startScreen">Экран ПК</button>
+<button class="danger" id="stop" disabled>Остановить</button><button id="pauseScan" disabled>Пауза</button></div>
+<div class="progress" id="progress"><i></i></div>
+<div id="status" class="status" role="status">Разместите субтитры внутри рамки. Размер меняется за угол.</div>
+ <label class="switchline"><span>Переводить субтитры EN → RU</span><input type="checkbox" id="translateEN"></label> <div class="mini" hidden id="translationInfo"></div><details><summary>Рамка и управление</summary><div class="grid2">
+<button id="testFrame" disabled>Проверить кадр</button><button id="resetFrame">Сбросить рамку</button><button id="dim">Затемнить</button><button id="copyText">Копировать текст</button></div> <div class="mini">Пресеты рамки</div>
+ <div class="chips">
+  <button type="button" class="chip" id="frameBottom">Низ экрана</button>
+  <button type="button" class="chip" id="frameWide">Широкая</button>
+  <button type="button" class="chip" id="frameCenter">Центр</button>
  </div>
- <div class="grid2">
-  <button class="danger" id="stop" disabled>⏹ Остановить</button>
-  <button class="secondary" id="testFrame" disabled>⌕ Проверить область</button>
- </div>
- <div class="grid2">
-  <button class="secondary" id="resetFrame">↺ Сбросить рамку</button>
-  <button class="secondary" id="pauseScan" disabled>⏸ Пауза распознавания</button>
- </div>
- <div class="grid2">
-  <button class="secondary" id="copyText">📋 Копировать текст</button>
-  <span></span>
- </div>
- <div class="grid2"><button id="calibrate">Калибровка</button><button id="dim">Затемнить экран</button></div><div class="calibration" id="calInfo">Наведите рамку на область диалогов. Анализ 10 секунд, затем выберите образцы.</div><div class="grid2"><button id="applyCal" disabled>Сохранить образцы</button><button id="cancelCal">Отмена калибровки</button></div><div id="calSamples" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"></div><label>Фильтр по образцам (обычный и мягкий сохраняют похожие на диалог реплики) <input id="learnedFilter" type="checkbox" checked></label><label>Строгость <select id="calStrict"><option value="1.5">Мягкая</option><option value="1" selected>Обычная</option><option value="0.7">Строгая</option></select></label><button id="resetLearned">Удалить образцы игры</button><label class="switchline">Smart OCR: буфер кадров <input type="checkbox" id="smartFrames" checked></label><button class="secondary" id="exportDiag">Экспорт диагностики</button><div class="mini" id="diagnostics" aria-live="off"></div><div class="progress" id="progress"><i></i></div>
- <div class="status" id="status">HTTPS обязателен. ПК: Chrome/Edge → «Экран» → окно Remote Play. Первый запуск скачает модель OCR.</div>
- <div class="note" id="pcNote" style="display:none;margin-top:10px"><b>ПК + PS Remote Play:</b> 1) Открой Remote Play и зайди в игру. 2) Нажми «Экран (PC)». 3) В списке выбери <b>окно</b> «PS Remote Play» (не весь экран). 4) Подгони зелёную рамку только на строки субтитров. Картинка стабильная — OCR быстрее и чище, чем с камеры.</div>
-</div>
-</section>
-
-<section class="card">
- <div class="section-title">2 · РАСПОЗНАННЫЙ ТЕКСТ И ОЗВУЧКА<span class="chev">▸</span></div>
- <div class="card-body">
- <div class="transcript">
+ <div class="note" id="pcNote" style="display:none;margin-top:10px"><b>ПК + PS Remote Play:</b> 1) Открой Remote Play и зайди в игру. 2) Нажми «Экран (PC)». 3) В списке выбери <b>окно</b> «PS Remote Play» (не весь экран). 4) Подгони зелёную рамку только на строки субтитров. Картинка стабильная — OCR быстрее и чище, чем с камеры.</div></details></section><section class="card"><h2>Субтитры и речь</h2> <div class="transcript">
   <div class="tag">СУБТИТРЫ (RU / EN) · <span id="speakerBadge" style="color:#7df0b7">—</span></div>
   <div class="source" id="recognized">Ожидаю субтитры…</div>
  </div>
- <button class="wide speak-now" id="speakNow">🔊 НАЖМИ — ОЗВУЧИТЬ СЕЙЧАС</button>
+ <div class="transcript" id="translationPanel" hidden>
+  <div class="tag">ПЕРЕВОД · RU</div>
+  <div class="source" id="translated" aria-live="polite"></div>
+ </div>
+ <button class="wide speak-now" id="speakNow">НАЖМИ — ОЗВУЧИТЬ СЕЙЧАС</button>
  <div class="grid2" style="margin-top:8px">
-  <button class="danger" id="stopSpeech" style="min-height:48px">⏹ Остановить речь</button>
-  <button class="secondary" id="voiceTest">🔊 Разблокировать голос</button>
+  <button class="danger" id="stopSpeech" style="min-height:48px">Стоп речи</button>
+  <button class="secondary" id="voiceTest">Проверить голос</button>
  </div>
  <div class="switchline"><span>Автоматически озвучивать</span><input type="checkbox" id="autoSpeak" checked></div>
  <label class="switchline"><span>Запикивать мат в озвучке</span><input type="checkbox" id="bleep"></label>
  <div class="mini">Русский и английский. Фильтр может пропускать слова. Текст, история и звук игры остаются без изменений. Если сигнал недоступен, прозвучит пауза.</div>
- <button type="button" class="secondary" id="testBeep">Проверить сигнал</button>
- <div class="switchline"><span>Сохранять историю</span><input type="checkbox" id="keepHistory" checked></div>
- <div class="note" id="iosNote"><b>Важно для iPhone:</b> сначала нажми «Разблокировать голос». Без этого iOS часто блокирует автоматическую озвучку. Если авто не сработает — появится большая кнопка «Озвучить сейчас».</div>
- <div class="note" id="androidNote" style="display:none"><b>Android:</b> системный TTS часто идёт через разговорный динамик (ограничение Chrome, не бага приложения). Решение: подключи Bluetooth/проводные наушники или выбери вывод «Динамик телефона» в шторке уведомлений во время озвучки. Кнопка «Остановить речь» мгновенно прерывает фразу.</div>
-</div>
-</section>
-
-<section class="card collapsed">
- <div class="section-title">3 · НАСТРОЙКИ<span class="chev">▸</span></div>
- <div class="card-body">
- <div class="mini">Быстрые профили</div>
- <div class="chips" id="modeChips">
-  <button type="button" class="chip" data-mode="fast">Быстрый</button>
-  <button type="button" class="chip active" data-mode="balanced">Баланс</button>
-  <button type="button" class="chip" data-mode="stable">Стабильный</button>
- </div>
- <label for="interval">Повторная проверка кадра (новые кадры — сразу с буфером)</label>
- <select id="interval">
-  <option value="250">0,25 сек · быстро</option><option value="400" selected>0,4 сек</option><option value="700">0,7 сек · очень быстро</option>
-  <option value="1000">1 сек</option>
-  <option value="1400">1,4 сек</option>
-  <option value="2000">2 сек</option>
-  <option value="2800">2,8 сек</option>
- </select>
+ <button id="testBeep">Проверить сигнал</button>
  <div class="settings-grid">
   <div>
    <label for="voiceRate">Скорость речи <span class="value" id="rateValue">1,0×</span></label>
@@ -117,17 +99,46 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
    <input id="voiceVol" type="range" min=".3" max="1" step=".05" value="1">
   </div>
  </div>
+<div class="mini" id="pace"></div>
+ <div class="note" id="iosNote"><b>Важно для iPhone:</b> сначала нажми «Проверить голос». Без этого iOS часто блокирует автоматическую озвучку. Если авто не сработает — появится большая кнопка «Озвучить сейчас».</div> <div class="note" id="androidNote" style="display:none"><b>Android:</b> системный TTS часто идёт через разговорный динамик (ограничение Chrome, не бага приложения). Решение: подключи Bluetooth/проводные наушники или выбери вывод «Динамик телефона» в шторке уведомлений во время озвучки. Кнопка «Остановить речь» мгновенно прерывает фразу.</div></section></div><div class="view" hidden id="cast"><section class="card"><h2>Персонажи</h2> <div class="switchline"><span>Разные голоса / тембр по имени</span><input type="checkbox" id="useSpeakers" checked></div>
+ <div class="switchline"><span>Не произносить имя вслух</span><input type="checkbox" id="skipName" checked></div>
+ <div class="switchline"><span>Дочитывать все реплики по очереди</span><input type="checkbox" id="waitSpeech" checked></div>
+<button class="secondary" id="gtaVoices">＋ Джейсон и Люсия</button><div class="grid2" style="margin-top:8px"><input id="newSpeaker" aria-label="Имя персонажа" placeholder="Имя или роль" maxlength="40"><button class="secondary" id="addSpeaker">Добавить</button></div><div id="speakerList" class="history" style="margin-top:8px"><div class="empty">Пока нет персонажей. Появятся из субтитров «Имя: текст».</div></div>
+ <div class="grid2" style="margin-top:8px">
+  <button class="secondary" id="resetSpeakers">Сбросить персонажей</button>
+  <button class="secondary" id="replayLast">↻ Повторить последнюю</button>
+ </div>
+</section><div><section class="card"><h2>Голос игры</h2> <label for="voiceSelect">Голос по умолчанию</label>
+ <select id="voiceSelect"><option value="">Авто</option></select>
+<p>Для строки «Джексон: Поехали!» выберите голос Джексона. Варианты имени через запятую свяжут Jackson и Джексона даже при переводе.</p><p>Если на устройстве один голос, настройте высоту и темп. Другие системные голоса можно установить в настройках устройства.</p></section><section class="card"><h2>Проверка реплики</h2> <label for="manualText">Фраза для проверки</label>
+ <textarea id="manualText" placeholder="Люсия: Привет! Как дела?"></textarea>
+ <button class="wide primary" id="manualSpeak" style="margin-top:9px">Озвучить тест</button>
+ <div class="status" id="manualStatus"></div>
+</section></div></div><div class="view" hidden id="prefs"><section class="card"><h2>Распознавание и темп</h2> <div class="mini">Режим распознавания</div>
+ <div class="chips" id="modeChips">
+  <button type="button" class="chip" data-mode="fast">Быстрый</button>
+  <button type="button" class="chip active" data-mode="balanced">Баланс</button>
+  <button type="button" class="chip" data-mode="stable">Стабильный</button>
+ </div>
+ <label for="interval">Повторная проверка кадра (новые кадры — сразу с буфером)</label>
+ <select id="interval">
+  <option value="250">0,25 сек · быстро</option><option value="400" selected>0,4 сек</option><option value="700">0,7 сек</option>
+  <option value="1000">1 сек</option>
+  <option value="1400">1,4 сек</option>
+  <option value="2000">2 сек</option>
+  <option value="2800">2,8 сек</option>
+ </select>
  <div class="settings-grid">
   <div>
    <label for="confidence">Устойчивость</label>
    <select id="confidence">
-    <option value="1" selected>1 — быстро (GTA)</option>
+    <option value="1" selected>1 — быстро</option>
     <option value="2">2 — баланс</option>
     <option value="3">3 — стабильно</option>
    </select>
   </div>
   <div>
-   <label for="ocrEngine">Движок OCR</label><select id="ocrEngine"><option value="auto">Авто (PaddleOCR с резервом)</option><option value="paddle">PaddleOCR (тест)</option><option value="tesseract">Tesseract</option></select><label for="ocrLang">Язык OCR</label>
+   <label for="ocrEngine">Движок OCR</label><select id="ocrEngine"><option value="auto">Авто (PaddleOCR с резервом)</option><option value="paddle">PaddleOCR</option><option value="tesseract">Tesseract</option></select><label for="ocrLang">Язык OCR</label>
    <select id="ocrLang">
     <option value="rus" selected>Только русский</option>
     <option value="rus+eng">Русский + английский</option>
@@ -137,60 +148,26 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
  </div>
  <div class="settings-grid"><div><label for="instant">Мгновенное чтение, %</label><input id="instant" type="number" min="70" max="100" value="78"></div><div><label for="repeatGap">Повтор после исчезновения, сек.</label><input id="repeatGap" type="number" min="0.5" max="10" step="0.5" value="1.5"></div></div><label><input type="checkbox" id="ignoreCaps" checked> Игнорировать подсказки ЗАГЛАВНЫМИ</label><label><input type="checkbox" id="smartRate" checked> Ускорять речь при отставании</label>
 <label>Предел ускорения <select id="rateLimit"><option value="1.6">1,6×</option><option value="1.9" selected>1,9×</option><option value="2.2">2,2×</option><option value="2.5">2,5×</option></select></label>
-<div class="mini" id="pace" aria-live="polite"></div><div class="settings-grid"><div><label for="minLetters">Букв для мгновенного чтения</label><input id="minLetters" type="number" min="3" max="40" value="8"></div><div><label for="minConf">Минимум уверенности OCR, %</label><input id="minConf" type="number" min="30" max="95" value="45"></div></div><label><input id="onlyLocal" type="checkbox" checked> Только локальные голоса</label><label><input id="noiseGuard" type="checkbox" checked> Фильтр шума и случайных букв</label><label><input id="subtitleOnly" type="checkbox" checked> Только субтитры (центр, исключение номеров)</label><label><input id="manualFrames" type="checkbox"> Только выбранные кадры (кнопка «Кадр»)</label><label><input id="adaptiveCenter" type="checkbox" checked> Учитывать центр субтитров</label><label for="contrast">Контраст OCR <span class="value" id="contrastValue">норма</span></label>
+<div class="settings-grid"><div><label for="minLetters">Букв для мгновенного чтения</label><input id="minLetters" type="number" min="3" max="40" value="8"></div><div><label for="minConf">Минимум уверенности OCR, %</label><input id="minConf" type="number" min="30" max="95" value="45"></div></div><label><input id="onlyLocal" type="checkbox" checked> Только локальные голоса</label><label><input id="noiseGuard" type="checkbox" checked> Фильтр шума и случайных букв</label><label><input id="subtitleOnly" type="checkbox" checked> Только субтитры (центр, исключение номеров)</label><label><input id="manualFrames" type="checkbox"> Только выбранные кадры (кнопка «Кадр»)</label><label><input id="adaptiveCenter" type="checkbox" checked> Учитывать центр субтитров</label><label for="contrast">Контраст OCR <span class="value" id="contrastValue">норма</span></label>
  <input id="contrast" type="range" min="0" max="2" step="1" value="1">
- <label for="voiceSelect">Голос по умолчанию</label>
- <select id="voiceSelect"><option value="">Авто</option></select>
- <div class="mini">Пресеты рамки</div>
- <div class="chips">
-  <button type="button" class="chip" id="frameBottom">Низ экрана</button>
-  <button type="button" class="chip" id="frameWide">Широкая</button>
-  <button type="button" class="chip" id="frameCenter">Центр</button>
- </div>
- <div class="note">На iPhone часто только «Милена». Персонажей различаем <b>тембром</b>. Контраст OCR — если буквы бледные. Начните с узкой рамки вокруг субтитров. Настройки ниже позволяют подобрать баланс скорости и точности.</div>
-</div>
-</section>
-
-<section class="card collapsed">
- <div class="section-title">4 · ТЕСТ ГОЛОСА<span class="chev">▸</span></div>
- <div class="card-body">
- <label for="manualText">Фраза для проверки</label>
- <textarea id="manualText" placeholder="Например: Привет, это проверка озвучки субтитров!"></textarea>
- <button class="wide primary" id="manualSpeak" style="margin-top:9px">Озвучить тест</button>
- <div class="status" id="manualStatus"></div>
-</div>
-</section>
-
-<section class="card collapsed">
- <div class="section-title">5 · ГОЛОСА ПЕРСОНАЖЕЙ<span class="chev">▸</span></div>
- <div class="card-body">
- <div class="switchline"><span>Разные голоса / тембр по имени</span><input type="checkbox" id="useSpeakers" checked></div>
- <div class="switchline"><span>Не произносить имя вслух</span><input type="checkbox" id="skipName" checked></div>
- <div class="switchline"><span>Дочитывать все реплики по очереди</span><input type="checkbox" id="waitSpeech" checked></div>
- <div class="grid2"><select id="gameProfile"></select><button class="secondary" id="addGame">+ Игра</button></div><div class="grid2"><button class="secondary" id="renameGame">Переименовать игру</button><button class="secondary" id="deleteGame">Удалить игру</button></div><button class="secondary" id="gtaVoices">Добавить Джейсона и Люсию (GTA VI)</button><div class="grid2" style="margin-top:8px"><input id="newSpeaker" placeholder="Имя персонажа"><button class="secondary" id="addSpeaker">Добавить</button></div><div id="speakerList" class="history" style="max-height:480px;margin-top:8px"><div class="empty">Пока нет персонажей. Появятся из субтитров «Имя: текст».</div></div>
- <div class="grid2" style="margin-top:8px">
-  <button class="secondary" id="resetSpeakers">Сбросить персонажей</button>
-  <button class="secondary" id="replayLast">↻ Повторить последнюю</button>
- </div>
- <div class="note"><b>iPhone:</b> Safari часто показывает только «Милена», даже если в настройках установлено больше голосов — это ограничение WebKit, не бага приложения. Поэтому для каждого персонажа задаём <b>тембр (pitch)</b>: ниже = мужской, выше = женский. Можно вручную выбрать пресет у каждого имени.</div>
-</div>
-</section>
-
-<section class="card collapsed">
- <div class="section-title">6 · ИСТОРИЯ<span class="chev">▸</span></div>
- <div class="card-body">
- <div class="history" id="history"><div class="empty">История пуста.</div></div>
+</section><div><section class="card"><h2>Профиль · <span id="profileTitle"></span></h2><p>Изменения сохраняются в выбранной игре. Копия получит её голоса, скорость, перевод, рамку и калибровку.</p><div class="grid2"><button id="cloneGame">Создать копию</button><button id="renameGame">Переименовать</button></div><button id="deleteGame" class="danger wide">Удалить профиль</button></section><section class="card"><h2>Калибровка</h2><button id="calibrate">Начать калибровку</button><div class="calibration" id="calInfo">Наведите рамку на область диалогов. Анализ 10 секунд, затем выберите образцы.</div><div class="grid2"><button id="applyCal" disabled>Сохранить образцы</button><button id="cancelCal">Отмена калибровки</button></div><div id="calSamples" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"></div><label>Фильтр по образцам (обычный и мягкий сохраняют похожие на диалог реплики) <input id="learnedFilter" type="checkbox" checked></label><label>Строгость <select id="calStrict"><option value="1.5">Мягкая</option><option value="1" selected>Обычная</option><option value="0.7">Строгая</option></select></label><button id="resetLearned">Удалить образцы игры</button><label class="switchline">Smart OCR: буфер кадров <input type="checkbox" id="smartFrames" checked></label></section></div></div><div class="view" hidden id="report"><section class="card"><h2>Диагностика</h2>
+<div class="stats"><div>OCR<b id="statOCR">—</b></div><div>Принято<b id="statLines">0</b></div><div>В очереди<b id="statQueue">0</b></div><div>Потери очередей<b id="statDrop">0</b></div></div>
+<p id="diagnostics">Подробности появятся после запуска камеры.</p>
+<p>Если реплика пропала или повторилась, сделайте отметку. После игры скачайте JSON и прикрепите его к сообщению. События хранятся до перезагрузки страницы.</p>
+<label class="switchline">Включить текст и имена персонажей<input id="includeText" type="checkbox" checked></label>
+<p>Отчёт содержит настройки, название игры и данные браузера. Кадры и звук не сохраняются в отчёте. Файл никуда не отправляется автоматически.</p>
+<button class="primary wide" id="exportDiag">Скачать диагностику · JSON</button>
+<div class="grid2"><button id="markEvent">Отметить проблему</button><button id="clearDiag">Сбросить счётчики</button></div>
+<p id="eventCount"></p></section><section class="card"><h2>История реплик</h2> <div class="switchline"><span>Сохранять историю</span><input type="checkbox" id="keepHistory" checked></div> <div class="history" id="history"><div class="empty">История пуста.</div></div>
  <div class="grid2" style="margin-top:10px">
   <button class="secondary" id="exportHistory">⬇ Экспорт</button>
   <button class="danger" id="clearHistory">Очистить</button>
  </div>
-</div>
-</section>
-
-<div class="foot">Live Reader 3.8.0 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
+</section></div><footer>Live Reader 4.0.0 · <button id="quickMark">Отметить проблему</button></footer>
 </main>
 <canvas id="workCanvas" hidden></canvas>
 
+<script src="./translate/live.js"></script>
 <script src="./ru-words.js"></script>
 <script>
 (()=> {
@@ -216,9 +193,52 @@ const state={
  speakerOrder:[], gameProfiles:{}, activeGame:"Основной"
 };
 
-const extraIds=['bleep','noiseGuard','rateLimit','instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter','smartFrames','subtitleOnly','manualFrames','learnedFilter','calStrict'];
+const extraIds=['translateEN','bleep','noiseGuard','rateLimit','instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter','smartFrames','subtitleOnly','manualFrames','learnedFilter','calStrict'];
 const frameQueue=[], journal=[]; let frameTimer=null,lastSample=null,activeFrame=null;
-function logOCR(reason,text='',conf=0){journal.push({time:new Date().toISOString(),reason,text,conf,engine:state.activeEngine,ocrMs:metrics.ms,queue:speechQueue.length});if(journal.length>500)journal.shift();}
+const reportTimes={ocr:[],translation:[],speechStart:[],wait:[]};
+let lastStream=null;
+function timing(key,ms){
+ const a=reportTimes[key];a.push(Math.round(ms));if(a.length>500)a.shift();
+}
+function stats(a){
+ const v=[...a].sort((a,b)=>a-b);
+ return {samples:v.length,median:v[Math.floor(v.length*.5)]??null,p95:v[Math.ceil(v.length*.95)-1]??null,max:v.at(-1)??null};
+}
+function logOCR(reason,text='',conf=0,details={}){
+ journal.push({time:new Date().toISOString(),reason,text,conf,engine:state.activeEngine,ocrMs:metrics.ms,queue:speechQueue.length,frames:frameQueue.length,profile:state.activeGame,...details});
+ if(journal.length>1500)journal.splice(0,100);
+}
+function diagnosticReport(){
+ const include=$('includeText').checked;
+ return {version:'4.0.0',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
+  settings:optionsNow(),rect,calibrationSamples:learned()?.length||0,voice:selectedVoice||'auto',
+  voices:state.voices.map(v=>({name:v.name,lang:v.lang,local:v.localService})),
+  speakers:include?state.speakerOrder.map(k=>state.speakers[k]):state.speakerOrder.length,
+  metrics:{...metrics},timingsMs:Object.fromEntries(Object.entries(reportTimes).map(([k,v])=>[k,stats(v)])),
+  queue:{speech:speechQueue.length,translation:jobs.length,frames:frameQueue.length},
+  history:include?state.history:undefined,
+  events:include?journal:journal.map(({text,speaker,...event})=>event)};
+}
+function refreshStats(){
+ $('statOCR').textContent=metrics.scans?metrics.ms+' мс':'—';
+ $('statLines').textContent=metrics.accepted;
+ $('statQueue').textContent=speechQueue.length;
+ $('statDrop').textContent=(metrics.dropped||0)+(metrics.translationDrops||0);
+ $('eventCount').textContent=journal.length+' событий';
+}
+$('exportDiag').onclick=()=>{
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(diagnosticReport(),null,2)],{type:'application/json'}));
+ a.href=url;a.download='Live-Reader-4.0-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+$('markEvent').onclick=()=>{logOCR('user marker');$('markEvent').textContent='Отметка · '+new Date().toLocaleTimeString('ru-RU');refreshStats();};
+$('clearDiag').onclick=()=>{
+ if(!confirm('Очистить события и счётчики диагностики?'))return;
+ journal.length=0;for(const k of Object.keys(metrics))metrics[k]=0;
+ for(const a of Object.values(reportTimes))a.length=0;
+ $('diagnostics').textContent='';refreshStats();
+};
+window.addEventListener('error',e=>logOCR('browser error',e.message||'',0,{line:e.lineno}));
+window.addEventListener('unhandledrejection',e=>logOCR('promise rejected',String(e.reason?.message||e.reason)));
 const metrics={scans:0,rejected:0,duplicates:0,accepted:0,ms:0};
 let cal=null, centers=[], speechEpoch=0;
 const speechQueue=[]; let lastArrival=0, cadence=3500;
@@ -238,7 +258,7 @@ function drainSpeech(){
  if(state.speaking)return;
  if(!state.loop||!$('autoSpeak').checked)speechQueue.length=0;
  showPace();
- if(speechQueue.length)playLine(speechQueue.shift().raw,true);
+ if(speechQueue.length){const item=speechQueue.shift();timing('wait',Date.now()-item.at);playLine(item.raw,true);}
 }
 $('autoSpeak').addEventListener('change',()=>{if(!$('autoSpeak').checked)stopSpeech(false);});
 const defaults={x:.05,y:.68,w:.90,h:.25};
@@ -255,62 +275,69 @@ function renderRect(){
  selection.style.width=(rect.w*100)+'%';
  selection.style.height=(rect.h*100)+'%';
 }
-function saveRect(){try{localStorage.setItem('ReaderRect',JSON.stringify(rect));}catch{}}
+function saveRect(){clearFrames();resetLines();saveSettings();}
 try{
  const saved=JSON.parse(localStorage.getItem('ReaderRect')||'null');
  if(saved&&['x','y','w','h'].every(k=>Number.isFinite(saved[k])))rect=saved;
 }catch{}
 renderRect();
 
+const optionIds=[...extraIds,'autoSpeak','keepHistory','interval','confidence','ocrEngine','ocrLang','voiceRate','voiceVol','contrast','useSpeakers','skipName','waitSpeech'];
+let selectedVoice='',profileEpoch=0;
+function optionsNow(){
+ return Object.fromEntries(optionIds.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
+}
+const factory={...optionsNow(),calStrict:'1.5',adaptiveCenter:false};
+function updateRate(){
+ $('rateValue').textContent=Number($('voiceRate').value).toFixed(2).replace('.',',')+'×';
+ $('volValue').textContent=Math.round(Number($('voiceVol').value)*100)+'%';
+ $('contrastValue').textContent=['мягкий','норма','жёсткий'][Number($('contrast').value)];
+ const modes={'250:1':'fast','400:1':'balanced','700:2':'stable'};
+ for(const chip of document.querySelectorAll('#modeChips .chip'))chip.classList.toggle('active',modes[$('interval').value+':'+$('confidence').value]===chip.dataset.mode);
+}
+function restoreVoice(){
+ const i=state.voices.findIndex(v=>v.voiceURI===selectedVoice);
+ $('voiceSelect').value=i<0?'':String(i);
+}
+function applyProfile(p){
+ const data={...factory,...p.options};
+ for(const id of optionIds){
+  const el=$(id);
+  if(el.type==='checkbox')el.checked=!!data[id];
+  else{el.value=data[id];if(el.value==='')el.value=factory[id];}
+ }
+ selectedVoice=p.voiceURI||'';
+ rect={...(p.rect||defaults)};
+ state.speakers=p.speakers||{};state.speakerOrder=p.order||[];
+ updateRate();restoreVoice();renderRect();renderGames();renderSpeakers();
+}
+function storeGame(){
+ state.gameProfiles[state.activeGame]={speakers:state.speakers,order:state.speakerOrder,options:optionsNow(),rect:{...rect},voiceURI:selectedVoice};
+}
 function loadSettings(){
- try{
-  const s=JSON.parse(localStorage.getItem('ReaderSettings')||'{}');
-  if(s.autoSpeak!=null)$('autoSpeak').checked=!!s.autoSpeak;
-  if(s.keepHistory!=null)$('keepHistory').checked=!!s.keepHistory;
-  if(s.interval)$('interval').value=s.interval;
-  if(s.confidence)$('confidence').value=s.confidence;
-  if(s.ocrEngine)$('ocrEngine').value=s.ocrEngine;
-  if(s.ocrLang)$('ocrLang').value=s.ocrLang;
-  if(s.voiceRate){
-   $('voiceRate').value=s.voiceRate;
-   $('rateValue').textContent=Number(s.voiceRate).toFixed(2).replace('.',',')+'×';
-  }
-  if(Array.isArray(s.history)){state.history=s.history;renderHistory();}
-  if(s.speakers&&typeof s.speakers==='object')state.speakers=s.speakers;
-  if(Array.isArray(s.speakerOrder))state.speakerOrder=s.speakerOrder;
-  if(s.useSpeakers!=null)$('useSpeakers').checked=!!s.useSpeakers;
-  if(s.skipName!=null)$('skipName').checked=!!s.skipName;
-  if(s.waitSpeech!=null&&$('waitSpeech'))$('waitSpeech').checked=!!s.waitSpeech;
-  if(s.gameProfiles && typeof s.gameProfiles==='object')state.gameProfiles=s.gameProfiles;
-  state.activeGame=s.activeGame||"Основной";
-  renderGames();renderSpeakers();
- }catch{}
+ let s={};
+ try{s=JSON.parse(localStorage.getItem('ReaderSettings')||'{}')||{};}catch{}
+ state.gameProfiles=Object.assign(Object.create(null),s.gameProfiles||{});
+ state.activeGame=s.activeGame||'Основной';
+ const legacy={...factory};
+ for(const id of optionIds)if(s[id]!=null)legacy[id]=s[id];
+ if(!state.gameProfiles[state.activeGame])state.gameProfiles[state.activeGame]={speakers:s.speakers||{},order:s.speakerOrder||[]};
+ for(const p of Object.values(state.gameProfiles)){
+  p.options??={...legacy};p.rect??={...rect};
+ }
+ state.history=Array.isArray(s.history)?s.history.slice(0,40):[];
+ applyProfile(state.gameProfiles[state.activeGame]);renderHistory();
 }
 function saveSettings(){
+ storeGame();updateRate();
  try{
-  localStorage.setItem('ReaderSettings',JSON.stringify({
-   autoSpeak:$('autoSpeak').checked,
-   keepHistory:$('keepHistory').checked,
-   interval:$('interval').value,
-   confidence:$('confidence').value,
-   ocrEngine:$('ocrEngine').value,ocrLang:$('ocrLang').value,
-   voiceRate:$('voiceRate').value,
-   history:$('keepHistory').checked?state.history:[],
-   gameProfiles:{...state.gameProfiles,[state.activeGame]:{speakers:state.speakers,order:state.speakerOrder}}, activeGame:state.activeGame,
-   speakers:state.speakers,
-   speakerOrder:state.speakerOrder,
-   useSpeakers:$('useSpeakers').checked,
-   skipName:$('skipName').checked,
-   waitSpeech:$('waitSpeech')?$('waitSpeech').checked:true
-  }));
- }catch{}
+  localStorage.setItem('ReaderSettings',JSON.stringify({version:4,activeGame:state.activeGame,gameProfiles:state.gameProfiles,history:$('keepHistory').checked?state.history:[]}));
+  $('saveState').textContent='Сохранено';
+ }catch{$('saveState').textContent='Не удалось сохранить';}
 }
-['autoSpeak','keepHistory','interval','confidence','ocrLang','useSpeakers','skipName','waitSpeech'].forEach(id=>$(id).addEventListener('change',saveSettings));
-$('voiceRate').addEventListener('input',()=>{
- $('rateValue').textContent=Number($('voiceRate').value).toFixed(2).replace('.',',')+'×';
- saveSettings();
-});
-
+$('voiceSelect').onchange=()=>{selectedVoice=state.voices[$('voiceSelect').value]?.voiceURI||'';saveSettings();};
+for(const id of optionIds)$(id).addEventListener('change',saveSettings);
+for(const id of ['voiceRate','voiceVol','contrast'])$(id).addEventListener('input',saveSettings);
 // Frame drag
 function bindDrag(){
  let mode='',sx=0,sy=0,sr=null;
@@ -337,13 +364,13 @@ function loadVoices(){
  state.voices=all.filter(v=>/^ru/i.test(v.lang)||/russian/i.test(v.name));
  if(!state.voices.length)state.voices=all.filter(v=>/^en/i.test(v.lang)).slice(0,12);
  if(!state.voices.length)state.voices=all.slice(0,12);
- const sel=$('voiceSelect'),old=sel.value;
+ const sel=$('voiceSelect');
  sel.innerHTML='<option value="">Авто (русский приоритет)</option>';
  state.voices.forEach((v,i)=>{
   const o=document.createElement('option');
   o.value=String(i);o.textContent=v.name+' · '+v.lang;sel.append(o);
  });
- if(old)sel.value=old;
+ restoreVoice();
  renderSpeakers();
 }
 if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,0);}
@@ -354,6 +381,8 @@ function speakerKey(name){
  const k=String(name).toLowerCase().trim().replace(/ё/g,'е');
  for(const key of state.speakerOrder){const c=state.speakers[key];if(c && [c.display,...(c.aliases||[])].some(a=>String(a).toLowerCase().trim().replace(/ё/g,'е')===k))return key;}
  const latin=k.replace(/[аосенрхі]/g,c=>({'а':'a','о':'o','с':'c','е':'e','н':'n','р':'p','х':'x','і':'i'})[c]).replace(/0/g,'o').replace(/1/g,'i');
+ if(k==='resident'||k==='житель')return 'житель';
+ if(latin==='jackson'||k==='джексон')return 'джексон';
  if(latin==='jason')return 'джейсон';if(latin==='lucia')return 'люсия';
  if(/^(jason|джейсон|джейзен|jason duval|джейсон дюваль)$/.test(k))return 'джейсон';
  if(/^(lucia|люсия|лусия|луция|lucia caminos|люсия каминос|лусия каминос)$/.test(k))return 'люсия';
@@ -361,7 +390,9 @@ function speakerKey(name){
 }
 function parseSpeaker(text){
   // "Люсия: привет", "Lucia — hello", "ДЖЕКСОН:"
-  const raw=String(text||'').trim();
+  const raw=String(text||'').replace('：',':').replace(/^[-—–]\s*/u,'').trim();
+  const direct=raw.match(/^([\p{L}][\p{L}\p{N}’' -]{0,39}?)\s*:\s*(.+)$/u);
+  if(direct&&direct[1].split(/\s+/).length<=3)return {name:direct[1].trim(),line:direct[2].trim()};
   const names=state.speakerOrder.flatMap(k=>{const c=state.speakers[k];return c?[c.display,...(c.aliases||[])]:[];}).filter(Boolean).sort((a,b)=>b.length-a.length);
   for(const n of names){const prefix=raw.slice(0,n.length);if(prefix.toLowerCase().replace(/ё/g,'е')!==n.toLowerCase().replace(/ё/g,'е'))continue;const tail=raw.slice(n.length);if(!/^[\s:—–-]/u.test(tail))continue;const line=tail.replace(/^\s*[:—–-]?\s*/u,'');if(line)return {name:n,line};}
   const m=raw.match(/^([\p{L}][\p{L}\p{N}'’\-]*(?:[ \t]+[\p{L}][\p{L}'’\-]*){0,2})\s*[:—–]\s*(.+)$/u);
@@ -384,14 +415,14 @@ function ensureSpeaker(name){
   const key=speakerKey(name);
   if(Object.hasOwn(state.speakers,key))return state.speakers[key];
   if(['__proto__','constructor','prototype'].includes(key))return null;
-  const idx=state.speakerOrder.length;
-  const presetIndex=key==='джейсон'?6:key==='люсия'?5:idx % TIMBRE_PRESETS.length;
+  
+  const presetIndex=['джейсон','джексон','jackson'].includes(key)?2:key==='люсия'?1:0;
   const preset=TIMBRE_PRESETS[presetIndex];
   const conf={
-    display:key==='джейсон'?'Джейсон':key==='люсия'?'Люсия':name,
-    aliases:key==='джейсон'?['Jason','Джейсон Дюваль','Jason Duval']:key==='люсия'?['Lucia','Лусия','Луция','Люсия Каминос','Lucia Caminos']:[],
-    voiceURI:state.voices.length>1?state.voices[idx % state.voices.length].voiceURI:null,
-    voiceIndex: state.voices.length>1 ? (idx % state.voices.length) : -1,
+    display:key==='житель'?'Житель':key==='джексон'?'Джексон':key==='джейсон'?'Джейсон':key==='люсия'?'Люсия':name,
+    aliases:key==='житель'?['Resident']:key==='джексон'?['Jackson']:key==='джейсон'?['Jason','Джейсон Дюваль','Jason Duval']:key==='люсия'?['Lucia','Лусия','Луция','Люсия Каминос','Lucia Caminos']:[],
+    voiceURI:null,
+    voiceIndex:-1,
     pitch: preset.pitch,
     rateMul: preset.rateMul,
     timbre: presetIndex
@@ -430,7 +461,7 @@ function renderSpeakers(){
     testBtn.className='secondary';
     testBtn.style.minHeight='34px';
     testBtn.style.padding='6px 12px';
-    testBtn.textContent='▶ Тест';
+    testBtn.textContent='Послушать';
     testBtn.onclick=()=>{
       primeSpeech();
       doSpeak('Это голос персонажа '+conf.display, true, conf);
@@ -438,26 +469,28 @@ function renderSpeakers(){
     top.append(nameEl, testBtn);
 
     const timbreSel=document.createElement('select');
+    if(conf.timbre===-1)timbreSel.add(new Option('Свой тембр','-1',true,true));
     TIMBRE_PRESETS.forEach((pr,i)=>{
       const o=document.createElement('option');
       o.value=String(i);
-      o.textContent=pr.label+' (pitch '+pr.pitch.toFixed(2)+')';
+      o.textContent=pr.label;
       if(Number(conf.timbre)===i || (conf.timbre==null && Math.abs(conf.pitch-pr.pitch)<0.02))o.selected=true;
       timbreSel.append(o);
     });
     timbreSel.onchange=()=>{
+      if(timbreSel.value==='-1')return;
       const pr=TIMBRE_PRESETS[Number(timbreSel.value)]||TIMBRE_PRESETS[0];
       conf.timbre=Number(timbreSel.value);
       conf.pitch=pr.pitch;
       conf.rateMul=pr.rateMul;
-      saveSettings();
+      saveSettings();renderSpeakers();
     };
 
     const voiceSel=document.createElement('select');
     voiceSel.style.marginTop='6px';
     const autoO=document.createElement('option');
     autoO.value='-1';
-    autoO.textContent=state.voices.length<=1 ? 'Системный голос (Милена и т.п.)' : 'Авто из списка';
+    autoO.textContent='Голос игры';
     voiceSel.append(autoO);
     state.voices.forEach((v,i)=>{
       const o=document.createElement('option');
@@ -470,26 +503,78 @@ function renderSpeakers(){
 
     const sliders=document.createElement('div');
     for(const [field,label,min,max] of [['pitch','Высота',0.65,1.4],['rateMul','Темп',0.8,1.2]]){
-      const l=document.createElement('label'), r=document.createElement('input');r.type='range';r.min=min;r.max=max;r.step=.05;r.value=conf[field]||1;l.textContent=label+' '+Number(r.value).toFixed(2);r.oninput=()=>{conf[field]=Number(r.value);l.textContent=label+' '+Number(r.value).toFixed(2);saveSettings();};sliders.append(l,r);
+      const l=document.createElement('label'), r=document.createElement('input');r.type='range';r.min=min;r.max=max;r.step=.01;r.value=conf[field]||1;r.setAttribute('aria-label',label+' '+conf.display);l.textContent=label+' '+Number(r.value).toFixed(2);r.oninput=()=>{conf[field]=Number(r.value);
+      if(conf.timbre!==-1){conf.timbre=-1;timbreSel.add(new Option('Свой тембр','-1'));timbreSel.value='-1';}
+      l.textContent=label+' '+Number(r.value).toFixed(2);saveSettings();};sliders.append(l,r);
     }
-    const edit=document.createElement('button');edit.className='secondary';edit.textContent='Изменить имя / варианты';edit.onclick=()=>{const n=prompt('Имя персонажа',conf.display);if(n===null||!n.trim())return;const other=speakerKey(n);if(other!==key&&state.speakers[other]){alert('Имя уже используется');return;}const a=prompt('Другие варианты имени через запятую',(conf.aliases||[]).join(', '));if(a===null)return;conf.display=n.trim();conf.aliases=a.split(',').map(x=>x.trim()).filter(Boolean);saveSettings();renderSpeakers();};
+    timbreSel.setAttribute('aria-label','Тембр '+conf.display);voiceSel.setAttribute('aria-label','Голос '+conf.display);
+    const edit=document.createElement('button');edit.className='secondary';edit.textContent='Изменить имя / варианты';edit.onclick=()=>{const n=prompt('Имя персонажа',conf.display);if(n===null||!n.trim())return;const other=speakerKey(n);if(other!==key&&state.speakers[other]){alert('Имя уже используется');return;}const a=prompt('Другие варианты имени через запятую',(conf.aliases||[]).join(', '));if(a===null)return;const variants=a.split(',').map(x=>x.trim()).filter(Boolean);if(variants.some(v=>speakerKey(v)!==key&&Object.hasOwn(state.speakers,speakerKey(v)))){alert('Один из вариантов уже занят.');return;}conf.display=n.trim();conf.aliases=variants;saveSettings();renderSpeakers();};
     const del=document.createElement('button');del.className='secondary';del.textContent='Удалить';del.onclick=()=>{if(!confirm('Удалить '+conf.display+'?'))return;delete state.speakers[key];state.speakerOrder=state.speakerOrder.filter(k=>k!==key);saveSettings();renderSpeakers();};
-    wrap.append(top, edit,del,timbreSel, voiceSel,sliders);
+    const aliases=document.createElement('small');aliases.textContent=(conf.aliases||[]).join(' · ')||'Имя перед двоеточием';
+    const actions=document.createElement('div');actions.className='grid2';actions.append(edit,del);
+    const options=document.createElement('div');options.className='grid2 castSelect';voiceSel.style.marginTop='0';options.append(timbreSel,voiceSel);
+    wrap.append(top,aliases,options,sliders,actions);
     el.append(wrap);
   });
 }
 
-function storeGame(){state.gameProfiles[state.activeGame]={speakers:state.speakers,order:state.speakerOrder};}
-function renderGames(){const el=$('gameProfile');el.replaceChildren();for(const n of new Set([...Object.keys(state.gameProfiles),state.activeGame])){const o=document.createElement('option');o.value=n;o.textContent=n;el.append(o);}el.value=state.activeGame;}
-function switchGame(n){resetLines();clearFrames();if(cal)$('cancelCal').click();storeGame();state.activeGame=n;const p=state.gameProfiles[n]||{speakers:{},order:[]};state.speakers=p.speakers;state.speakerOrder=p.order;storeGame();saveSettings();renderGames();renderSpeakers();}
+function renderGames(){
+ const el=$('gameProfile');el.replaceChildren();
+ for(const n of Object.keys(state.gameProfiles))el.add(new Option(n,n));
+ el.value=state.activeGame;
+ $('deleteGame').disabled=el.options.length<2;
+ $('profileTitle').textContent=state.activeGame;
+}
+function switchGame(n,remove=false){
+ if(!Object.hasOwn(state.gameProfiles,n)||n===state.activeGame)return;
+ if(cal)$('cancelCal').click();
+ const original=state.activeGame,wasEngine=$('ocrEngine').value,wasLang=getOcrLangs().join();
+ if(!remove)storeGame();
+ profileEpoch++;stopSpeech(false);resetLines();clearFrames();centers=[];
+ state.lastSpoken=state.stableText='';state.blankFrames=state.absentSince=0;
+ $('recognized').textContent='Ожидаю субтитры…';$('speakerBadge').textContent='—';
+ state.activeGame=n;
+ applyProfile(state.gameProfiles[n]);setTranslation();
+ if(remove){delete state.gameProfiles[original];delete learnedProfiles[original];saveLearned();renderGames();}
+ saveSettings();
+ $('calInfo').textContent=learned()?.length?'Сохранено образцов: '+learned().length:'Выберите рамку и запустите калибровку.';
+ logOCR('profile changed',n,0,{settings:optionsNow(),rect:{...rect}});
+ setStatus('Активный профиль «'+n+'»','ok');
+ if((state.loop||state.starting)&&(wasEngine!==$('ocrEngine').value||(state.activeEngine==='Tesseract'&&wasLang!==getOcrLangs().join())))$('ocrLang').dispatchEvent(new Event('change'));
+ if($('bleep').checked)unlockBeep();
+}
+function gameName(promptText,initial=''){
+ const n=prompt(promptText,initial)?.trim();
+ if(!n)return;
+ if(n.length>60||['__proto__','constructor','prototype'].includes(n)||Object.hasOwn(state.gameProfiles,n)){alert('Введите уникальное название до 60 символов.');return;}
+ return n;
+}
 $('gameProfile').onchange=()=>switchGame($('gameProfile').value);
-$('addGame').onclick=()=>{const n=prompt('Название игры')?.trim();if(n&&!['__proto__','constructor','prototype'].includes(n))switchGame(n);};
-$('renameGame').onclick=()=>{const n=prompt('Название игры',state.activeGame)?.trim();if(!n||n===state.activeGame||Object.hasOwn(state.gameProfiles,n)||['__proto__','constructor','prototype'].includes(n))return;delete state.gameProfiles[state.activeGame];state.activeGame=n;storeGame();saveSettings();renderGames();};
-$('deleteGame').onclick=()=>{if(!confirm('Удалить профиль игры и её персонажей?'))return;delete state.gameProfiles[state.activeGame];state.activeGame=Object.keys(state.gameProfiles)[0]||'Основной';const p=state.gameProfiles[state.activeGame]||{speakers:{},order:[]};state.speakers=p.speakers;state.speakerOrder=p.order;saveSettings();renderGames();renderSpeakers();};
+$('addGame').onclick=()=>{
+ const n=gameName('Название новой игры');if(!n)return;
+ state.gameProfiles[n]={options:{...factory,bleep:$('bleep').checked},rect:{...defaults},speakers:{},order:[]};
+ switchGame(n);
+};
+$('cloneGame').onclick=()=>{
+ const n=gameName('Название копии',state.activeGame+' (копия)');if(!n)return;
+ storeGame();state.gameProfiles[n]=JSON.parse(JSON.stringify(state.gameProfiles[state.activeGame]));
+ if(learned()){learnedProfiles[n]=JSON.parse(JSON.stringify(learned()));saveLearned();}
+ switchGame(n);
+};
+$('renameGame').onclick=()=>{
+ const n=gameName('Новое название',state.activeGame);if(!n)return;
+ if(learned()){learnedProfiles[n]=learned();delete learnedProfiles[state.activeGame];saveLearned();}
+ delete state.gameProfiles[state.activeGame];state.activeGame=n;saveSettings();renderGames();
+};
+$('deleteGame').onclick=()=>{
+ const other=Object.keys(state.gameProfiles).find(n=>n!==state.activeGame);
+ if(other&&confirm('Удалить «'+state.activeGame+'» вместе с голосами, настройками и калибровкой?'))switchGame(other,true);
+};
 $('gtaVoices').onclick=()=>{ensureSpeaker('Джейсон');ensureSpeaker('Люсия');};
-$('addSpeaker').onclick=()=>{const n=$('newSpeaker').value.trim();if(n){ensureSpeaker(n);$('newSpeaker').value='';}};
+$('addSpeaker').onclick=()=>{const n=$('newSpeaker').value.replace(/[:：]+\s*$/u,'').trim();if(n){ensureSpeaker(n);$('newSpeaker').value='';}};
 if($('resetSpeakers')){
   $('resetSpeakers').onclick=()=>{
+    if(!confirm('Удалить всех персонажей активной игры?'))return;
     state.speakers={};state.speakerOrder=[];
     saveSettings();renderSpeakers();
     if($('speakerBadge'))$('speakerBadge').textContent='—';
@@ -498,7 +583,7 @@ if($('resetSpeakers')){
 }
 if($('replayLast')){
   $('replayLast').onclick=()=>{
-    const t=state.lastSpoken||$('recognized').textContent;
+    const t=state.lastSpoken||($('translateEN').checked?'':$('recognized').textContent);
     if(!t||t==='Ожидаю субтитры…'){setStatus('Нечего повторять.');return;}
     primeSpeech();
     speakRecognized(t);
@@ -508,8 +593,10 @@ if($('replayLast')){
 
 const isAndroid=/Android/i.test(navigator.userAgent||'');
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('iosNote').hidden=!isIOS;
 
 function stopSpeech(reason){
+ clearTranslations();
  cancelBeep();
  speechEpoch++;
  try{speechSynthesis.cancel();}catch{}
@@ -665,6 +752,7 @@ function speakSegment(text,forceUser=false,speakerConf=null,queued=false,done=dr
   if(ix!==''&&state.voices[Number(ix)])u.voice=state.voices[Number(ix)];
   else if(!isIOS&&!isAndroid&&state.voices.length)u.voice=state.voices[0];
  }
+ if($('translateEN').checked&&u.voice&&!/^ru/i.test(u.voice.lang))u.voice=null;
  if($('onlyLocal').checked && (!u.voice || !u.voice.localService)){
   const local=state.allVoices.find(v=>v.localService&&/^ru/i.test(v.lang));
   if(local)u.voice=local;else if(isIOS||isAndroid){u.voice=null;u.lang='ru-RU';}else{setStatus('Нет локального русского голоса. Установите его в системе или отключите ограничение.','error');return false;}
@@ -673,12 +761,15 @@ function speakSegment(text,forceUser=false,speakerConf=null,queued=false,done=dr
  if(u.voice&&u.voice.lang)u.lang=String(u.voice.lang).replace('_','-');
  else u.lang='ru-RU';
 
- let started=false;
+ const submitted=performance.now();let started=false;
  state.activeUtterance=u;
  let watchdog;
  u.onstart=()=>{
  if(epoch!==speechEpoch)return;
   started=true;
+  const delay=Math.round(performance.now()-submitted);
+  timing('speechStart',delay);
+  logOCR('speech start',text,0,{delay,rate:u.rate,pitch:u.pitch,voice:u.voice?.name||'auto',speaker:speakerConf?.display});
  clearTimeout(watchdog);
  watchdog=setTimeout(()=>{if(epoch===speechEpoch&&state.speaking){speechEpoch++;state.speaking=false;state.activeUtterance=null;
  try{speechSynthesis.cancel();}catch{}
@@ -689,6 +780,7 @@ function speakSegment(text,forceUser=false,speakerConf=null,queued=false,done=dr
  };
  u.onend=()=>{
  if(epoch!==speechEpoch)return;
+ logOCR('speech end','',0,{elapsed:Math.round(performance.now()-submitted)});
   speechEpoch++;clearTimeout(watchdog);state.activeUtterance=null;
   state.speaking=false;
   if(state.loop)setStatus('Слушаю субтитры…','ok');
@@ -698,7 +790,7 @@ function speakSegment(text,forceUser=false,speakerConf=null,queued=false,done=dr
  if(epoch!==speechEpoch)return;
   speechEpoch++;clearTimeout(watchdog);state.activeUtterance=null;
   state.speaking=false;
-  const err=e&&e.error?e.error:'ошибка';if(err!=='not-allowed'&&speechQueue.length){logOCR('speech error',text);drainSpeech();return;}if(forceUser)$('manualStatus').textContent='Ошибка синтеза: '+err;
+  const err=e&&e.error?e.error:'ошибка';logOCR('synthesis error',err);if(err!=='not-allowed'&&speechQueue.length){logOCR('speech error',text);drainSpeech();return;}if(forceUser)$('manualStatus').textContent='Ошибка синтеза: '+err;
   // If blocked — show the big button so user can force with gesture
   if(state.pendingText||text){
    state.pendingText=text;
@@ -718,6 +810,7 @@ function speakSegment(text,forceUser=false,speakerConf=null,queued=false,done=dr
   setTimeout(()=>{
    // If onstart never fired — treat as blocked
    if(!started && epoch===speechEpoch){
+    logOCR('speech blocked',text);
     speechEpoch++;state.activeUtterance=null;
     try{speechSynthesis.cancel();}catch{}
     state.speaking=false;
@@ -757,8 +850,8 @@ function playLine(rawText,queued=false){
   const {name, line}=parseSpeaker(rawText);
   if(name){
    conf=ensureSpeaker(name);
-   badge=name;
-   speakText=$('skipName').checked ? line : (name+'. '+line);
+   badge=conf?.display||name;
+   speakText=$('skipName').checked ? line : (badge+'. '+line);
   }
  }
  if($('speakerBadge'))$('speakerBadge').textContent=badge;
@@ -768,7 +861,7 @@ function playLine(rawText,queued=false){
 
 // Big fallback button — always works because it is a direct user gesture
 $('speakNow').onclick=()=>{
- const raw=state.pendingText||$('recognized').textContent;
+ const raw=state.pendingText||($('translateEN').checked?state.stableText:$('recognized').textContent);
  if(!raw||raw==='Ожидаю субтитры…')return;
  primeSpeech();
  let speakText=raw, conf=null;
@@ -807,7 +900,7 @@ if(isAndroid){
 // ========== TEXT ==========
 function cleanText(s){
  // OCR noise + common confusions on game subtitles
- return (s||'')
+ return (s||'').replace(/：/g,':')
   .replace(/\r/g,' ').replace(/\n+/g,' ')
   // pipe / broken bars often read as letter I or l
   .replace(/[|¦]/g,'I')
@@ -911,7 +1004,11 @@ function relation(oldText,newText){
  if(a===b)return 'same';
  if(a.replace(/ /g,'')===b.replace(/ /g,''))return 'same';
  const first=parseSpeaker(oldText),second=parseSpeaker(newText);
- if(first.name&&second.name&&normKey(first.name)!==normKey(second.name))return 'new';
+ if(first.name&&second.name){
+  if(speakerKey(first.name)!==speakerKey(second.name))return 'new';
+  if(normKey(first.line)===normKey(second.line))return 'same';
+ }
+ if(second.name&&!first.name)return 'new';
  
  if(b.startsWith(a+' '))return 'extension';
  if(a.startsWith(b+' ')||a.endsWith(' '+b)||a.includes(' '+b+' '))return 'fragment';
@@ -948,8 +1045,8 @@ function filterReadings(data){
  const rows=data.lines?.length?data.lines:String(data.text||'').split('\n').map(text=>({text,confidence:data.confidence}));
  const result=[];
  for(const row of rows){
-  const text=repairRepeats(cleanText(row.text)),conf=Number(row.confidence)||0;
-  if(!text)continue;
+  const text=$('translateEN').checked?cleanText(englishRow(row.text)):repairRepeats(cleanText(row.text)),conf=Number(row.confidence)||0;
+  if(!text||($('translateEN').checked&&!/[a-z]/i.test(text)))continue;
   const count=(text.match(/\p{L}/gu)||[]).length;
   let reason='',verify=false;
   if(conf<Number($('minConf').value)||!looksLikeSubtitle(text))reason='row quality';
@@ -965,11 +1062,11 @@ function filterReadings(data){
    else if(/(\p{L})\1{4,}/iu.test(body)||/[а-яё][a-z]|[a-z][а-яё]/iu.test(body))reason='letter noise';
    else if(unknown&&/[бвгджзйклмнпрстфхцчшщ]{5}/iu.test(body))reason='unlikely word';
    else if(unknown&&!(rareName&&conf>=89)&&!(words.length>1&&conf>=94&&/[.!?…]$/u.test(body)))reason='unknown sequence';
-   else if(camera&&$('ocrLang').value==='rus'&&!words.length&&/[a-z]/i.test(body)&&conf<92)reason='unexpected script';
-   verify=unknown||hits*2<words.length||(camera&&(conf<91||count<5||!words.length));
+   else if(camera&&!$('translateEN').checked&&$('ocrLang').value==='rus'&&!words.length&&/[a-z]/i.test(body)&&conf<92)reason='unexpected script';
+   verify=unknown||hits*2<words.length||(camera&&(conf<91||count<5||(!words.length&&!$('translateEN').checked)));
   }
   if(reason){metrics.noiseRows=(metrics.noiseRows||0)+1;logOCR(reason,text,conf);continue;}
-  if(camera&&guard&&count<3&&!/^(?:да|ну|мы|ты|он|вы|эй|ок|ой|ах|ух|ох|ау|го|ха|но|не|во|га|фу|уж|их|им|ее|её|як|hi|no|go|ok)$/iu.test(normKey(text))&&!/[!?]|\d/.test(text))continue;
+  if(camera&&guard&&!$('translateEN').checked&&count<3&&!/^(?:да|ну|мы|ты|он|вы|эй|ок|ой|ах|ух|ох|ау|го|ха|но|не|во|га|фу|уж|их|им|ее|её|як|hi|no|go|ok)$/iu.test(normKey(text))&&!/[!?]|\d/.test(text))continue;
   if(camera&&guard&&(!/^[А-ЯЁA-Z]/u.test(text)||row.bbox&&(row.bbox.x0<=5||row.bbox.x1>=canvas.width-5)))verify=true;
   const instant=conf>=Number($('instant').value)&&(count>=Number($('minLetters').value)||conf>=88);
   result.push({...row,text,confidence:conf,need:instant&&!verify?1:Math.max(2,Number($('confidence').value))});
@@ -986,7 +1083,7 @@ function cameraFragment(oldText,newText){
  if(y.length<3||x.length<5)return false;
  if(/(?:^| )не(?: |$)/.test(a)!==/(?:^| )не(?: |$)/.test(b))return false;
  const first=parseSpeaker(oldText),second=parseSpeaker(newText);
- if(second.name&&normKey(first.name)!==normKey(second.name))return false;
+ if(second.name&&(!first.name||speakerKey(first.name)!==speakerKey(second.name)))return false;
  if(/^(?:да|нет|стой|стоп|иди|жди|все|ладно|давай|хватит|тихо|уходи|пошли|назад|вперед|помоги|хорошо|быстрее|беги|сейчас|спасибо|пока)$/u.test(b))return false;
  // A complete standalone reply is not necessarily a crop of a similar word.
  if(/^[А-ЯЁA-Z][а-яёa-z]+[.!?…]$/u.test(newText)&&!a.split(' ').includes(b))return false;
@@ -1059,7 +1156,7 @@ function trackLines(rows,now,manual=false){
    }
   }
   // Some OCR engines flatten two physical rows into a single string.
-  if(spoken===line){
+  if(spoken===line&&!parseSpeaker(line).name){
    const key=normKey(line);
    const suffix=seenLines.map(r=>normKey(r.text)).filter(k=>k.length>=8&&k.includes(' ')&&key.endsWith(' '+k)).sort((a,b)=>b.length-a.length)[0];
    if(suffix){
@@ -1084,11 +1181,85 @@ function trackLines(rows,now,manual=false){
  if(next.length)lastSample=null;
  return reflow?[]:fresh;
 }
+let translator=null,translationEpoch=0,processing=false;
+const jobs=[];
+function clearTranslations(){
+ translationEpoch++;
+ jobs.length=0;
+}
+function enableTranslation(){
+ if(translator)return;
+ $('translationInfo').textContent='Загружаю переводчик на устройство…';
+ try{
+  const engine=new LiveTranslator();
+  translator=engine;
+  engine.ready.then(()=>{
+   if(translator===engine)$('translationInfo').textContent='Переводчик готов · EN → RU';
+  }).catch(e=>{
+   if(translator!==engine)return;
+   engine.close();jobs.length=0;
+   $('translationInfo').textContent='Не удалось загрузить переводчик. Проверьте папку translate и включите перевод заново. '+e.message;
+  });
+ }catch(e){$('translationInfo').textContent='Перевод недоступен. '+e.message;}
+}
+function setTranslation(){
+ const on=$('translateEN').checked;
+ clearTranslations();
+ $('translationPanel').hidden=!on;
+ $('ocrLang').disabled=on;
+ $('ocrLang').hidden=on;
+ document.querySelector('label[for="ocrLang"]').textContent=on?'Язык OCR · английский (перевод включён)':'Язык OCR';
+ $('translationInfo').hidden=!on;
+ $('translated').textContent='Ожидаю английские субтитры…';
+ if(on)enableTranslation();
+ else{const old=translator;translator=null;old?.close();}
+}
+$('translateEN').addEventListener('change',()=>{
+ stopSpeech(false);resetLines();clearFrames();state.lastSpoken='';state.stableText='';
+ setTranslation();
+ if((state.loop||state.starting)&&state.activeEngine==='Tesseract')$('ocrLang').dispatchEvent(new Event('change'));
+});
+async function pumpTranslations(){
+ if(processing)return;
+ processing=true;
+ try{
+  while(jobs.length){
+   const job=jobs.shift(),engine=translator;
+   if(!engine||engine.closed)continue;
+   const start=performance.now();
+   try{
+    const {name,line}=parseSpeaker(job.text);
+    const translated=await engine.translate(line);
+    const ru=name?(state.speakers[speakerKey(name)]?.display||name)+': '+translated:translated;
+    if(job.epoch!==translationEpoch||!state.loop||engine!==translator)continue;
+    const ms=Math.round(performance.now()-start);
+    $('translationInfo').textContent='EN → RU · '+ms+' мс · в очереди '+jobs.length;
+    $('translated').textContent=ru;
+    timing('translation',ms);logOCR('translated',ru,0,{ms});
+    showAndSpeak(ru,job.speak?ru:'');
+   }catch(e){
+    if(job.epoch===translationEpoch){logOCR('translation error',e.message);$('translationInfo').textContent='Ошибка перевода. '+e.message;}
+   }
+  }
+ }finally{processing=false;}
+}
+function translateLine(text){
+ if(!translator||translator.closed)return;
+ if(jobs.length>=32){metrics.translationDrops=(metrics.translationDrops||0)+1;logOCR('translation overflow',jobs.shift().text);}
+ jobs.push({text,epoch:translationEpoch,speak:$('autoSpeak').checked});
+ pumpTranslations();
+}
+// The bilingual OCR model sometimes emits Cyrillic lookalikes inside English words.
+function englishRow(raw){
+ const map={А:'A',В:'B',С:'C',Е:'E',Н:'H',К:'K',М:'M',О:'O',Р:'P',Т:'T',Х:'X',а:'a',е:'e',о:'o',р:'p',с:'c',у:'y',х:'x',і:'i',І:'I',к:'k',т:'t'};
+ return raw.replace(/[А-Яа-яёЁіІ]/gu,c=>map[c]||c);
+}
+
 function showAndSpeak(text, spoken=text){
- state.stableText=text;
- $('recognized').textContent=text;
+ state.stableText=text;state.lastSpoken=text;
+ if(!$('translateEN').checked)$('recognized').textContent=text;
  if($('keepHistory').checked){
-  state.history.unshift({text,time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})});
+  state.history.unshift({text,game:state.activeGame,time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})});
   state.history=state.history.slice(0,40);
   renderHistory();
   saveSettings();
@@ -1100,7 +1271,7 @@ function renderHistory(){
  if(!state.history.length){el.innerHTML='<div class="empty">История пуста.</div>';return;}
  state.history.forEach(item=>{
   const w=document.createElement('div');w.className='history-item';
-  const sm=document.createElement('small');sm.textContent=item.time;
+  const sm=document.createElement('small');sm.textContent=item.time+(item.game?' · '+item.game:'');
   const d=document.createElement('div');d.textContent=item.text;
   w.append(sm,d);el.append(w);
  });
@@ -1112,13 +1283,14 @@ $('manualSpeak').onclick=()=>{
  const t=cleanText($('manualText').value);
  if(!t){$('manualStatus').textContent='Введи фразу.';return;}
  $('manualStatus').textContent='Озвучиваю…';
- doSpeak(t,true);
+ const {name,line}=parseSpeaker(t);
+ if(name&&$('useSpeakers').checked)doSpeak($('skipName').checked?line:t,true,ensureSpeaker(name));else doSpeak(t,true);
  
 };
 
 // ========== OCR rus+eng ==========
 function getOcrLangs(){
- const v=$('ocrLang').value||'rus';
+ const v=$('translateEN').checked?'eng':$('ocrLang').value||'rus';
  if(v==='eng')return ['eng'];
  if(v==='rus+eng')return ['rus','eng'];
  return ['rus'];
@@ -1133,7 +1305,14 @@ async function makePaddle(){
  try{await call({init:true});}catch(e){fail(e);throw e;}
  return {recognize(c,pixels){pixels=pixels||c.getContext('2d').getImageData(0,0,c.width,c.height).data;return call({pixels,w:c.width,h:c.height,guard:!cal&&$('noiseGuard').checked},[pixels.buffer]);},terminate(){fail(Error('Stopped'));}};
 }
-async function ensureWorker(forceReload=false){
+let workerSetup=Promise.resolve(),loadingWorkers=0;
+function ensureWorker(forceReload=false){
+ loadingWorkers++;
+ const result=workerSetup.then(()=>configureWorker(forceReload)).finally(()=>{loadingWorkers--;});
+ workerSetup=result.catch(()=>{});
+ return result;
+}
+async function configureWorker(forceReload=false){
  const langs=getOcrLangs();
  const mode=$('ocrEngine').value;const key=mode+':'+langs.join('+');
  if(state.worker && state.workerLangKey===key && !forceReload)return;
@@ -1174,9 +1353,9 @@ async function ensureWorker(forceReload=false){
 $('ocrEngine').addEventListener('change',()=>{$('ocrLang').dispatchEvent(new Event('change'));});
 $('ocrLang').addEventListener('change',async()=>{
  saveSettings();
- if(!state.loop)return;
+ if(!state.loop&&!state.starting)return;
  try{
-  setStatus('Меняю язык OCR…');
+  profileEpoch++;clearFrames();setStatus('Меняю язык OCR…');
   await ensureWorker(true);
   state.candidate='';state.candidateBest='';state.candidateCount=0;resetLines();
   setStatus('Язык OCR обновлён. Продолжаю.','ok');
@@ -1246,8 +1425,8 @@ function clearFrames(){frameQueue.length=0;lastSample=null;activeFrame=null;}
 function plateLike(t){const x=t.trim().toUpperCase().replace(/[\s-]/g,'');return /^(?:[АВЕКМНОРСТУХABEKMHOPCTYX]\d{3}[АВЕКМНОРСТУХABEKMHOPCTYX]{2}\d{0,3}|[A-ZА-Я]{1,3}\d{2,5}[A-ZА-Я]{0,3}|\d{2,4}[A-ZА-Я]{1,3}\d{0,3})$/u.test(x);}
 function subtitleLines(lines,w,h){return lines.filter(l=>{if(plateLike(l.text))return false;if(!l.bbox)return true;const b=l.bbox;return Math.abs((b.x0+b.x1)/2/w-.5)<=.28;});}
 async function scanOnce(manual=false){
- if(cal?.done||!state.loop||state.paused||state.busy||!state.worker||!state.stream||video.readyState<2)return;
- state.busy=true; const t0=performance.now(), stream=state.stream;
+ if(loadingWorkers||cal?.done||!state.loop||state.paused||state.busy||!state.worker||!state.stream||video.readyState<2)return;
+ state.busy=true; const profile=profileEpoch,t0=performance.now(), stream=state.stream, translating=$('translateEN').checked;
  try{
   activeFrame=null;
   if(!cal&&!manual&&$('smartFrames').checked){
@@ -1265,7 +1444,7 @@ async function scanOnce(manual=false){
    if(!pixels)return;
    if(!cal&&!manual&&$('smartFrames').checked)lastSample={sig:frameSignature(canvas,pixels),at:Date.now()};
   }
-  let result;try{result=state.activeEngine==='PaddleOCR'?await state.worker.recognize(canvas,pixels):await state.worker.recognize(canvas);}catch(e){if(!state.loop||state.stream!==stream||state.activeEngine!=='PaddleOCR'||$('ocrEngine').value!=='auto')throw e;$('ocrEngine').value='tesseract';saveSettings();await ensureWorker(true);result=await state.worker.recognize(canvas);}let {data}=result;
+  let result;try{result=state.activeEngine==='PaddleOCR'?await state.worker.recognize(canvas,pixels):await state.worker.recognize(canvas);}catch(e){if(profile!==profileEpoch)return;if(!state.loop||state.stream!==stream||state.activeEngine!=='PaddleOCR'||$('ocrEngine').value!=='auto')throw e;$('ocrEngine').value='tesseract';saveSettings();await ensureWorker(true);result=await state.worker.recognize(canvas);}let {data}=result;
   if(!cal&&$('learnedFilter').checked&&learned()&&state.activeEngine==='PaddleOCR'){
    const all=data.lines||[], strict=$('calStrict').value==='0.7';
    const ls=all.filter(l=>{if(plateLike(l.text))return false;if(matchesLearned(l,canvas))return true;if(strict)return false;return looksLikeSubtitle(cleanText(l.text))||!!parseSpeaker(l.text).name;});
@@ -1273,13 +1452,14 @@ async function scanOnce(manual=false){
    if(all.length&&ls.length!==all.length)data={...data,lines:ls,text:ls.map(l=>l.text).join('\n'),confidence:ls.reduce((a,l)=>a+l.confidence,0)/Math.max(1,ls.length)};
   }
   if($('subtitleOnly').checked&&!cal){if(state.activeEngine==='PaddleOCR'&&data.lines?.length){const ls=subtitleLines(data.lines,canvas.width,canvas.height);if(ls.length!==data.lines.length)logOCR('subtitle geometry / plate',data.text,data.confidence);data={...data,lines:ls,text:ls.map(l=>l.text).join('\n'),confidence:ls.reduce((a,l)=>a+l.confidence,0)/Math.max(1,ls.length)};}else if(plateLike(data.text))data={...data,text:'',confidence:0};}
-  if(!state.loop||state.paused||state.stream!==stream)return;
+  if(profile!==profileEpoch||!state.loop||state.paused||state.stream!==stream||translating!==$('translateEN').checked)return;
   const rawEmpty=!/\p{L}/u.test(result.data.text||'');
   const readings=cal?[]:filterReadings(data);
   if(!cal)data={...data,text:readings.map(r=>r.text).join(' '),confidence:readings.reduce((v,r)=>Math.max(v,r.confidence),0),lines:readings};
   const text=cleanText(data.text), now=Date.now(), letters=text.match(/\p{L}/gu)||[];
   const conf=Number(data.confidence)||0;
-  metrics.scans++;metrics.ms=Math.round(performance.now()-t0);
+  metrics.scans++;metrics.ms=Math.round(performance.now()-t0);timing('ocr',metrics.ms);refreshStats();
+  if(!cal&&data.text&&result.data.text!==data.text)logOCR('OCR before filtering',String(result.data.text).slice(0,450),result.data.confidence);
   $('diagnostics').textContent=`${state.activeEngine} · Текст: ${text.slice(0,160)||'—'} · OCR ${metrics.ms} мс · ${Math.round(conf)}% · кадров ${metrics.scans} · принято ${metrics.accepted} · шум кадров ${metrics.rejected} · отсеяно строк ${metrics.noiseRows||0} · повторы ${metrics.duplicates} · очередь ${speechQueue.length} · пропущено очередью ${metrics.dropped||0} · буфер ${frameQueue.length} · потери кадров ${metrics.frameDrops||0}`;
   const named=parseSpeaker(text).name;
   const lines=(data.lines||[]).filter(l=>l.bbox&&l.confidence>=60);
@@ -1309,12 +1489,19 @@ async function scanOnce(manual=false){
    return;
   }
   if(center!==null&&conf>=75){centers.push(center);centers=centers.slice(-25);}
-  const spoken=fresh.join(' ');
-  metrics.accepted++;logOCR('accepted',spoken,conf);
-  showAndSpeak(spoken);
+  const turns=[];
+  for(const row of fresh){
+   if(!turns.length||parseSpeaker(row).name)turns.push(row);
+   else turns[turns.length-1]+=' '+row;
+  }
+  for(const spoken of turns){
+   metrics.accepted++;logOCR('accepted',spoken,conf);
+   if($('translateEN').checked)translateLine(spoken);
+   else showAndSpeak(spoken);
+  }
   $('recognized').textContent=text;
   setStatus('OCR '+Math.round(conf)+'% · '+Math.round(performance.now()-t0)+' мс','ok');
- }catch(e){setStatus('Ошибка OCR: '+(e.message||e),'error');}finally{state.busy=false;}
+ }catch(e){logOCR('OCR error',e.message);setStatus('Ошибка OCR: '+(e.message||e),'error');}finally{state.busy=false;}
 }
 let loopRunning=false;
 async function scanLoop(){
@@ -1339,6 +1526,9 @@ async function beginFromStream(stream, mode){
   state.captureMode=mode;
   video.srcObject=stream;
   await Promise.all([video.play(),ensureWorker()]);
+  const info=stream.getVideoTracks()[0]?.getSettings?.()||{};
+  lastStream={mode,width:video.videoWidth,height:video.videoHeight,fps:info.frameRate};
+  logOCR('capture start','',0,{capture:lastStream,rect:{...rect},settings:optionsNow()});
   $('placeholder').classList.add('hidden');
   video.style.display='block';
   selection.style.display='block';
@@ -1349,7 +1539,7 @@ async function beginFromStream(stream, mode){
   if($('startScreen'))$('startScreen').disabled=true;
   $('stop').disabled=false;
   $('testFrame').disabled=false;
-  if($('pauseScan')){$('pauseScan').disabled=false;$('pauseScan').textContent='⏸ Пауза распознавания';}
+  if($('pauseScan')){$('pauseScan').disabled=false;$('pauseScan').textContent='Пауза';}
   const label=mode==='screen'?'ЭКРАН / REMOTE PLAY':'КАМЕРА АКТИВНА';
   setBadge(label,'live');
   setStatus(mode==='screen'
@@ -1415,6 +1605,7 @@ async function startScreen(){
 }
 
 function stopCapture(){
+ logOCR('capture stop');
  state.starting=false;
  state.loop=false;clearInterval(frameTimer);clearFrames();
  loopRunning=false;if(state.scanTimer)clearTimeout(state.scanTimer);
@@ -1424,7 +1615,7 @@ function stopCapture(){
  video.pause();video.srcObject=null;video.style.display='none';selection.style.display='none';
  $('placeholder').classList.remove('hidden');
  if($('start'))$('start').disabled=false;
- if($('startScreen'))$('startScreen').disabled=false;
+ if($('startScreen'))$('startScreen').disabled=!navigator.mediaDevices?.getDisplayMedia;
  $('stop').disabled=true;$('testFrame').disabled=true;
  if($('pauseScan'))$('pauseScan').disabled=true;
  state.paused=false;
@@ -1439,7 +1630,6 @@ function stopCapture(){
 // aliases for older handlers
 const stopCamera=stopCapture;
 
-$('exportDiag').onclick=()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify({metrics,events:journal},null,2)],{type:'application/json'}));a.href=url;a.download='live-reader-diagnostics.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('manualFrames').addEventListener('change',clearFrames);
 $('smartFrames').addEventListener('change',()=>{clearFrames();saveSettings();});
 $('start').onclick=startCamera;
@@ -1480,16 +1670,14 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
 
 
 // —— UI extras 1.8 ——
-if($('voiceVol'))$('voiceVol').addEventListener('input',()=>{if($('volValue'))$('volValue').textContent=Number($('voiceVol').value).toFixed(2);saveSettings();});
-if($('contrast'))$('contrast').addEventListener('input',()=>{const L=['мягкий','норма','жёсткий'];if($('contrastValue'))$('contrastValue').textContent=L[Number($('contrast').value)]||'норма';saveSettings();});
 document.querySelectorAll('#modeChips .chip').forEach(chip=>{
  chip.addEventListener('click',()=>{
   document.querySelectorAll('#modeChips .chip').forEach(c=>c.classList.remove('active'));
   chip.classList.add('active');
   const mode=chip.getAttribute('data-mode');
   if(mode==='fast'){$('interval').value='250';$('confidence').value='1';}
-  if(mode==='balanced'){$('interval').value='1000';$('confidence').value='1';}
-  if(mode==='stable'){$('interval').value='1400';$('confidence').value='2';}
+  if(mode==='balanced'){$('interval').value='400';$('confidence').value='1';}
+  if(mode==='stable'){$('interval').value='700';$('confidence').value='2';}
   saveSettings();setStatus('Профиль: '+chip.textContent,'ok');
  });
 });
@@ -1499,12 +1687,13 @@ if($('frameCenter'))$('frameCenter').onclick=()=>{rect={x:.1,y:.4,w:.8,h:.25};re
 if($('pauseScan'))$('pauseScan').onclick=()=>{
  if(!state.loop)return;
  state.paused=!state.paused;clearFrames();
- $('pauseScan').textContent=state.paused?'▶ Продолжить':'⏸ Пауза распознавания';
- setBadge(state.paused?'ПАУЗА':'КАМЕРА АКТИВНА',state.paused?'':'live');
+ logOCR(state.paused?'scan paused':'scan resumed');
+ $('pauseScan').textContent=state.paused?'Продолжить':'Пауза';
+ setBadge(state.paused?'ПАУЗА':state.captureMode==='screen'?'ЭКРАН':'КАМЕРА АКТИВНА',state.paused?'':'live');
  setStatus(state.paused?'Распознавание на паузе.':'Распознавание продолжено.','ok');
 };
 if($('copyText'))$('copyText').onclick=async()=>{
- const t=$('recognized').textContent||'';
+ const t=$('translateEN').checked?state.lastSpoken:$('recognized').textContent||'';
  if(!t||t==='Ожидаю субтитры…'){setStatus('Нечего копировать.');return;}
  try{await navigator.clipboard.writeText(t);setStatus('Скопировано.','ok');}catch{setStatus('Не удалось скопировать.','error');}
 };
@@ -1515,45 +1704,29 @@ if($('exportHistory'))$('exportHistory').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='-reader-history.txt';a.click();URL.revokeObjectURL(a.href);
  setStatus('История экспортирована.','ok');
 };
-document.querySelectorAll('.card .section-title').forEach(title=>{
- title.addEventListener('click',e=>{
-  if(e.target.closest('input,select,button,a'))return;
-  const card=title.closest('.card');if(!card)return;
-  card.classList.toggle('collapsed');
-  try{const map=JSON.parse(localStorage.getItem('ReaderCollapse')||'{}');const key=title.childNodes[0].textContent.trim();map[key]=card.classList.contains('collapsed');localStorage.setItem('ReaderCollapse',JSON.stringify(map));}catch{}
- });
-});
-try{
- const map=JSON.parse(localStorage.getItem('ReaderCollapse')||'{}');
- document.querySelectorAll('.card .section-title').forEach(title=>{
-  const key=title.childNodes[0].textContent.trim();
-  if(key in map){const card=title.closest('.card');if(card)card.classList.toggle('collapsed',!!map[key]);}
- });
-}catch{}
-const __save=saveSettings;
-saveSettings=function(){__save();try{const s=JSON.parse(localStorage.getItem('ReaderSettings')||'{}');s.voiceVol=$('voiceVol')?$('voiceVol').value:1;s.contrast=$('contrast')?$('contrast').value:1;localStorage.setItem('ReaderSettings',JSON.stringify(s));}catch{}};
-const __load=loadSettings;
-loadSettings=function(){__load();try{const s=JSON.parse(localStorage.getItem('ReaderSettings')||'{}');if(s.voiceVol&&$('voiceVol')){$('voiceVol').value=s.voiceVol;if($('volValue'))$('volValue').textContent=Number(s.voiceVol).toFixed(2);}if(s.contrast!=null&&$('contrast')){$('contrast').value=s.contrast;const L=['мягкий','норма','жёсткий'];if($('contrastValue'))$('contrastValue').textContent=L[Number(s.contrast)]||'норма';}}catch{}};
-
-
-const oldSave=saveSettings,oldLoad=loadSettings;
-saveSettings=function(){oldSave();try{const v=JSON.parse(localStorage.getItem('ReaderSettings')||'{}');for(const id of extraIds)v[id]=$(id).type==='checkbox'?$(id).checked:$(id).value;localStorage.setItem('ReaderSettings',JSON.stringify(v));}catch{}};
-loadSettings=function(){oldLoad();try{const v=JSON.parse(localStorage.getItem('ReaderSettings')||'{}');for(const id of extraIds)if(v[id]!=null){if($(id).type==='checkbox')$(id).checked=!!v[id];else $(id).value=v[id];}}catch{}};
-for(const id of extraIds)$(id).addEventListener('change',()=>saveSettings());
+function showTab(name){
+ for(const v of document.querySelectorAll('.view'))v.hidden=v.id!==name;
+ for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===name));
+ refreshStats();
+}
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>showTab(b.dataset.tab);
+$('quickMark').onclick=()=>{$('markEvent').click();$('quickMark').textContent=$('markEvent').textContent;};
+$('newSpeaker').onkeydown=e=>{if(e.key==='Enter')$('addSpeaker').click();};
+showTab('live');
 const calibrationKey='live-reader-calibration-v1';
 let learnedProfiles={};try{learnedProfiles=JSON.parse(localStorage.getItem(calibrationKey)||'{}')||{};}catch{}
 function learned(){return Object.hasOwn(learnedProfiles,state.activeGame)?learnedProfiles[state.activeGame]:null;}
 function features(l,c){const b=l.bbox;if(!b)return null;const w=c.width,h=c.height;if(b.x1<=b.x0||b.y1<=b.y0)return null;return {x:rect.x+rect.w*(b.x0+b.x1)/2/w,y:rect.y+rect.h*(b.y0+b.y1)/2/h,h:rect.h*(b.y1-b.y0)/h};}
 function matchesLearned(l,c){const f=features(l,c),p=learned();if(!f||!p||plateLike(l.text))return false;const k=Number($('calStrict').value)||1;return p.some(a=>Math.abs(f.y-a.y)<=Math.max(.035,a.h*2.2)*k&&Math.abs(f.x-a.x)<=.28*k&&Math.abs(Math.log(f.h/a.h))<=.9*k);}
-function saveLearned(){localStorage.setItem(calibrationKey,JSON.stringify(learnedProfiles));}
+function saveLearned(){try{localStorage.setItem(calibrationKey,JSON.stringify(learnedProfiles));}catch{$('calInfo').textContent='Браузер не сохранил образцы.';}}
 function endCalibration(session){if(cal!==session)return;cal.done=true;const grid=$('calSamples');grid.replaceChildren();for(const a of cal.samples){const label=document.createElement('label');label.style.cssText='display:block;border:1px solid #888;padding:6px;border-radius:8px;overflow:hidden';const img=document.createElement('img');img.src=a.img;img.style.cssText='width:100%;display:block';const wrap=document.createElement('div');wrap.style.position='relative';wrap.append(img);const mark=document.createElement('div');mark.style.cssText=`position:absolute;pointer-events:none;border:2px solid #24d88a;left:${a.b.x*100}%;top:${a.b.y*100}%;width:${a.b.w*100}%;height:${a.b.h*100}%`;wrap.append(mark);const cb=document.createElement('input');cb.type='checkbox';cb.onchange=()=>{a.selected=cb.checked;$('applyCal').disabled=!cal.samples.some(x=>x.selected);};label.append(wrap,cb,document.createTextNode(a.text));grid.append(label);}$('calInfo').textContent=cal.samples.length?'Выберите настоящие субтитры (зелёная рамка).':'Нет образцов. Проверьте рамку и PaddleOCR, повторите анализ.';}
 $('calibrate').onclick=async()=>{if(cal)return;stopSpeech(false);const session=cal={samples:[],done:false};$('calSamples').replaceChildren();$('applyCal').disabled=true;$('calInfo').textContent='Подготовка камеры…';if(!state.loop)await startCamera();if(cal!==session)return;if(!state.loop||state.activeEngine!=='PaddleOCR'){cal=null;$('calInfo').textContent='Для анализа нужна активная камера и PaddleOCR.';return;}state.paused=false;clearFrames();const start=Date.now();const tick=setInterval(()=>{if(cal!==session){clearInterval(tick);return;}const elapsed=Date.now()-start;$('calInfo').textContent=`Анализ ${Math.min(10,Math.floor(elapsed/1000))}/10 сек. · образцов ${session.samples.length}`;if(elapsed>=10000){clearInterval(tick);endCalibration(session);}},200);};
 $('cancelCal').onclick=()=>{cal=null;clearFrames();$('calSamples').replaceChildren();$('applyCal').disabled=true;$('calInfo').textContent='Калибровка отменена.';};
 $('applyCal').onclick=()=>{if(!cal?.done)return;const a=cal.samples.filter(x=>x.selected);if(!a.length)return;Object.defineProperty(learnedProfiles,state.activeGame,{value:a.map(x=>x.f),enumerable:true,writable:true,configurable:true});saveLearned();$('learnedFilter').checked=true;$('calStrict').value='1.5';saveSettings();$('cancelCal').click();$('calInfo').textContent='Образцы сохранены для '+state.activeGame;};
 $('resetLearned').onclick=()=>{delete learnedProfiles[state.activeGame];saveLearned();$('calInfo').textContent='Образцы удалены для '+state.activeGame;};
 loadSettings();
-try{if(!localStorage.getItem("LR341migration")){$("calStrict").value="1.5";saveSettings();localStorage.setItem("LR341migration","1");}}catch{}
-try{if(!localStorage.getItem('LR302migration')){ $('interval').value='400';$('confidence').value='1';$('instant').value='78';$('minConf').value='45';$('adaptiveCenter').checked=false;saveSettings();localStorage.setItem('LR302migration','1');}}catch{}
+setTranslation();
+saveSettings();refreshStats();
 })();
 </script>
 </body>
