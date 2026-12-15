@@ -75,12 +75,12 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
 .sampleCard strong,.sampleCard small{display:block;overflow-wrap:anywhere;margin-top:6px}
 .sampleCard strong:before{content:'○  ';color:var(--muted)}.sampleCard[aria-pressed=true] strong:before{content:'✓  ';color:var(--green)}
 .sampleCard small{color:var(--muted)}.sampleCard i{display:inline-block;width:12px;height:12px;border:1px solid #ffffff50;border-radius:50%;margin-right:6px}
-</style>
+.piperRow{padding:13px 0;border-bottom:1px solid #344047}.piperRow strong{display:block;margin-bottom:8px;font-size:14px}.piperRow button{font-size:14px}#piperStatus{color:#baff78;overflow-wrap:anywhere}#piperBox summary{cursor:pointer;font-weight:700;padding:5px 0}#piperList{display:grid;gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))}</style>
 </head>
 <body>
 <main>
 <header class="top">
- <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.2.1</small></div>
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.3.0</small></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 <div class="profiles"><label for="gameProfile">ПРОФИЛЬ ИГРЫ</label><select id="gameProfile"></select><button id="addGame" aria-label="Новая игра">＋ Игра</button><span id="saveState"></span></div>
@@ -149,7 +149,12 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
   </div>
  </div>
 <div class="mini" id="pace"></div>
- <div class="note" id="iosNote"><b>Важно для iPhone:</b> сначала нажми «Проверить голос». Без этого iOS часто блокирует автоматическую озвучку. Если авто не сработает — появится большая кнопка «Озвучить сейчас».</div> <div class="note" id="androidNote" style="display:none"><b>Android:</b> системный TTS часто идёт через разговорный динамик (ограничение Chrome, не бага приложения). Решение: подключи Bluetooth/проводные наушники или выбери вывод «Динамик телефона» в шторке уведомлений во время озвучки. Кнопка «Остановить речь» мгновенно прерывает фразу.</div></section></div><div class="view" hidden id="cast"><section class="card"><h2>Персонажи</h2> <div class="switchline"><span>Разные голоса / тембр по имени</span><input type="checkbox" id="useSpeakers" checked></div>
+ <div class="note" id="iosNote"><b>Важно для iPhone:</b> сначала нажми «Проверить голос». Без этого iOS часто блокирует автоматическую озвучку. Если авто не сработает — появится большая кнопка «Озвучить сейчас».</div> <div class="note" id="androidNote" style="display:none"><b>Android:</b> системный TTS часто идёт через разговорный динамик (ограничение Chrome, не бага приложения). Решение: подключи Bluetooth/проводные наушники или выбери вывод «Динамик телефона» в шторке уведомлений во время озвучки. Кнопка «Остановить речь» мгновенно прерывает фразу.</div></section></div><div class="view" hidden id="cast"><section class="card" id="piperBox"><h2>Нейроголоса · Piper</h2>
+<details open><summary id="piperSize">Каталог голосов</summary>
+<p>Прослушайте образцы и скачайте нужные голоса. Они доступны во всех играх на этом устройстве. Для возврата к системной озвучке выберите «Авто» в голосах игры и «Голос игры» у персонажей.</p>
+<div class="mini" role="status" id="piperStatus">Для загрузки нужен доступ к Hugging Face. Синтез работает на устройстве.</div>
+<div id="piperList"></div>
+<p>Первый запуск и смена голоса могут занять несколько секунд. При ошибке используется системная озвучка.</p></details></section><section class="card"><h2>Персонажи</h2> <div class="switchline"><span>Разные голоса / тембр по имени</span><input type="checkbox" id="useSpeakers" checked></div>
  <div class="switchline"><span>Не произносить имя вслух</span><input type="checkbox" id="skipName" checked></div>
  <div class="switchline"><span>Дочитывать все реплики по очереди</span><input type="checkbox" id="waitSpeech" checked></div>
 <button class="secondary" id="gtaVoices">＋ Джейсон и Люсия</button><div class="grid2" style="margin-top:8px"><input id="newSpeaker" aria-label="Имя персонажа" placeholder="Имя или роль" maxlength="40"><button class="secondary" id="addSpeaker">Добавить</button></div><div id="speakerList" class="history" style="margin-top:8px"><div class="empty">Пока нет персонажей. Появятся из субтитров «Имя: текст».</div></div>
@@ -212,7 +217,7 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
   <button class="secondary" id="exportHistory">История · TXT</button>
   <button class="danger" id="clearHistory">Очистить</button>
  </div>
-</section></div><footer>Live Reader 4.2.1 · <button id="quickMark">Отметить проблему</button></footer>
+</section></div><footer>Live Reader 4.3.0 · <button id="quickMark">Отметить проблему</button></footer>
 </main>
 <button id="shade" hidden><span>Live Reader · озвучка</span>Коснитесь экрана, чтобы вернуться</button>
 <canvas id="workCanvas" hidden></canvas>
@@ -279,7 +284,7 @@ class LiveTranslator {
     const invalid=async message=>{
      // Do not keep a cached error page or a misplaced model part on retry.
      try{
-      const cache=await caches.open('gta-live-reader-4.2.1-fourparts');
+      const cache=await caches.open('gta-live-reader-4.3.0-fourparts');
       await cache.delete('./'+name);
      }catch{}
      throw Error(name+' · '+message);
@@ -362,7 +367,7 @@ const state={
 
 const extraIds=['economy','translateEN','bleep','noiseGuard','rateLimit','instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter','smartFrames','subtitleOnly','manualFrames','learnedFilter','calStrict'];
 const frameQueue=[], journal=[]; let frameTimer=null,lastSample=null,activeFrame=null;
-const reportTimes={ocr:[],translation:[],speechStart:[],wait:[]};
+const reportTimes={ocr:[],translation:[],speechStart:[],piper:[],wait:[]};
 let lastStream=null;
 function timing(key,ms){
  const a=reportTimes[key];a.push(Math.round(ms));if(a.length>500)a.shift();
@@ -377,7 +382,7 @@ function logOCR(reason,text='',conf=0,details={}){
 }
 function diagnosticReport(){
  const include=$('includeText').checked;
- return {version:'4.2.1',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
+ return {version:'4.3.0',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
   translator:{state:engineState,lastFailure:include?lastFailure:lastFailure?.phase},settings:optionsNow(),rect,calibrationSamples:learned()?.length||0,calibrationEnabled:!!useLearned(),calibrationStage:setupPhase,voice:selectedVoice||'auto',
   voices:state.voices.map(v=>({name:v.name,lang:v.lang,local:v.localService})),
   speakers:include?state.speakerOrder.map(k=>state.speakers[k]):state.speakerOrder.length,
@@ -395,7 +400,7 @@ function refreshStats(){
 }
 $('exportDiag').onclick=()=>{
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(diagnosticReport(),null,2)],{type:'application/json'}));
- a.href=url;a.download='Live-Reader-4.2.1-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ a.href=url;a.download='Live-Reader-4.3.0-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
 $('markEvent').onclick=()=>{logOCR('user marker');$('markEvent').textContent='Отметка · '+new Date().toLocaleTimeString('ru-RU');refreshStats();};
 $('clearDiag').onclick=()=>{
@@ -413,7 +418,7 @@ function showPace(rate){
  $('pace').textContent=(rate?'Темп '+rate.toFixed(2)+'× · ':'')+'В очереди '+speechQueue.length+' · пропущено '+(metrics.dropped||0);
 }
 function enqueueSpeech(raw,now){
- speechQueue.push({raw,at:now});
+ speechQueue.push({raw,at:now});prepareNext();
  if(speechQueue.length>64){
   const lost=speechQueue.shift();
   metrics.dropped=(metrics.dropped||0)+1;
@@ -464,7 +469,10 @@ function updateRate(){
 }
 function restoreVoice(){
  const i=state.voices.findIndex(v=>v.voiceURI===selectedVoice);
- $('voiceSelect').value=i<0?'':String(i);
+ const select=$('voiceSelect');
+ for(const o of [...select.options])if(o.value.startsWith('piper:'))o.remove();
+ select.value=i<0?'':String(i);
+ availablePiper(select,selectedVoice);
 }
 function applyProfile(p){
  const data={...factory,...p.options};
@@ -502,7 +510,7 @@ function saveSettings(){
   $('saveState').textContent='Сохранено';
  }catch{$('saveState').textContent='Не удалось сохранить';}
 }
-$('voiceSelect').onchange=()=>{selectedVoice=state.voices[$('voiceSelect').value]?.voiceURI||'';saveSettings();};
+$('voiceSelect').onchange=()=>{const value=$('voiceSelect').value;selectedVoice=value.startsWith('piper:')?value:state.voices[value]?.voiceURI||'';saveSettings();};
 for(const id of optionIds)$(id).addEventListener('change',saveSettings);
 for(const id of ['voiceRate','voiceVol','contrast'])$(id).addEventListener('input',saveSettings);
 // Frame drag
@@ -586,9 +594,200 @@ bindDrag();
 $('resetFrame').onclick=()=>{rect={...defaults};renderRect();saveRect();setStatus('Рамка сброшена.');};
 
 // ========== SPEECH — aggressive iOS unlock ==========
+// Local Piper voices. The model cache survives replacement of the application shell.
+const catalog={
+ dmitri:['Дмитрий','9ed9941bac7373f2ec1be36627e0e71a349a59ca5522d4363fd50701db05193a'],
+ irina:['Ирина','4b728cb782e535c3042df35a7f29c08a720e72ceb3ad681d5bc786db4011fadd'],
+ denis:['Денис','879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841'],
+ ruslan:['Руслан','0e1ca670683224328d07a6b28d45295dd00de18f50d4b94b62882b8e39681ffa']
+};
+const modelBytes=63221984,installed=new Set(),modelKey=id=>'./piper/'+id+'.onnx';
+const modelURL=id=>'https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/'+id+'/medium/ru_RU-'+id+'-medium.onnx';
+const storage=()=>caches.open('lr-piper-v1');
+let download=null,previewAudio=null,voiceWorker=null,pendingVoice=null,piperSource=null,prepared=null,releaseTimer;
+function cancelAudio(){
+ if(previewAudio){previewAudio.pause();previewAudio=null;}
+ if(piperSource){piperSource.onended=null;try{piperSource.stop();piperSource.disconnect()}catch{}piperSource=null;}
+}
+function releasePiper(){
+ clearTimeout(releaseTimer);
+ prepared=null;
+ voiceWorker?.terminate();voiceWorker=null;
+ pendingVoice?.(Error('Синтез остановлен'));
+}
+function cancelPiper(){
+ cancelAudio();prepared=null;
+ if(pendingVoice)releasePiper();
+}
+function piperInfo(msg){$('piperStatus').textContent=msg;}
+function drawCatalog(){
+ $('piperList').replaceChildren();
+ $('piperSize').textContent=installed.size?'На устройстве · '+(installed.size*modelBytes/1e6).toFixed(1).replace('.',',')+' МБ':'Голоса ещё не скачаны';
+ for(const [id,[name]] of Object.entries(catalog)){
+  const box=document.createElement('div'),row=document.createElement('div'),title=document.createElement('strong');
+  box.className='piperRow';row.className='grid2';
+  const ready=installed.has(id),busy=download?.id===id;
+  title.textContent=name+(ready?' · установлен':' · 63,2 МБ');
+  const button=(text,click)=>{const b=document.createElement('button');b.textContent=text;b.onclick=click;row.append(b);return b;};
+  button('▶ Образец',()=>{
+   if(state.speaking){piperInfo('Дождитесь окончания реплики.');return;}
+   cancelAudio();
+   previewAudio=new Audio('./piper/'+id+'.mp3');
+   previewAudio.volume=Number($('voiceVol').value);
+   previewAudio.play().catch(e=>{if(e.name!=='AbortError')piperInfo('Не удалось открыть образец.')});
+  });
+  const action=button(ready?'Удалить':busy?'Отмена':'Скачать',()=>manageModel(id));
+  action.disabled=!!download&&!busy;
+  action.className=ready?'secondary':'primary';
+  box.append(title,row);
+  if(ready){
+   const use=document.createElement('button');use.className='wide';use.style.marginTop='6px';
+   use.textContent='Выбрать для игры';
+   use.onclick=()=>{stopSpeech(false);unlockBeep();selectedVoice='piper:'+id;restoreVoice();saveSettings();piperInfo('Голос игры — '+name+'. Нажмите «Озвучить тест» для проверки.');};
+   box.append(use);
+  }
+  $('piperList').append(box);
+ }
+}
+async function manageModel(id){
+ if(download){if(download.id===id)download.ctrl.abort();return;}
+ const name=catalog[id][0],ctrl=new AbortController(),signal=ctrl.signal;
+ if(installed.has(id)&&!confirm('Удалить голос «'+name+'» с устройства для всех игр? Назначения сохранятся до повторной загрузки.'))return;
+ download={id,ctrl};drawCatalog();
+ try{
+  const cache=await storage();
+  if(installed.has(id)){
+   stopSpeech(false);releasePiper();
+   await cache.delete(modelKey(id));installed.delete(id);
+   piperInfo(name+' удалён. Вместо него будет звучать системный голос.');return;
+  }
+  piperInfo('Подключение к Hugging Face…');
+  const response=await fetch(modelURL(id),{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const bytes=new Uint8Array(modelBytes),reader=response.body.getReader();
+  let n=0,prev=-1;
+  while(true){
+   const {value,done}=await reader.read();if(done)break;
+   if(n+value.length>modelBytes){await reader.cancel();throw Error('Неверный размер модели');}
+   bytes.set(value,n);n+=value.length;
+   const percent=Math.floor(n*100/modelBytes);
+   if(prev!==percent){prev=percent;piperInfo(name+' · '+percent+'%');}
+  }
+  piperInfo('Проверяю файл…');
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+  if(n!==modelBytes||hash!==catalog[id][1])throw Error('Проверка файла не пройдена');
+  if(signal.aborted)return;
+  await cache.put(modelKey(id),new Response(bytes));
+  if(signal.aborted){await cache.delete(modelKey(id));return;}
+  installed.add(id);piperInfo(name+' готов. Выберите голос для игры или персонажа.');
+ }catch(e){
+  piperInfo(e.name==='QuotaExceededError'?'Недостаточно места. Освободите память устройства.':'Не удалось установить или удалить голос. Проверьте доступ к Hugging Face и хранилищу. '+e.message);
+ }finally{
+  if(signal.aborted)piperInfo('Загрузка отменена.');
+  download=null;drawCatalog();loadVoices();
+ }
+}
+async function initCatalog(){
+ try{
+  const keys=await (await storage()).keys();
+  for(const id in catalog)if(keys.some(k=>k.url===new URL(modelKey(id),document.baseURI).href))installed.add(id);
+ }catch{piperInfo('Локальное хранилище недоступно. Откройте сайт по HTTPS вне приватного режима.');}
+ drawCatalog();loadVoices();
+}
+function renderPCM(id,text,speed){
+ clearTimeout(releaseTimer);
+ const start=performance.now();
+ return new Promise((resolve,reject)=>{
+  if(pendingVoice||text.length>350)return reject(Error('Слишком большая нагрузка'));
+  voiceWorker??=new Worker('./piper/worker.js');
+  const timer=setTimeout(()=>fail(Error('Превышено время синтеза')),15000);
+  function finish(){
+   clearTimeout(timer);pendingVoice=null;
+   releaseTimer=setTimeout(releasePiper,60000);
+  }
+  function fail(e){finish();voiceWorker?.terminate();voiceWorker=null;reject(e);}
+  pendingVoice=fail;
+  voiceWorker.onerror=e=>fail(Error(e.message||'Ошибка запуска Piper'));
+  voiceWorker.onmessage=({data})=>{
+   if(data.error)return fail(Error(data.error));
+   finish();timing('piper',performance.now()-start);resolve(data.pcm);
+  };
+  voiceWorker.postMessage({id,text,speed});
+ });
+}
+function neuralID(conf){
+ const uri=conf?.voiceURI||selectedVoice;
+ return uri.startsWith('piper:')&&installed.has(uri.slice(6))?uri.slice(6):'';
+}
+function prepareNext(){
+ if(!piperSource||prepared||pendingVoice||!speechQueue.length||!$('waitSpeech').checked)return;
+ let text=speechQueue[0].raw,conf=null;
+ if($('useSpeakers').checked){
+  const {name,line}=parseSpeaker(text);
+  if(name){conf=state.speakers[speakerKey(name)];text=$('skipName').checked?line:(conf?.display||name)+'. '+line;}
+ }
+ if($('bleep').checked)text=speechParts(text)[0];
+ const id=neuralID(conf);
+ if(!id||!text||text.length>350)return;
+ const speed=clamp(state.activeUtterance.rate/(conf?.pitch||1),.55,2.5);
+ prepared={id,text:text.trim(),speed,job:renderPCM(id,text.trim(),speed).catch(()=>null)};
+}
+function playNeural(id,text,rate,conf,force,queued,done){
+ const epoch=++speechEpoch,t=performance.now();
+ cancelAudio();cancelBeep();
+ try{speechSynthesis.cancel();}catch{}
+ state.speaking=true;state.activeUtterance={rate};
+ if(force)unlockBeep();
+ const pitch=clamp(conf?.pitch||1,.7,1.35);
+ let speed=clamp(rate/pitch,.55,2.5);
+ const reuse=prepared?.id===id&&prepared.text===text&&Math.abs(prepared.speed-speed)<.19;
+ if(reuse)speed=prepared.speed;
+ else if(pendingVoice)releasePiper();
+ const job=reuse?prepared.job:renderPCM(id,text,speed);
+ prepared=null;
+ const status='Piper · '+catalog[id][0]+' · подготовка…';
+ setStatus(status);if(force)$('manualStatus').textContent=status;
+ job.then(pcm=>{
+  if(epoch!==speechEpoch)return;
+  const ctx=beepContext;
+  if(!pcm||ctx?.state!=='running')throw Error('Звук недоступен');
+  const sound=ctx.createBuffer(1,pcm.length,22050);sound.copyToChannel(pcm,0);
+  const src=ctx.createBufferSource(),gain=ctx.createGain();
+  src.buffer=sound;src.playbackRate.value=clamp(rate/speed,.65,1.45);
+  gain.gain.value=Number($('voiceVol').value);
+  src.connect(gain);gain.connect(ctx.destination);piperSource=src;
+  src.onended=()=>{
+   src.disconnect();gain.disconnect();
+   if(epoch!==speechEpoch)return;
+   piperSource=null;state.speaking=false;state.activeUtterance=null;
+   if(force)$('manualStatus').textContent='Проверка завершена.';
+   done();
+  };
+  src.start();$('speakNow').style.display='none';
+  const delay=Math.round(performance.now()-t);timing('speechStart',delay);
+  logOCR('Piper',text,0,{delay,rate,voice:id,reuse});
+  setStatus('Озвучиваю · '+catalog[id][0],'ok');
+  if(force)$('manualStatus').textContent='Голос запущен.';
+  prepareNext();
+ }).catch(e=>{
+  if(epoch!==speechEpoch)return;
+  cancelPiper();state.speaking=false;state.activeUtterance=null;
+  logOCR('Piper fallback',text,0,{voice:id,error:e.message});
+  piperInfo('Piper недоступен. Включён системный голос. '+e.message);
+  if(!speakSegment(text,force,conf,queued,done,true))done();
+ });
+ return true;
+}
+
+function availablePiper(el,uri){
+ for(const id of installed)el.add(new Option('Piper · '+catalog[id][0],'piper:'+id));
+ if(uri?.startsWith('piper:')){
+  if(!installed.has(uri.slice(6)))el.add(new Option('Piper · требуется загрузка',uri));
+  el.value=uri;
+ }
+}
 function loadVoices(){
- if(!('speechSynthesis'in window))return;
- const all=speechSynthesis.getVoices();
+ const all=window.speechSynthesis?.getVoices()||[];
  state.allVoices=all;
  state.voices=all.filter(v=>/^ru/i.test(v.lang)||/russian/i.test(v.name));
  if(!state.voices.length)state.voices=all.filter(v=>/^en/i.test(v.lang)).slice(0,12);
@@ -602,6 +801,7 @@ function loadVoices(){
  restoreVoice();
  renderSpeakers();
 }
+document.addEventListener('click',()=>{if(installed.size&&beepContext?.state!=='running')unlockBeep();},true);
 if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,0);}
 
 
@@ -728,7 +928,8 @@ function renderSpeakers(){
       if(conf.voiceURI ? conf.voiceURI===v.voiceURI : Number(conf.voiceIndex)===i)o.selected=true;
       voiceSel.append(o);
     });
-    voiceSel.onchange=()=>{conf.voiceIndex=Number(voiceSel.value);conf.voiceURI=state.voices[conf.voiceIndex]?.voiceURI||null;saveSettings();};
+    availablePiper(voiceSel,conf.voiceURI);
+    voiceSel.onchange=()=>{const local=voiceSel.value.startsWith('piper:');conf.voiceIndex=local?-1:Number(voiceSel.value);conf.voiceURI=local?voiceSel.value:state.voices[conf.voiceIndex]?.voiceURI||null;saveSettings();};
 
     const sliders=document.createElement('div');
     for(const [field,label,min,max] of [['pitch','Высота',0.65,1.4],['rateMul','Темп',0.8,1.2]]){
@@ -772,7 +973,7 @@ function switchGame(n,remove=false){
  logOCR('profile changed',n,0,{settings:optionsNow(),rect:{...rect}});
  setStatus('Активный профиль «'+n+'»','ok');
  if((state.loop||state.starting)&&(wasEngine!==$('ocrEngine').value||(state.activeEngine==='Tesseract'&&wasLang!==getOcrLangs().join())))$('ocrLang').dispatchEvent(new Event('change'));
- if($('bleep').checked)unlockBeep();
+ if($('bleep').checked||installed.size)unlockBeep();
 }
 function gameName(promptText,initial=''){
  const n=prompt(promptText,initial)?.trim();
@@ -827,6 +1028,7 @@ const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platfor
 $('iosNote').hidden=!isIOS;
 
 function stopSpeech(reason){
+ cancelPiper();
  clearTranslations();
  cancelBeep();
  speechEpoch++;
@@ -838,7 +1040,7 @@ function stopSpeech(reason){
 }
 
 function primeSpeech(){
- if($('bleep').checked)unlockBeep();
+ if($('bleep').checked||installed.size)unlockBeep();
  if(!('speechSynthesis'in window))return;
  try{
   if(isIOS||isAndroid){if(speechSynthesis.paused)speechSynthesis.resume();return;}
@@ -927,7 +1129,7 @@ function playBeep(done){
 $('bleep').addEventListener('change',()=>{
  if($('bleep').checked){
   unlockBeep();
-  if(state.speaking){speechEpoch++;cancelBeep();try{speechSynthesis.cancel();}catch{}
+  if(state.speaking){speechEpoch++;cancelPiper();cancelBeep();try{speechSynthesis.cancel();}catch{}
    state.speaking=false;state.activeUtterance=null;drainSpeech();}
  }
 });
@@ -939,7 +1141,7 @@ $('testBeep').onclick=()=>{
 function doSpeak(text,forceUser=false,speakerConf=null,queued=false){
  if(!$('bleep').checked)return speakSegment(text,forceUser,speakerConf,queued);
  const parts=speechParts(String(text||''));
- if(forceUser){speechEpoch++;cancelBeep();try{speechSynthesis.cancel();}catch{}state.speaking=false;}
+ if(forceUser){speechEpoch++;cancelPiper();cancelBeep();try{speechSynthesis.cancel();}catch{}state.speaking=false;}
  let index=0;
  function next(){
   if(index>=parts.length){drainSpeech();return true;}
@@ -950,8 +1152,8 @@ function doSpeak(text,forceUser=false,speakerConf=null,queued=false){
  return next();
 }
 
-function speakSegment(text,forceUser=false,speakerConf=null,queued=false,done=drainSpeech){
- if(!('speechSynthesis'in window)){
+function speakSegment(text,forceUser=false,speakerConf=null,queued=false,done=drainSpeech,systemOnly=false){
+ if(!('speechSynthesis'in window)&&(systemOnly||!neuralID(speakerConf))){
   setStatus('Синтез речи не поддерживается.','error');
   return false;
  }
@@ -963,7 +1165,7 @@ function speakSegment(text,forceUser=false,speakerConf=null,queued=false,done=dr
  if(forceUser){try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();}catch{}}
  try{if(speechSynthesis.paused)speechSynthesis.resume();}catch{}
 
- const u=new SpeechSynthesisUtterance(text);
+ const u=window.SpeechSynthesisUtterance?new SpeechSynthesisUtterance(text):{};
  u.lang='ru-RU';
  const baseRate=Number($('voiceRate').value)||1;
  const normal=baseRate*(speakerConf?.rateMul||1);
@@ -973,6 +1175,9 @@ function speakSegment(text,forceUser=false,speakerConf=null,queued=false,done=dr
  const ceiling=Math.max(normal,Number($('rateLimit').value)||1.9);
  u.rate=$('smartRate').checked&&!forceUser?Math.min(ceiling,target):normal;
  showPace(u.rate);
+ const neural=systemOnly?'':neuralID(speakerConf);
+ if(neural)return playNeural(neural,text,u.rate,speakerConf,forceUser,queued,done);
+ cancelPiper();
  u.pitch=speakerConf && speakerConf.pitch ? speakerConf.pitch : 1;
  u.volume=Number(($('voiceVol')&&$('voiceVol').value)||1);
  const assigned=speakerConf && (speakerConf.voiceURI ? state.voices.find(v=>v.voiceURI===speakerConf.voiceURI) : state.voices[speakerConf.voiceIndex]);
@@ -1067,7 +1272,7 @@ function speakRecognized(rawText){
  else cadence=3500;
  lastArrival=now;
  if(state.speaking&&!$('waitSpeech').checked){
-  speechEpoch++;cancelBeep();speechSynthesis.cancel();state.speaking=false;speechQueue.length=0;
+  speechEpoch++;cancelPiper();cancelBeep();speechSynthesis.cancel();state.speaking=false;speechQueue.length=0;
  }
  if(state.speaking){enqueueSpeech(rawText,now);return;}
  if(speechQueue.length){enqueueSpeech(rawText,now);drainSpeech();return;}
@@ -2302,7 +2507,7 @@ $('resetLearned').onclick=()=>{
 };
 $('learnedFilter').addEventListener('change',()=>{skipSamples=false;sampleSummary();});
 
-loadSettings();
+loadSettings();initCatalog();
 reportPower();setTranslation();sampleSummary();
 saveSettings();refreshStats();
 })();
