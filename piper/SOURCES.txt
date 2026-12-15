@@ -1,0 +1,96 @@
+Piper phonemizer for Live Reader
+@diffusionstudio/piper-wasm 1.0.0 (Konstantin Paulus, package metadata MIT)
+https://registry.npmjs.org/@diffusionstudio/piper-wasm/-/piper-wasm-1.0.0.tgz
+https://github.com/diffusion-studio/piper-wasm
+https://github.com/wide-video/piper-phonemize
+Includes eSpeak NG (GPL v3 or later)
+https://github.com/espeak-ng/espeak-ng
+See BUILD.md for upstream build instructions. This distribution retains ru_dict and en_dict,
+omits the other *_dict files and updates the data offsets in piper_phonemize.js.
+The WebAssembly file is unchanged. See GPL-3.txt.
+Uses the application's ONNX Runtime Web (ort/LICENSE).
+
+Sample audio generated locally using the voices listed below.
+The model weights are downloaded separately from https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU
+See each model card for dataset details and terms. The Ruslan corpus is distributed
+under CC BY-NC-SA 4.0, https://ruslan-corpus.github.io/ .
+
+# Model card for dmitri (medium)
+
+* Language: ru_RU (Russian, Russia)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+## Training
+
+Finetuned from the U.S. English hifi_tts_92 base model (medium quality; the voice of Cori Samuel, Hi-Fi TTS reader 92), with MRD and SDP.
+
+Default inference settings are noise_scale 0.5 and noise_w 0.333.
+
+Requires Piper 1.5 or higher.
+
+# Model card for irina (medium)
+
+* Language: ru_RU (Russian, Russia)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://github.com/RHVoice/RHVoice
+* License: Unknown
+
+## Training
+
+Finetuned from the U.S. English hifi_tts_92 base model (medium quality; the voice of Cori Samuel, Hi-Fi TTS reader 92), with MRD and SDP.
+
+Default inference settings are noise_scale 0.5 and noise_w 0.333.
+
+Requires Piper 1.5 or higher.
+
+# Model card for denis (medium)
+
+* Language: ru_RU (Russian, Russia)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+## Training
+
+Finetuned from the rdh base model (medium quality; nl_BE, one Flemish speaker, CC0), with MRD and SDP.
+
+Default inference settings are noise_scale 0.5 and noise_w 0.333.
+
+Requires Piper 1.5 or higher.
+
+# Model card for ruslan (medium)
+
+* Language: ru_RU (Russian, Russia)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://ruslan-corpus.github.io/
+* License: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+## Training
+
+Finetuned from the rdh base model (medium quality; nl_BE, one Flemish speaker, CC0), with MRD and SDP.
+
+Default inference settings are noise_scale 0.5 and noise_w 0.333.
+
+Requires Piper 1.5 or higher.
