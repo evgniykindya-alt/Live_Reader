@@ -1,4 +1,4 @@
-const CACHE='gta-live-reader-3.6.0';
+const CACHE='gta-live-reader-3.7.0';
 const CORE=['./','./index.html','./paddle-worker.js','./ocr-dict.js','./ru-words.js','./inference.onnx','./ort/ort.min.js','./ort/ort-wasm-simd-threaded.mjs','./ort/ort-wasm-simd-threaded.wasm','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('gta-live-reader-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
