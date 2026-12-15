@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0b1013">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Reader">
+<meta name="apple-mobile-web-app-title" content="Live Reader">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon.svg?v=421" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=421">
 <title>Live Reader</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1013;--panel:#141a26;--panel2:#1d2635;--text:#f5f7fc;--muted:#9aa6ba;--line:#2a3548;--green:#54dda0}
@@ -80,7 +80,7 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
 <body>
 <main>
 <header class="top">
- <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.2.0</small></div>
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.2.1</small></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 <div class="profiles"><label for="gameProfile">ПРОФИЛЬ ИГРЫ</label><select id="gameProfile"></select><button id="addGame" aria-label="Новая игра">＋ Игра</button><span id="saveState"></span></div>
@@ -212,7 +212,7 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
   <button class="secondary" id="exportHistory">История · TXT</button>
   <button class="danger" id="clearHistory">Очистить</button>
  </div>
-</section></div><footer>Live Reader 4.2.0 · <button id="quickMark">Отметить проблему</button></footer>
+</section></div><footer>Live Reader 4.2.1 · <button id="quickMark">Отметить проблему</button></footer>
 </main>
 <button id="shade" hidden><span>Live Reader · озвучка</span>Коснитесь экрана, чтобы вернуться</button>
 <canvas id="workCanvas" hidden></canvas>
@@ -279,7 +279,7 @@ class LiveTranslator {
     const invalid=async message=>{
      // Do not keep a cached error page or a misplaced model part on retry.
      try{
-      const cache=await caches.open('gta-live-reader-4.2.0-fourparts');
+      const cache=await caches.open('gta-live-reader-4.2.1-fourparts');
       await cache.delete('./'+name);
      }catch{}
      throw Error(name+' · '+message);
@@ -377,7 +377,7 @@ function logOCR(reason,text='',conf=0,details={}){
 }
 function diagnosticReport(){
  const include=$('includeText').checked;
- return {version:'4.2.0',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
+ return {version:'4.2.1',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
   translator:{state:engineState,lastFailure:include?lastFailure:lastFailure?.phase},settings:optionsNow(),rect,calibrationSamples:learned()?.length||0,calibrationEnabled:!!useLearned(),calibrationStage:setupPhase,voice:selectedVoice||'auto',
   voices:state.voices.map(v=>({name:v.name,lang:v.lang,local:v.localService})),
   speakers:include?state.speakerOrder.map(k=>state.speakers[k]):state.speakerOrder.length,
@@ -395,7 +395,7 @@ function refreshStats(){
 }
 $('exportDiag').onclick=()=>{
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(diagnosticReport(),null,2)],{type:'application/json'}));
- a.href=url;a.download='Live-Reader-4.2.0-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ a.href=url;a.download='Live-Reader-4.2.1-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
 $('markEvent').onclick=()=>{logOCR('user marker');$('markEvent').textContent='Отметка · '+new Date().toLocaleTimeString('ru-RU');refreshStats();};
 $('clearDiag').onclick=()=>{
