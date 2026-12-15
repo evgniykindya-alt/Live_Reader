@@ -15,7 +15,7 @@
 :root{color-scheme:dark;--bg:#0b1013;--panel:#141a26;--panel2:#1d2635;--text:#f5f7fc;--muted:#9aa6ba;--line:#2a3548;--green:#54dda0}
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 13px calc(24px + env(safe-area-inset-bottom));}
 main{max-width:760px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;padding:15px 3px 17px}.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.45px}.logo{width:40px;height:40px;border-radius:14px;background:#173e30;display:grid;place-items:center;color:var(--green);font-size:21px}.subbrand{font-size:10px;color:var(--muted);font-weight:650;letter-spacing:1px;margin-top:2px}.pill{font-size:10px;padding:7px 10px;border-radius:99px;background:#293243;color:var(--muted);font-weight:800;letter-spacing:.4px}.pill.live{background:#123e2c;color:#7df0b7}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:14px;margin-bottom:12px}.section-title{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:850;margin-bottom:11px}.preview{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;touch-action:pan-y;user-select:none}.preview video{display:none;width:100%;height:100%;object-fit:fill}.placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#9aa6ba;padding:18px;font-size:13px}.placeholder strong{display:block;color:white;margin:7px 0 4px;font-size:15px}.selection{position:absolute;left:5%;top:69%;width:90%;height:24%;border:2px solid var(--green);border-radius:8px;box-shadow:0 0 0 999px #0005;display:none;touch-action:none;cursor:move}.selection:before{content:"ПЕРЕТАЩИ РАМКУ";position:absolute;left:0;top:-21px;background:#123e2c;color:#8df4bf;padding:3px 7px;border-radius:5px;font-size:9px;font-weight:800;letter-spacing:.4px}.handle{position:absolute;width:22px;height:22px;right:-7px;bottom:-7px;border:2px solid #06110c;background:var(--green);border-radius:7px;touch-action:none;cursor:nwse-resize}.preview-hint{font-size:11px;color:var(--muted);margin:8px 1px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:14px;margin-bottom:12px}.section-title{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:850;margin-bottom:11px}.preview{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;touch-action:pan-y;user-select:none}.preview video{display:none;width:100%;height:100%;object-fit:contain}.placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#9aa6ba;padding:18px;font-size:13px}.placeholder strong{display:block;color:white;margin:7px 0 4px;font-size:15px}.selection{position:absolute;left:5%;top:69%;width:90%;height:24%;border:2px solid var(--green);border-radius:8px;box-shadow:0 0 0 999px #0005;display:none;touch-action:none;cursor:move}.selection:before{content:"ПЕРЕТАЩИ РАМКУ";position:absolute;left:0;top:-21px;background:#123e2c;color:#8df4bf;padding:3px 7px;border-radius:5px;font-size:9px;font-weight:800;letter-spacing:.4px}.handle{position:absolute;width:22px;height:22px;right:-7px;bottom:-7px;border:2px solid #06110c;background:var(--green);border-radius:7px;touch-action:none;cursor:nwse-resize}.preview-hint{font-size:11px;color:var(--muted);margin:8px 1px 0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}button{border:0;border-radius:12px;padding:12px 10px;font-weight:750;color:white;background:var(--panel2);font-size:13px;min-height:43px}button.primary{background:#176c49}button.secondary{background:#263247}button.danger{background:#452630;color:#ffc0c9}button.speak-now{background:#0d5c3a;font-size:15px;min-height:52px;display:none}button:disabled{opacity:.42}.wide{width:100%}.status{font-size:12px;line-height:1.4;color:var(--muted);margin-top:10px;min-height:17px}.status.error{color:#ff9aaa}.status.ok{color:#7de6b1}
 .transcript{background:#0e1420;border:1px solid #202b3c;border-radius:14px;padding:13px;min-height:90px}.tag{font-size:9px;color:#8d9bb1;letter-spacing:1px;font-weight:850}.source{color:#8af0b9;margin:7px 0 0;line-height:1.4;min-height:28px;font-size:18px;font-weight:700;overflow-wrap:anywhere}.switchline{display:flex;justify-content:space-between;align-items:center;color:#e0e6f0;font-size:13px;padding:9px 1px}.switchline input{accent-color:var(--green);width:19px;height:19px}
 label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input[type=range]{width:100%;accent-color:var(--green)}select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:white;border-radius:11px;padding:11px;font-size:14px}textarea{min-height:65px;resize:vertical}.value{color:#eaf3ee;font-weight:800}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.history{max-height:220px;overflow:auto}.history-item{border-top:1px solid var(--line);padding:10px 0}.history-item small{display:block;color:var(--muted);margin-bottom:4px}.history-item div{line-height:1.35;overflow-wrap:anywhere;color:#8af0b9}.empty{color:#758198;font-size:13px;padding:8px 0}.foot{font-size:10px;color:#77849a;line-height:1.5;text-align:center;padding:9px 5px 4px}.note{background:#242a38;border-radius:11px;padding:10px 11px;color:#b7c2d4;font-size:11px;line-height:1.45;margin-top:10px}.note b{color:#fff}.progress{height:4px;background:#283246;border-radius:99px;overflow:hidden;margin-top:10px;display:none}.progress>i{display:block;height:100%;width:35%;background:var(--green);animation:move 1.2s infinite ease-in-out alternate}@keyframes move{from{transform:translateX(-10%)}to{transform:translateX(190%)}}.hidden{display:none!important}
@@ -46,29 +46,76 @@ input[type=checkbox]{accent-color:var(--green)}.switchline input{appearance:none
 footer{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;margin:6px 0 18px}
 @media(max-width:800px){main{max-width:610px}.view{display:block}.top{padding:15px 0}.card{padding:14px}.profiles{gap:8px}.profiles label{display:none}.profiles select{flex:1;min-width:0}.profiles button{white-space:nowrap}nav{gap:0;margin:8px 0 14px}#tabs button{flex:1;flex-direction:column;gap:5px;font-size:12px;padding:10px 2px}h2{font-size:16px;margin-bottom:10px}.placeholder strong{font-size:14px}.placeholder svg{width:54px;height:36px}.placeholder{font-size:12px}.source{font-size:17px}select,textarea,input#newSpeaker{font-size:16px;padding:8px}button,button.secondary{font-size:13px;padding:9px 6px}.profiles #saveState{max-width:85px}.pill{max-width:47%;font-size:9px}.brand{font-size:18px;gap:6px}.brand small{display:none}}
 @media(max-width:520px){.castSelect{grid-template-columns:1fr}.settings-grid:has(#ocrEngine){grid-template-columns:1fr}}.settings-grid select,.settings-grid input{min-width:0}.profiles select{overflow:hidden;text-overflow:ellipsis}#cast select{white-space:nowrap;text-overflow:ellipsis}
+.preview{border:0;box-shadow:inset 0 0 0 1px #27383a}
+#stage{position:absolute;inset:0;overflow:hidden}
+#imageArea{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;overflow:hidden}
+#imageArea video{object-fit:contain}
+#resizeHandle{width:28px;height:28px;right:-2px;bottom:-2px;background:linear-gradient(135deg,transparent 52%,var(--green) 54%);border:none}
+#selection{min-height:0;border-radius:4px}
+#selection:before{content:none}
+#expandCamera{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--green)}
+#expandCamera svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+body.focusMode{overflow:hidden;overscroll-behavior:none}
+#preview.expanded{position:fixed;inset:0;z-index:9999;background:#000;aspect-ratio:auto;width:100%;height:100%;height:100dvh;max-height:none;max-width:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#preview.expanded #stage{position:relative;flex:1;min-height:0}
+#frameTools{display:none}
+#preview.expanded #frameTools{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;gap:8px;background:#0b1013}
+#frameTools span{font-size:12px;line-height:1.3;color:#b8c5c6;flex:1}
+#frameTools button{min-width:72px}
+#shade{position:fixed;inset:0;width:100%;height:100%;z-index:10000;border:none;border-radius:0;background:#000;color:#85918c;font-weight:450;touch-action:manipulation}
+#shade span{display:block;color:#a6c38a;font-size:16px;margin-bottom:12px}
+#powerHint{font-size:12px;line-height:1.45}
+#setup{padding:14px;border:1px solid #405543;background:#0b1413;border-radius:14px;margin-top:12px}
+#stepHint{margin:6px 0 2px}#setup button{margin-top:8px}#learnProgress{width:100%;margin-top:10px;accent-color:var(--green)}
+#calSamples{max-height:46vh;overflow-y:auto;overscroll-behavior:contain}
+button.sampleCard{padding:7px;display:block;width:100%;text-align:left;background:#182327}
+.sampleCard[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.sampleCard>div{position:relative;overflow:hidden}.sampleCard img{width:100%;display:block}
+.sampleCard span{position:absolute;border:2px solid #baff78;box-shadow:0 0 0 1000px #0005}
+.sampleCard strong,.sampleCard small{display:block;overflow-wrap:anywhere;margin-top:6px}
+.sampleCard strong:before{content:'○  ';color:var(--muted)}.sampleCard[aria-pressed=true] strong:before{content:'✓  ';color:var(--green)}
+.sampleCard small{color:var(--muted)}.sampleCard i{display:inline-block;width:12px;height:12px;border:1px solid #ffffff50;border-radius:50%;margin-right:6px}
 </style>
 </head>
 <body>
 <main>
 <header class="top">
- <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.0.1</small></div>
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.2.0</small></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 <div class="profiles"><label for="gameProfile">ПРОФИЛЬ ИГРЫ</label><select id="gameProfile"></select><button id="addGame" aria-label="Новая игра">＋ Игра</button><span id="saveState"></span></div>
 <nav id="tabs" aria-label="Разделы"><button data-tab="live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M7 10h5 M7 14h10"/></svg>Эфир</button><button data-tab="cast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4 M7 6v12 M12 3v18 M17 7v10 M21 10v4"/></svg>Голоса</button><button data-tab="prefs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6m4 0h8M3 17h10m4 0h4 M9 5h4v4H9z M13 15h4v4h-4z"/></svg>Настройки</button><button data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Отчёт</button></nav><div class="view" id="live"><section class="card"><h2>Захват</h2> <div class="preview" id="preview">
-  <video id="video" autoplay muted playsinline></video>
+  <div id="stage"><div id="imageArea"><video id="video" autoplay muted playsinline></video>
   <div class="placeholder" id="placeholder"><svg viewBox="0 0 92 62" aria-hidden="true"><path d="M2 18V3h17m54 0h17v15M2 44v15h17m54 0h17V44"/><path d="M21 27h16m8 0h26M21 37h32m8 0h10" stroke-width="5"/></svg><strong>Наведите камеру на субтитры</strong>или выберите окно игры на ПК</div>
   <div class="selection" id="selection" aria-label="Область субтитров"><span class="handle" id="resizeHandle"></span></div>
+  </div></div>
+  <div id="frameTools"><span>Перетащите рамку. Потяните за правый нижний угол для изменения размера.</span><button id="restoreFrame">Сброс</button><button id="finishFrame" class="primary">Готово</button></div>
  </div>
+ <button id="expandCamera" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>Настроить на весь экран</button>
+<div id="setup" hidden>
+ <strong id="stepTitle"></strong>
+ <p id="stepHint"></p>
+ <progress id="learnProgress" value="0" max="10" hidden></progress>
+ <button class="primary wide" id="frameReady">Готово · рамка настроена</button>
+ <button class="primary wide" id="yesCal">Да, запустить на 10 секунд</button>
+ <button class="wide" id="reuseCal">Применить сохранённые образцы</button>
+ <button class="wide" id="backFrame">Изменить рамку</button>
+ <div id="calSamples"></div>
+ <button class="primary wide" id="applyCal" disabled>Сохранить и читать</button>
+ <button class="wide" id="cancelCal">Нет, читать без калибровки</button>
+</div>
 <div class="grid2">
 <button class="primary" id="start">Включить камеру</button><button id="startScreen">Экран ПК</button>
 <button class="danger" id="stop" disabled>Остановить</button><button id="pauseScan" disabled>Пауза</button></div>
+<label class="switchline"><span>Экономия заряда</span><input id="economy" type="checkbox" checked></label>
+<div class="mini" id="powerHint"></div>
+<button id="dim" class="wide" style="margin-top:10px" disabled>Чёрный экран · оставить озвучку</button>
 <div class="progress" id="progress"><i></i></div>
 <div id="status" class="status" role="status">Разместите субтитры внутри рамки. Размер меняется за угол.</div>
  <label class="switchline"><span>Переводить субтитры EN → RU</span><input type="checkbox" id="translateEN"></label> <div class="mini" hidden id="translationInfo"></div>
 <button id="retryTranslation" hidden>Повторить запуск перевода</button>
 <button id="translationDiagnostic" hidden>Скачать отчёт об ошибке · JSON</button><details><summary>Рамка и управление</summary><div class="grid2">
-<button id="testFrame" disabled>Проверить кадр</button><button id="resetFrame">Сбросить рамку</button><button id="dim">Затемнить</button><button id="copyText">Копировать текст</button></div> <div class="mini">Пресеты рамки</div>
+<button id="testFrame" disabled>Проверить кадр</button><button id="resetFrame">Сбросить рамку</button><button id="copyText">Копировать текст</button></div> <div class="mini">Пресеты рамки</div>
  <div class="chips">
   <button type="button" class="chip" id="frameBottom">Низ экрана</button>
   <button type="button" class="chip" id="frameWide">Широкая</button>
@@ -122,7 +169,7 @@ footer{display:flex;align-items:center;justify-content:space-between;color:var(-
   <button type="button" class="chip active" data-mode="balanced">Баланс</button>
   <button type="button" class="chip" data-mode="stable">Стабильный</button>
  </div>
- <label for="interval">Повторная проверка кадра (новые кадры — сразу с буфером)</label>
+ <label for="interval">Проверка кадра (с буфером в экономном режиме повтор не чаще 1,8 с)</label>
  <select id="interval">
   <option value="250">0,25 сек · быстро</option><option value="400" selected>0,4 сек</option><option value="700">0,7 сек</option>
   <option value="1000">1 сек</option>
@@ -152,7 +199,7 @@ footer{display:flex;align-items:center;justify-content:space-between;color:var(-
 <label>Предел ускорения <select id="rateLimit"><option value="1.6">1,6×</option><option value="1.9" selected>1,9×</option><option value="2.2">2,2×</option><option value="2.5">2,5×</option></select></label>
 <div class="settings-grid"><div><label for="minLetters">Букв для мгновенного чтения</label><input id="minLetters" type="number" min="3" max="40" value="8"></div><div><label for="minConf">Минимум уверенности OCR, %</label><input id="minConf" type="number" min="30" max="95" value="45"></div></div><label><input id="onlyLocal" type="checkbox" checked> Только локальные голоса</label><label><input id="noiseGuard" type="checkbox" checked> Фильтр шума и случайных букв</label><label><input id="subtitleOnly" type="checkbox" checked> Только субтитры (центр, исключение номеров)</label><label><input id="manualFrames" type="checkbox"> Только выбранные кадры (кнопка «Кадр»)</label><label><input id="adaptiveCenter" type="checkbox" checked> Учитывать центр субтитров</label><label for="contrast">Контраст OCR <span class="value" id="contrastValue">норма</span></label>
  <input id="contrast" type="range" min="0" max="2" step="1" value="1">
-</section><div><section class="card"><h2>Профиль · <span id="profileTitle"></span></h2><p>Изменения сохраняются в выбранной игре. Копия получит её голоса, скорость, перевод, рамку и калибровку.</p><div class="grid2"><button id="cloneGame">Создать копию</button><button id="renameGame">Переименовать</button></div><button id="deleteGame" class="danger wide">Удалить профиль</button></section><section class="card"><h2>Калибровка</h2><button id="calibrate">Начать калибровку</button><div class="calibration" id="calInfo">Наведите рамку на область диалогов. Анализ 10 секунд, затем выберите образцы.</div><div class="grid2"><button id="applyCal" disabled>Сохранить образцы</button><button id="cancelCal">Отмена калибровки</button></div><div id="calSamples" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"></div><label>Фильтр по образцам (обычный и мягкий сохраняют похожие на диалог реплики) <input id="learnedFilter" type="checkbox" checked></label><label>Строгость <select id="calStrict"><option value="1.5">Мягкая</option><option value="1" selected>Обычная</option><option value="0.7">Строгая</option></select></label><button id="resetLearned">Удалить образцы игры</button><label class="switchline">Smart OCR: буфер кадров <input type="checkbox" id="smartFrames" checked></label></section></div></div><div class="view" hidden id="report"><section class="card"><h2>Диагностика</h2>
+</section><div><section class="card"><h2>Профиль · <span id="profileTitle"></span></h2><p>Изменения сохраняются в выбранной игре. Копия получит её голоса, скорость, перевод, рамку и калибровку.</p><div class="grid2"><button id="cloneGame">Создать копию</button><button id="renameGame">Переименовать</button></div><button id="deleteGame" class="danger wide">Удалить профиль</button></section><section class="card"><h2>Калибровка</h2><button id="calibrate">Начать калибровку</button><div class="calibration" id="calInfo">Наведите рамку на область диалогов. Анализ 10 секунд, затем выберите образцы.</div><label>Фильтр по образцам (обычный и мягкий сохраняют похожие на диалог реплики) <input id="learnedFilter" type="checkbox" checked></label><label>Строгость <select id="calStrict"><option value="1.5">Мягкая</option><option value="1" selected>Обычная</option><option value="0.7">Строгая</option></select></label><button id="resetLearned">Удалить образцы игры</button><label class="switchline">Smart OCR: буфер кадров <input type="checkbox" id="smartFrames" checked></label></section></div></div><div class="view" hidden id="report"><section class="card"><h2>Диагностика</h2>
 <div class="stats"><div>OCR<b id="statOCR">—</b></div><div>Принято<b id="statLines">0</b></div><div>В очереди<b id="statQueue">0</b></div><div>Потери очередей<b id="statDrop">0</b></div></div>
 <p id="diagnostics">Подробности появятся после запуска камеры.</p>
 <p>Если реплика пропала или повторилась, сделайте отметку. После игры скачайте JSON и прикрепите его к сообщению. События хранятся до перезагрузки страницы.</p>
@@ -165,8 +212,9 @@ footer{display:flex;align-items:center;justify-content:space-between;color:var(-
   <button class="secondary" id="exportHistory">История · TXT</button>
   <button class="danger" id="clearHistory">Очистить</button>
  </div>
-</section></div><footer>Live Reader 4.0.1 · <button id="quickMark">Отметить проблему</button></footer>
+</section></div><footer>Live Reader 4.2.0 · <button id="quickMark">Отметить проблему</button></footer>
 </main>
+<button id="shade" hidden><span>Live Reader · озвучка</span>Коснитесь экрана, чтобы вернуться</button>
 <canvas id="workCanvas" hidden></canvas>
 
 <script>
@@ -231,7 +279,7 @@ class LiveTranslator {
     const invalid=async message=>{
      // Do not keep a cached error page or a misplaced model part on retry.
      try{
-      const cache=await caches.open('gta-live-reader-4.0.1-fourparts');
+      const cache=await caches.open('gta-live-reader-4.2.0-fourparts');
       await cache.delete('./'+name);
      }catch{}
      throw Error(name+' · '+message);
@@ -312,7 +360,7 @@ const state={
  speakerOrder:[], gameProfiles:{}, activeGame:"Основной"
 };
 
-const extraIds=['translateEN','bleep','noiseGuard','rateLimit','instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter','smartFrames','subtitleOnly','manualFrames','learnedFilter','calStrict'];
+const extraIds=['economy','translateEN','bleep','noiseGuard','rateLimit','instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter','smartFrames','subtitleOnly','manualFrames','learnedFilter','calStrict'];
 const frameQueue=[], journal=[]; let frameTimer=null,lastSample=null,activeFrame=null;
 const reportTimes={ocr:[],translation:[],speechStart:[],wait:[]};
 let lastStream=null;
@@ -329,8 +377,8 @@ function logOCR(reason,text='',conf=0,details={}){
 }
 function diagnosticReport(){
  const include=$('includeText').checked;
- return {version:'4.0.1',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
-  translator:{state:engineState,lastFailure:include?lastFailure:lastFailure?.phase},settings:optionsNow(),rect,calibrationSamples:learned()?.length||0,voice:selectedVoice||'auto',
+ return {version:'4.2.0',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
+  translator:{state:engineState,lastFailure:include?lastFailure:lastFailure?.phase},settings:optionsNow(),rect,calibrationSamples:learned()?.length||0,calibrationEnabled:!!useLearned(),calibrationStage:setupPhase,voice:selectedVoice||'auto',
   voices:state.voices.map(v=>({name:v.name,lang:v.lang,local:v.localService})),
   speakers:include?state.speakerOrder.map(k=>state.speakers[k]):state.speakerOrder.length,
   metrics:{...metrics},timingsMs:Object.fromEntries(Object.entries(reportTimes).map(([k,v])=>[k,stats(v)])),
@@ -347,7 +395,7 @@ function refreshStats(){
 }
 $('exportDiag').onclick=()=>{
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(diagnosticReport(),null,2)],{type:'application/json'}));
- a.href=url;a.download='Live-Reader-4.0.1-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ a.href=url;a.download='Live-Reader-4.2.0-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
 $('markEvent').onclick=()=>{logOCR('user marker');$('markEvent').textContent='Отметка · '+new Date().toLocaleTimeString('ru-RU');refreshStats();};
 $('clearDiag').onclick=()=>{
@@ -359,7 +407,7 @@ $('clearDiag').onclick=()=>{
 window.addEventListener('error',e=>logOCR('browser error',e.message||'',0,{line:e.lineno}));
 window.addEventListener('unhandledrejection',e=>logOCR('promise rejected',String(e.reason?.message||e.reason)));
 const metrics={scans:0,rejected:0,duplicates:0,accepted:0,ms:0};
-let cal=null, centers=[], speechEpoch=0;
+let cal=null, centers=[], speechEpoch=0,setupPhase='',skipSamples=false;
 const speechQueue=[]; let lastArrival=0, cadence=3500;
 function showPace(rate){
  $('pace').textContent=(rate?'Темп '+rate.toFixed(2)+'× · ':'')+'В очереди '+speechQueue.length+' · пропущено '+(metrics.dropped||0);
@@ -394,7 +442,7 @@ function renderRect(){
  selection.style.width=(rect.w*100)+'%';
  selection.style.height=(rect.h*100)+'%';
 }
-function saveRect(){clearFrames();resetLines();saveSettings();}
+function saveRect(){clearFrames();pendingLines=[];state.candidateCount=0;saveSettings();}
 try{
  const saved=JSON.parse(localStorage.getItem('ReaderRect')||'null');
  if(saved&&['x','y','w','h'].every(k=>Number.isFinite(saved[k])))rect=saved;
@@ -458,19 +506,81 @@ $('voiceSelect').onchange=()=>{selectedVoice=state.voices[$('voiceSelect').value
 for(const id of optionIds)$(id).addEventListener('change',saveSettings);
 for(const id of ['voiceRate','voiceVol','contrast'])$(id).addEventListener('input',saveSettings);
 // Frame drag
+const stage=$('stage'),imageArea=$('imageArea');
+let framing=false,dragging=false,returnFocus=null;
+function fitVideo(){
+ const w=video.videoWidth,h=video.videoHeight;
+ const W=stage.clientWidth,H=stage.clientHeight;
+ if(!w||!h||!W||!H)return;
+ const scale=Math.min(W/w,H/h);
+ imageArea.style.width=w*scale+'px';
+ imageArea.style.height=h*scale+'px';
+ renderRect();
+}
+if(window.ResizeObserver)new ResizeObserver(fitVideo).observe(stage);
+window.addEventListener('resize',fitVideo);
+window.visualViewport?.addEventListener('resize',fitVideo);
+video.addEventListener('resize',()=>{clearFrames();fitVideo();});
+function currentFull(){return document.fullscreenElement||document.webkitFullscreenElement;}
+function leaveFrame(){
+ if(!framing)return;
+ framing=false;dragging=false;
+ preview.classList.remove('expanded');
+ document.body.classList.remove('focusMode');
+ if(currentFull()===preview){
+  try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)?.catch(()=>{});}catch{}
+ }
+ saveRect();fitVideo();profileEpoch++;
+ returnFocus?.focus({preventScroll:true});
+ if(state.loop&&!state.paused&&!document.hidden)restartScanning();
+}
+$('expandCamera').onclick=()=>{
+ if(!state.loop||framing)return;
+ returnFocus=document.activeElement;
+ framing=true;profileEpoch++;
+ stopScanningTimers();clearFrames();
+ document.body.classList.add('focusMode');
+ preview.classList.add('expanded');
+ fitVideo();
+ $('finishFrame').focus({preventScroll:true});
+ // Never use video.webkitEnterFullscreen: it hides the draggable overlay on iPhone.
+ const enter=preview.requestFullscreen||preview.webkitRequestFullscreen;
+ if(enter)try{enter.call(preview)?.catch(()=>fitVideo());}catch{}
+};
+for(const name of ['fullscreenchange','webkitfullscreenchange']){
+ document.addEventListener(name,()=>{
+  if(framing&&!currentFull())leaveFrame();
+  fitVideo();
+ });
+}
+$('finishFrame').onclick=()=>{leaveFrame();if(setupPhase==='frame')setupStep('ask');};
+$('restoreFrame').onclick=()=>{rect={...defaults};renderRect();};
+function unshade(){
+ $('shade').hidden=true;
+}
+$('shade').onclick=unshade;
+$('dim').onclick=()=>{
+ if(!state.loop||state.paused)return;
+ $('shade').hidden=false;
+ $('shade').focus({preventScroll:true});
+};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){unshade();leaveFrame();}
+});
+
 function bindDrag(){
  let mode='',sx=0,sy=0,sr=null;
- const down=(e,m)=>{if(!state.stream)return;e.preventDefault();mode=m;sx=e.clientX;sy=e.clientY;sr={...rect};try{e.target.setPointerCapture(e.pointerId)}catch{}};
+ const down=(e,m)=>{if(!state.stream||!e.isPrimary)return;e.preventDefault();dragging=true;profileEpoch++;mode=m;sx=e.clientX;sy=e.clientY;sr={...rect};try{e.target.setPointerCapture(e.pointerId)}catch{}};
  selection.addEventListener('pointerdown',e=>{if(e.target===$('resizeHandle'))down(e,'resize');else down(e,'move');});
  selection.addEventListener('pointermove',e=>{
-  if(!mode)return;e.preventDefault();
-  const b=preview.getBoundingClientRect(),dx=(e.clientX-sx)/b.width,dy=(e.clientY-sy)/b.height;
+  if(!mode||!e.isPrimary)return;e.preventDefault();
+  const b=imageArea.getBoundingClientRect(),dx=(e.clientX-sx)/b.width,dy=(e.clientY-sy)/b.height;
   if(mode==='move'){rect.x=clamp(sr.x+dx,0,1-rect.w);rect.y=clamp(sr.y+dy,0,1-rect.h);}
   else{rect.w=clamp(sr.w+dx,.18,1-rect.x);rect.h=clamp(sr.h+dy,.08,1-rect.y);}
   renderRect();
  });
- const up=()=>{if(mode){mode='';saveRect();}};
- selection.addEventListener('pointerup',up);selection.addEventListener('pointercancel',up);
+ const up=()=>{if(mode){mode='';dragging=false;saveRect();}};
+ selection.addEventListener('pointerup',up);selection.addEventListener('pointercancel',up);selection.addEventListener('lostpointercapture',up);
 }
 bindDrag();
 $('resetFrame').onclick=()=>{rect={...defaults};renderRect();saveRect();setStatus('Рамка сброшена.');};
@@ -646,17 +756,19 @@ function renderGames(){
 }
 function switchGame(n,remove=false){
  if(!Object.hasOwn(state.gameProfiles,n)||n===state.activeGame)return;
- if(cal)$('cancelCal').click();
+ const wasSetting=!!setupPhase;
+ if(cal)discardSamples();skipSamples=false;
+ const oldPower=economy();
  const original=state.activeGame,wasEngine=$('ocrEngine').value,wasLang=getOcrLangs().join();
  if(!remove)storeGame();
  profileEpoch++;stopSpeech(false);resetLines();clearFrames();centers=[];
  state.lastSpoken=state.stableText='';state.blankFrames=state.absentSince=0;
  $('recognized').textContent='Ожидаю субтитры…';$('speakerBadge').textContent='—';
  state.activeGame=n;
- applyProfile(state.gameProfiles[n]);setTranslation();
+ applyProfile(state.gameProfiles[n]);setTranslation();if(oldPower!==economy())setPower();
  if(remove){delete state.gameProfiles[original];delete learnedProfiles[original];saveLearned();renderGames();}
  saveSettings();
- $('calInfo').textContent=learned()?.length?'Сохранено образцов: '+learned().length:'Выберите рамку и запустите калибровку.';
+ if(wasSetting)setupStep('frame');sampleSummary();
  logOCR('profile changed',n,0,{settings:optionsNow(),rect:{...rect}});
  setStatus('Активный профиль «'+n+'»','ok');
  if((state.loop||state.starting)&&(wasEngine!==$('ocrEngine').value||(state.activeEngine==='Tesseract'&&wasLang!==getOcrLangs().join())))$('ocrLang').dispatchEvent(new Event('change'));
@@ -1183,7 +1295,8 @@ function filterReadings(data){
    else if(unknown&&/[бвгджзйклмнпрстфхцчшщ]{5}/iu.test(body))reason='unlikely word';
    else if(unknown&&!(rareName&&conf>=89)&&!(words.length>1&&conf>=94&&/[.!?…]$/u.test(body)))reason='unknown sequence';
    else if(camera&&!$('translateEN').checked&&$('ocrLang').value==='rus'&&!words.length&&/[a-z]/i.test(body)&&conf<92)reason='unexpected script';
-   verify=unknown||hits*2<words.length||(camera&&(conf<91||count<5||(!words.length&&!$('translateEN').checked)));
+   const knownStyle=row.styleMatch&&conf>=91&&Number($('confidence').value)===1&&(hits>0||english);
+   verify=unknown||hits*2<words.length||(camera&&!knownStyle&&(conf<91||count<5||(!words.length&&!$('translateEN').checked)));
   }
   if(reason){metrics.noiseRows=(metrics.noiseRows||0)+1;logOCR(reason,text,conf);continue;}
   if(camera&&guard&&!$('translateEN').checked&&count<3&&!/^(?:да|ну|мы|ты|он|вы|эй|ок|ой|ах|ух|ох|ау|го|ха|но|не|во|га|фу|уж|их|им|ее|её|як|hi|no|go|ok)$/iu.test(normKey(text))&&!/[!?]|\d/.test(text))continue;
@@ -1554,6 +1667,7 @@ function drawCrop(canvas=windowCrop,ctx=canvas.getContext('2d',{willReadFrequent
  const level=Number($('contrast').value);
  const hi=[160,148,135][level]||148, lo=[75,60,45][level]||60, mul=[2.1,2.6,3.2][level]||2.6;
  const img=ctx.getImageData(0,0,canvas.width,canvas.height),d=img.data;
+ canvas.lrColor=colorFrame(img);
 
  for(let i=0;i<d.length;i+=4){
   const g=.299*d[i]+.587*d[i+1]+.114*d[i+2];
@@ -1586,24 +1700,114 @@ function frameChanged(a,b){
  }
  return false;
 }
+const economy=()=>$('economy').checked;
+function cameraConstraints(){
+ return economy()?{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:10,max:12}}:
+ {width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:24,max:30}};
+}
+function reportPower(){
+ const track=state.stream?.getVideoTracks()[0];
+ const info=track?.getSettings?.()||{};
+ const actual=track&&info.width?' · '+info.width+'×'+info.height+(info.frameRate?' · '+Math.round(info.frameRate)+' кадр/с':''):'';
+ $('powerHint').textContent=(economy()?'Меньше проверок на неподвижном кадре. Для мелких или быстрых субтитров отключите экономию.':'Быстрая проверка, повышенный расход заряда.')+actual;
+ if(lastStream&&track)Object.assign(lastStream,{width:info.width||video.videoWidth,height:info.height||video.videoHeight,fps:info.frameRate,economy:economy()});
+}
+function stopScanningTimers(){
+ clearInterval(frameTimer);frameTimer=null;
+ clearTimeout(state.scanTimer);state.scanTimer=null;
+}
+function suspended(){
+ return !state.loop||state.paused||framing||document.hidden||!!(setupPhase&&setupPhase!=='collect');
+}
+function restartScanning(){
+ stopScanningTimers();clearFrames();
+ if(suspended())return;
+ frameTimer=setInterval(sampleFrame,economy()?240:120);
+ if(!loopRunning)scanLoop();
+}
+function updateCameraState(){
+ const track=state.stream?.getVideoTracks()[0];
+ if(state.captureMode==='camera'&&track)track.enabled=!state.paused&&!document.hidden;
+ if(state.paused||document.hidden){
+  stopScanningTimers();clearFrames();
+  state.wakeLock?.release().catch(()=>{});
+ }else if(state.loop){
+  if(video.paused)video.play().catch(()=>{});
+  requestWakeLock();restartScanning();
+ }
+}
+async function setPower(){
+ reportPower();
+ if(!state.loop)return;
+ profileEpoch++;restartScanning();
+ const track=state.stream?.getVideoTracks()[0];
+ if(state.captureMode==='camera'&&track?.applyConstraints){
+  const cfg=cameraConstraints();
+  try{await track.applyConstraints(cfg);}
+  catch{try{await track.applyConstraints({...cfg,frameRate:{ideal:cfg.frameRate.ideal}});}catch{logOCR('camera constraints unsupported');}}
+ }
+ reportPower();fitVideo();
+ logOCR('power mode','',0,{economy:economy(),capture:{...lastStream}});
+}
+$('economy').addEventListener('change',setPower);
+// A small luminance sample detects changes without normalising a full OCR image.
+const probe=document.createElement('canvas'),probeCtx=probe.getContext('2d',{willReadFrequently:true});
+let lastProbe=null;
+function changedPreview(){
+ const w=video.videoWidth,h=video.videoHeight;
+ if(!w||!h)return false;
+ const W=320,H=Math.max(24,Math.min(96,Math.round(W*h*rect.h/(w*rect.w))));
+ if(probe.width!==W||probe.height!==H){probe.width=W;probe.height=H;lastProbe=null;}
+ probeCtx.drawImage(video,w*rect.x,h*rect.y,w*rect.w,h*rect.h,0,0,W,H);
+ const d=probeCtx.getImageData(0,0,W,H).data;
+ let changed=!lastProbe;
+ if(lastProbe){
+  let total=0;
+  const samples=useLearned()?learned():null;
+  for(let y=0;y<H&&!changed;y++){
+   let n=0;
+   for(let i=y*W*4+1,end=i+W*4;i<end;i+=4){
+    if(Math.abs(d[i]-lastProbe[i])>36)n++;
+   }
+   total+=n;
+   if(n>=8||total>=45)changed=true;
+   // Small changes in a known subtitle row merit a closer look even in economy mode.
+   if(n>=3&&samples?.some(a=>Math.abs(a.y-(rect.y+rect.h*y/H))<a.h))changed=true;
+  }
+ }
+ if(changed)lastProbe=d;
+ return changed;
+}
+
 function sampleFrame(){
- if(cal||!state.loop||state.paused||$('manualFrames').checked||!$('smartFrames').checked||video.readyState<2)return;
+ if(cal||suspended()||dragging||$('manualFrames').checked||!$('smartFrames').checked||video.readyState<2)return;
+ if(economy()&&!state.candidateCount&&!changedPreview()){
+  metrics.skippedProbes=(metrics.skippedProbes||0)+1;return;
+ }
  const pixels=drawCrop(sampleCanvas);if(!pixels)return;const sig=frameSignature(sampleCanvas,pixels),now=Date.now();
- const changed=frameChanged(sig,lastSample?.sig);
- if(!changed&&lastSample&&!state.candidateCount)return;
- const item={pixels,width:sampleCanvas.width,height:sampleCanvas.height,sig,at:now};lastSample={sig,at:now};
+ const changed=frameChanged(sig,lastSample?.sig)||(economy()&&frameDistance(sig,lastSample?.sig)>.16);
+ if(!changed&&lastSample&&!state.candidateCount){
+  const samples=useLearned()?learned():null;
+  if(!samples||!samples.some(a=>{
+   const y=Math.floor((a.y-rect.y)*8/rect.h);
+   let diff=0;
+   for(let i=Math.max(0,y-1)*24;i<Math.min(8,y+2)*24;i++)diff+=Math.abs(sig.bins[i]-lastSample.sig.bins[i]);
+   return diff>=5;
+  }))return;
+ }
+ const item={pixels,color:sampleCanvas.lrColor,width:sampleCanvas.width,height:sampleCanvas.height,sig,at:now};lastSample={sig,at:now};
  const tail=frameQueue.at(-1);
- if(tail&&!frameChanged(tail.sig,sig)){if(sig.edges>=tail.sig.edges*.9)frameQueue[frameQueue.length-1]=item;}
+ if(tail&&!frameChanged(tail.sig,sig)&&(!economy()||frameDistance(tail.sig,sig)<=.16)){if(sig.edges>=tail.sig.edges*.9)frameQueue[frameQueue.length-1]=item;}
  else frameQueue.push(item);
  if(!state.busy&&!loopRunning){clearTimeout(state.scanTimer);scanLoop();}
  while(frameQueue.length>4){frameQueue.shift();metrics.frameDrops=(metrics.frameDrops||0)+1;logOCR('buffer overflow');}
 }
-function clearFrames(){frameQueue.length=0;lastSample=null;activeFrame=null;}
+function clearFrames(){lastProbe=null;frameQueue.length=0;lastSample=null;activeFrame=null;}
 
 function plateLike(t){const x=t.trim().toUpperCase().replace(/[\s-]/g,'');return /^(?:[АВЕКМНОРСТУХABEKMHOPCTYX]\d{3}[АВЕКМНОРСТУХABEKMHOPCTYX]{2}\d{0,3}|[A-ZА-Я]{1,3}\d{2,5}[A-ZА-Я]{0,3}|\d{2,4}[A-ZА-Я]{1,3}\d{0,3})$/u.test(x);}
 function subtitleLines(lines,w,h){return lines.filter(l=>{if(plateLike(l.text))return false;if(!l.bbox)return true;const b=l.bbox;return Math.abs((b.x0+b.x1)/2/w-.5)<=.28;});}
 async function scanOnce(manual=false){
- if(loadingWorkers||cal?.done||!state.loop||state.paused||state.busy||!state.worker||!state.stream||video.readyState<2)return;
+ if(loadingWorkers||cal?.done||suspended()||dragging||state.busy||!state.worker||!state.stream||video.readyState<2)return;
  state.busy=true; const profile=profileEpoch,t0=performance.now(), stream=state.stream, translating=$('translateEN').checked;
  try{
   activeFrame=null;
@@ -1615,7 +1819,7 @@ async function scanOnce(manual=false){
   if(activeFrame){
    if(canvas.width!==activeFrame.width)canvas.width=activeFrame.width;
    if(canvas.height!==activeFrame.height)canvas.height=activeFrame.height;
-   pixels=activeFrame.pixels;
+   pixels=activeFrame.pixels;canvas.lrColor=activeFrame.color;
    ctx.putImageData(new ImageData(pixels,canvas.width,canvas.height),0,0);
   }else{
    pixels=drawCrop();
@@ -1623,14 +1827,19 @@ async function scanOnce(manual=false){
    if(!cal&&!manual&&$('smartFrames').checked)lastSample={sig:frameSignature(canvas,pixels),at:Date.now()};
   }
   let result;try{result=state.activeEngine==='PaddleOCR'?await state.worker.recognize(canvas,pixels):await state.worker.recognize(canvas);}catch(e){if(profile!==profileEpoch)return;if(!state.loop||state.stream!==stream||state.activeEngine!=='PaddleOCR'||$('ocrEngine').value!=='auto')throw e;$('ocrEngine').value='tesseract';saveSettings();await ensureWorker(true);result=await state.worker.recognize(canvas);}let {data}=result;
-  if(!cal&&$('learnedFilter').checked&&learned()&&state.activeEngine==='PaddleOCR'){
+  if(profile!==profileEpoch||suspended()||state.stream!==stream)return;
+  if(cal){
+   if(!cal.done)takeSamples(cal,data.lines||[],canvas);
+   return;
+  }
+  if(useLearned()){
    const all=data.lines||[], strict=$('calStrict').value==='0.7';
    const ls=all.filter(l=>{if(plateLike(l.text))return false;if(matchesLearned(l,canvas))return true;if(strict)return false;return looksLikeSubtitle(cleanText(l.text))||!!parseSpeaker(l.text).name;});
    if(ls.length!==all.length)logOCR('calibration filter',data.text,data.confidence);
    if(all.length&&ls.length!==all.length)data={...data,lines:ls,text:ls.map(l=>l.text).join('\n'),confidence:ls.reduce((a,l)=>a+l.confidence,0)/Math.max(1,ls.length)};
   }
   if($('subtitleOnly').checked&&!cal){if(state.activeEngine==='PaddleOCR'&&data.lines?.length){const ls=subtitleLines(data.lines,canvas.width,canvas.height);if(ls.length!==data.lines.length)logOCR('subtitle geometry / plate',data.text,data.confidence);data={...data,lines:ls,text:ls.map(l=>l.text).join('\n'),confidence:ls.reduce((a,l)=>a+l.confidence,0)/Math.max(1,ls.length)};}else if(plateLike(data.text))data={...data,text:'',confidence:0};}
-  if(profile!==profileEpoch||!state.loop||state.paused||state.stream!==stream||translating!==$('translateEN').checked)return;
+  if(profile!==profileEpoch||suspended()||state.stream!==stream||translating!==$('translateEN').checked)return;
   const rawEmpty=!/\p{L}/u.test(result.data.text||'');
   const readings=cal?[]:filterReadings(data);
   if(!cal)data={...data,text:readings.map(r=>r.text).join(' '),confidence:readings.reduce((v,r)=>Math.max(v,r.confidence),0),lines:readings};
@@ -1643,11 +1852,7 @@ async function scanOnce(manual=false){
   const lines=(data.lines||[]).filter(l=>l.bbox&&l.confidence>=60);
   const bounds=lines.length?{x0:Math.min(...lines.map(l=>l.bbox.x0))/canvas.width,x1:Math.max(...lines.map(l=>l.bbox.x1))/canvas.width,y0:Math.min(...lines.map(l=>l.bbox.y0))/canvas.height,y1:Math.max(...lines.map(l=>l.bbox.y1))/canvas.height}:null;
   const center=bounds?rect.x+rect.w*(bounds.x0+bounds.x1)/2:null;
-  if(cal){
-   if(!cal.done)for(const l of data.lines||[]){if(l.bbox&&l.confidence>=40&&l.text.trim()&&!cal.samples.some(a=>similarText(a.text,l.text))&&cal.samples.length<24){const f=features(l,canvas);if(!f)continue;const b=l.bbox,c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;c.getContext('2d').drawImage(canvas,0,0);cal.samples.push({text:l.text,f,img:c.toDataURL('image/jpeg',.65),b:{x:b.x0/c.width,y:b.y0/c.height,w:(b.x1-b.x0)/c.width,h:(b.y1-b.y0)/c.height}});}}
-   return;
-  }
-  const offCenter=$('adaptiveCenter').checked&&!named&&center!==null&&centers.length>=9&&Math.abs(center-[...centers].sort((a,b)=>a-b)[Math.floor(centers.length/2)])>.28;
+  const offCenter=!lines.some(l=>l.styleMatch)&&$('adaptiveCenter').checked&&!named&&center!==null&&centers.length>=9&&Math.abs(center-[...centers].sort((a,b)=>a-b)[Math.floor(centers.length/2)])>.28;
   const caps=letters.length>=4 && text===text.toUpperCase() && !parseSpeaker(text).name && /^(ВЗЯТЬ|ОТКРЫТЬ|НАЖМИТЕ|ПРОПУСТИТЬ|ПРОДОЛЖИТЬ|TAKE|OPEN|PRESS|SKIP)(?:\s|$)/iu.test(text);
   const valid=looksLikeSubtitle(text)&&!/(?:^|\s)сезоны и серии(?:\s|$)/iu.test(text)&&conf>=Number($('minConf').value||45)&&!offCenter&&!($('ignoreCaps').checked&&caps);
   if(!valid){
@@ -1683,20 +1888,29 @@ async function scanOnce(manual=false){
 }
 let loopRunning=false;
 async function scanLoop(){
+ if(loopRunning||suspended())return;
  loopRunning=true;
- if(!state.loop){loopRunning=false;return;}const stream=state.stream,t=performance.now();if(cal||!$('manualFrames').checked)await scanOnce();
- loopRunning=false;
- if(!state.loop||state.stream!==stream)return;
- state.scanTimer=setTimeout(scanLoop,Math.max(0,(frameQueue.length?0:state.candidateCount?140:Number($('interval').value||400))-(performance.now()-t)));
+ const stream=state.stream,t=performance.now();
+ try{if(cal||!$('manualFrames').checked)await scanOnce();}
+ finally{loopRunning=false;}
+ if(suspended()||state.stream!==stream)return;
+ const interval=Number($('interval').value)||400;
+ const fallback=economy()&&!cal&&$('smartFrames').checked?Math.max(1800,interval):interval;
+ const delay=cal?330:frameQueue.length?0:state.candidateCount?140:fallback;
+ clearTimeout(state.scanTimer);
+ state.scanTimer=setTimeout(scanLoop,Math.max(0,delay-(performance.now()-t)));
 }
 
 async function requestWakeLock(){
  try{
-  if('wakeLock'in navigator&&!state.wakeLock){
-   state.wakeLock=await navigator.wakeLock.request('screen');
-   state.wakeLock.addEventListener('release',()=>{state.wakeLock=null;});
+  if('wakeLock'in navigator&&!state.wakeLock&&!state.lockPending){
+   state.lockPending=true;
+   const lock=await navigator.wakeLock.request('screen');
+   if(!state.loop||state.paused||document.hidden){await lock.release();return;}
+   state.wakeLock=lock;
+   lock.addEventListener('release',()=>{if(state.wakeLock===lock)state.wakeLock=null;});
   }
- }catch{}
+ }catch{}finally{state.lockPending=false;}
 }
 
 async function beginFromStream(stream, mode){
@@ -1710,7 +1924,7 @@ async function beginFromStream(stream, mode){
   $('placeholder').classList.add('hidden');
   video.style.display='block';
   selection.style.display='block';
-  requestWakeLock();
+  $('expandCamera').disabled=false;$('dim').disabled=false;fitVideo();reportPower();
   state.starting=false;state.loop=true;
   state.paused=false;
   if($('start'))$('start').disabled=true;
@@ -1726,11 +1940,15 @@ async function beginFromStream(stream, mode){
   // If the user stops sharing from the browser UI
   stream.getVideoTracks().forEach(t=>{
     t.addEventListener('ended',()=>{
-      if(state.loop){setStatus('Захват экрана остановлен системой.','error');stopCapture();}
+      if(state.loop&&state.stream===stream){setStatus('Захват экрана остановлен системой.','error');stopCapture();}
     });
   });
-  clearFrames();clearInterval(frameTimer);frameTimer=setInterval(sampleFrame,120);
-  scanLoop();
+  skipSamples=false;
+  if(mode==='camera'){
+   stopSpeech(false);setupStep('frame');showTab('live');fitVideo();
+   $('preview').scrollIntoView({block:'nearest'});
+  }
+  updateCameraState();
 }
 
 async function startCamera(){
@@ -1741,10 +1959,14 @@ async function startCamera(){
   if(!navigator.mediaDevices?.getUserMedia)throw new Error('Нужен HTTPS и поддержка камеры.');
   primeSpeech();
   setStatus('Запрашиваю камеру…');
-  const stream=await navigator.mediaDevices.getUserMedia({
-   audio:false,
-   video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}
-  });
+  const cfg={facingMode:{ideal:'environment'},...cameraConstraints()};
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:cfg});}
+  catch(e){
+   if(e.name!=='OverconstrainedError')throw e;
+   cfg.frameRate={ideal:cfg.frameRate.ideal};
+   stream=await navigator.mediaDevices.getUserMedia({audio:false,video:cfg});
+  }
   await beginFromStream(stream,'camera');
  }catch(e){
   stopCapture();
@@ -1785,19 +2007,20 @@ async function startScreen(){
 function stopCapture(){
  logOCR('capture stop');
  state.starting=false;
- state.loop=false;clearInterval(frameTimer);clearFrames();
+ state.loop=false;discardSamples();skipSamples=false;setupStep('');leaveFrame();unshade();stopScanningTimers();clearFrames();
+ $('expandCamera').disabled=true;$('dim').disabled=true;
  loopRunning=false;if(state.scanTimer)clearTimeout(state.scanTimer);
  state.scanTimer=null;
  if(state.stream){state.stream.getTracks().forEach(t=>t.stop());state.stream=null;}
  if(state.wakeLock){try{state.wakeLock.release();}catch{}state.wakeLock=null;}
- video.pause();video.srcObject=null;video.style.display='none';selection.style.display='none';
+ video.pause();video.srcObject=null;imageArea.style.width='100%';imageArea.style.height='100%';video.style.display='none';selection.style.display='none';
  $('placeholder').classList.remove('hidden');
  if($('start'))$('start').disabled=false;
  if($('startScreen'))$('startScreen').disabled=!navigator.mediaDevices?.getDisplayMedia;
  $('stop').disabled=true;$('testFrame').disabled=true;
  if($('pauseScan'))$('pauseScan').disabled=true;
  state.paused=false;
- state.captureMode=null;cal=null;$('calSamples').replaceChildren();centers=[];$('applyCal').disabled=true;
+ state.captureMode=null;reportPower();cal=null;$('calSamples').replaceChildren();centers=[];$('applyCal').disabled=true;
  state.candidate='';state.candidateBest='';state.candidateCount=0;
  resetLines();state.stableText='';state.lastSpoken='';state.lastSpokenAt=0;
  state.lastFrameSig=0;state.consecutiveSame=0;state.absentSince=0;state.blankFrames=0;
@@ -1826,9 +2049,10 @@ $('testFrame').onclick=async()=>{if(!state.stream)return;await scanOnce(true);};
 })();
 
 document.addEventListener('visibilitychange',()=>{
+ if(cal&&!cal.done)cal.last=performance.now();
+ if(state.loop){profileEpoch++;updateCameraState();}
  if(document.hidden&&state.loop)setStatus('Свёрнуто — система может остановить камеру.','error');
  else if(!document.hidden&&state.loop){
-  requestWakeLock();
   try{if(speechSynthesis.paused)speechSynthesis.resume();}catch{}
  }
 });
@@ -1864,7 +2088,7 @@ if($('frameWide'))$('frameWide').onclick=()=>{rect={x:.02,y:.62,w:.96,h:.30};ren
 if($('frameCenter'))$('frameCenter').onclick=()=>{rect={x:.1,y:.4,w:.8,h:.25};renderRect();saveRect();setStatus('Рамка: центр');};
 if($('pauseScan'))$('pauseScan').onclick=()=>{
  if(!state.loop)return;
- state.paused=!state.paused;clearFrames();
+ state.paused=!state.paused;$('dim').disabled=state.paused;profileEpoch++;updateCameraState();
  logOCR(state.paused?'scan paused':'scan resumed');
  $('pauseScan').textContent=state.paused?'Продолжить':'Пауза';
  setBadge(state.paused?'ПАУЗА':state.captureMode==='screen'?'ЭКРАН':'КАМЕРА АКТИВНА',state.paused?'':'live');
@@ -1895,15 +2119,191 @@ const calibrationKey='live-reader-calibration-v1';
 let learnedProfiles={};try{learnedProfiles=JSON.parse(localStorage.getItem(calibrationKey)||'{}')||{};}catch{}
 function learned(){return Object.hasOwn(learnedProfiles,state.activeGame)?learnedProfiles[state.activeGame]:null;}
 function features(l,c){const b=l.bbox;if(!b)return null;const w=c.width,h=c.height;if(b.x1<=b.x0||b.y1<=b.y0)return null;return {x:rect.x+rect.w*(b.x0+b.x1)/2/w,y:rect.y+rect.h*(b.y0+b.y1)/2/h,h:rect.h*(b.y1-b.y0)/h};}
-function matchesLearned(l,c){const f=features(l,c),p=learned();if(!f||!p||plateLike(l.text))return false;const k=Number($('calStrict').value)||1;return p.some(a=>Math.abs(f.y-a.y)<=Math.max(.035,a.h*2.2)*k&&Math.abs(f.x-a.x)<=.28*k&&Math.abs(Math.log(f.h/a.h))<=.9*k);}
-function saveLearned(){try{localStorage.setItem(calibrationKey,JSON.stringify(learnedProfiles));}catch{$('calInfo').textContent='Браузер не сохранил образцы.';}}
-function endCalibration(session){if(cal!==session)return;cal.done=true;const grid=$('calSamples');grid.replaceChildren();for(const a of cal.samples){const label=document.createElement('label');label.style.cssText='display:block;border:1px solid #888;padding:6px;border-radius:8px;overflow:hidden';const img=document.createElement('img');img.src=a.img;img.style.cssText='width:100%;display:block';const wrap=document.createElement('div');wrap.style.position='relative';wrap.append(img);const mark=document.createElement('div');mark.style.cssText=`position:absolute;pointer-events:none;border:2px solid #24d88a;left:${a.b.x*100}%;top:${a.b.y*100}%;width:${a.b.w*100}%;height:${a.b.h*100}%`;wrap.append(mark);const cb=document.createElement('input');cb.type='checkbox';cb.onchange=()=>{a.selected=cb.checked;$('applyCal').disabled=!cal.samples.some(x=>x.selected);};label.append(wrap,cb,document.createTextNode(a.text));grid.append(label);}$('calInfo').textContent=cal.samples.length?'Выберите настоящие субтитры (зелёная рамка).':'Нет образцов. Проверьте рамку и PaddleOCR, повторите анализ.';}
-$('calibrate').onclick=async()=>{if(cal)return;stopSpeech(false);const session=cal={samples:[],done:false};$('calSamples').replaceChildren();$('applyCal').disabled=true;$('calInfo').textContent='Подготовка камеры…';if(!state.loop)await startCamera();if(cal!==session)return;if(!state.loop||state.activeEngine!=='PaddleOCR'){cal=null;$('calInfo').textContent='Для анализа нужна активная камера и PaddleOCR.';return;}state.paused=false;clearFrames();const start=Date.now();const tick=setInterval(()=>{if(cal!==session){clearInterval(tick);return;}const elapsed=Date.now()-start;$('calInfo').textContent=`Анализ ${Math.min(10,Math.floor(elapsed/1000))}/10 сек. · образцов ${session.samples.length}`;if(elapsed>=10000){clearInterval(tick);endCalibration(session);}},200);};
-$('cancelCal').onclick=()=>{cal=null;clearFrames();$('calSamples').replaceChildren();$('applyCal').disabled=true;$('calInfo').textContent='Калибровка отменена.';};
-$('applyCal').onclick=()=>{if(!cal?.done)return;const a=cal.samples.filter(x=>x.selected);if(!a.length)return;Object.defineProperty(learnedProfiles,state.activeGame,{value:a.map(x=>x.f),enumerable:true,writable:true,configurable:true});saveLearned();$('learnedFilter').checked=true;$('calStrict').value='1.5';saveSettings();$('cancelCal').click();$('calInfo').textContent='Образцы сохранены для '+state.activeGame;};
-$('resetLearned').onclick=()=>{delete learnedProfiles[state.activeGame];saveLearned();$('calInfo').textContent='Образцы удалены для '+state.activeGame;};
+// Each queued OCR frame carries its own colour sample. Never read a later video frame.
+function colorFrame(image){
+ if(cal)return {data:image.data.slice(),w:image.width,h:image.height,step:1};
+ if(!useLearned()||!learned().some(a=>a.rgb))return null;
+ const w=Math.ceil(image.width/2),h=Math.ceil(image.height/2);
+ const out=new Uint32Array(w*h),src=new Uint32Array(image.data.buffer);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)out[y*w+x]=src[2*(y*image.width+x)];
+ return {w,h,data:new Uint8ClampedArray(out.buffer),step:2};
+}
+function inkColor(image,b){
+ if(!image)return null;
+ const {data:d,w,h,step}=image,groups=new Map();
+ const x0=Math.max(1,Math.floor(b.x0/step)),x1=Math.min(w-1,Math.ceil(b.x1/step));
+ const y0=Math.max(1,Math.floor(b.y0/step)),y1=Math.min(h-1,Math.ceil(b.y1/step));
+ const light=i=>(d[i]+2*d[i+1]+d[i+2])/4;
+ for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+  const i=4*(y*w+x),v=light(i);
+  if(v<85||v-Math.min(light(i-4),light(i+4),light(i-w*4),light(i+w*4))<42)continue;
+  const r=d[i],g=d[i+1],blue=d[i+2],key=(r>>5)*64+(g>>5)*8+(blue>>5);
+  let group=groups.get(key);
+  if(!group){group=[0,0,0,0,0];groups.set(key,group);}
+  group[0]+=r;group[1]+=g;group[2]+=blue;group[3]++;group[4]+=v*v;
+ }
+ let best;
+ for(const g of groups.values())if(g[3]>=4&&(!best||g[4]>best[4]))best=g;
+ return best?best.slice(0,3).map(v=>Math.round(v/best[3])):null;
+}
+function useLearned(){
+ return !cal&&!skipSamples&&$('learnedFilter').checked&&learned()?.length>0&&state.activeEngine==='PaddleOCR';
+}
+function matchesLearned(l,c){
+ const f=features(l,c),p=learned();
+ if(!f||!p||plateLike(l.text))return false;
+ const k=Number($('calStrict').value)||1;
+ const nearby=p.filter(a=>Math.abs(f.y-a.y)<=Math.max(.035,a.h*1.8)*k&&Math.abs(f.x-a.x)<=.28*k&&Math.abs(Math.log(f.h/a.h))<=.65*k);
+ if(!nearby.length)return false;
+ const rgb=inkColor(c.lrColor,l.bbox);
+ l.styleMatch=!!rgb&&nearby.some(a=>a.rgb&&Math.abs(Math.log(f.h/a.h))<.39&&Math.abs(f.y-a.y)<Math.max(.04,a.h*1.4)&&Math.hypot(...rgb.map((v,i)=>v-a.rgb[i]))<76);
+ if(l.styleMatch)metrics.styleHits=(metrics.styleHits||0)+1;
+ return l.styleMatch||nearby.some(a=>!a.rgb)||!rgb;
+}
+function saveLearned(){
+ try{localStorage.setItem(calibrationKey,JSON.stringify(learnedProfiles));return true;}
+ catch{$('calInfo').textContent='Браузер не сохранил образцы.';return false;}
+}
+function sampleSummary(){
+ const p=learned();
+ $('calInfo').textContent=p?.length?'Образцов в игре: '+p.length+' · с цветом: '+p.filter(a=>a.rgb).length+(skipSamples?' · пропущены до перезапуска камеры':''):'Для этой игры образцов пока нет.';
+}
+function takeSamples(session,lines,c){
+ if(!c.lrColor||c.lrColor.step!==1)return;
+ let jpeg;
+ for(const l of lines){
+  if(!l.bbox||l.confidence<40||!l.text.trim()||session.samples.length>=20)continue;
+  const f=features(l,c);if(!f)continue;
+  const b=l.bbox;f.rgb=inkColor(c.lrColor,b);
+  const similar=session.samples.find(a=>Math.abs(a.f.y-f.y)<.022&&similarText(a.text,l.text)&&(!f.rgb||!a.f.rgb||Math.hypot(...f.rgb.map((v,i)=>v-a.f.rgb[i]))<65));
+  if(similar&&similar.conf>=l.confidence)continue;
+  if(!jpeg){
+   const thumb=document.createElement('canvas');thumb.width=c.width;thumb.height=c.height;
+   thumb.getContext('2d').putImageData(new ImageData(c.lrColor.data,c.width,c.height),0,0);
+   jpeg=thumb.toDataURL('image/jpeg',.84);
+  }
+  const sample={text:l.text,conf:l.confidence,f,img:jpeg,b:{x:b.x0/c.width,y:b.y0/c.height,w:(b.x1-b.x0)/c.width,h:(b.y1-b.y0)/c.height}};
+  if(similar)Object.assign(similar,sample);else session.samples.push(sample);
+ }
+}
+function setupStep(step){
+ setupPhase=step;
+ const busy=step==='collect'||step==='review',ask=step==='ask';
+ $('setup').hidden=!step;
+ $('frameReady').hidden=step!=='frame';
+ $('yesCal').hidden=!(ask||step==='review');
+ $('yesCal').textContent=ask?'Да, запустить на 10 секунд':'Повторить анализ';
+ $('yesCal').disabled=state.activeEngine!=='PaddleOCR';
+ $('reuseCal').hidden=!(ask&&learned()?.length&&state.activeEngine==='PaddleOCR');
+ $('backFrame').hidden=!(ask||step==='review');
+ $('applyCal').hidden=step!=='review'||!cal?.samples.length;
+ $('cancelCal').hidden=step==='frame';
+ $('cancelCal').textContent=ask?'Нет, читать без калибровки':'Пропустить и начать чтение';
+ $('learnProgress').hidden=step!=='collect';
+ $('expandCamera').disabled=!state.loop||busy;
+ $('testFrame').disabled=!state.loop||!!step;
+ $('pauseScan').disabled=!state.loop||!!step;
+ $('dim').disabled=!state.loop||!!step||state.paused;
+ selection.style.pointerEvents=busy?'none':'';
+ for(const id of ['resetFrame','frameBottom','frameWide','frameCenter','economy','ocrEngine','ocrLang','calibrate','resetLearned'])$(id).disabled=busy||(id==='ocrLang'&&$('translateEN').checked);
+ if(step==='frame'){
+  $('stepTitle').textContent='Настройте рамку';
+  $('stepHint').textContent='Оставьте место для двух строк и небольшой запас по краям. Чтение пока выключено.';
+ }else if(ask){
+  $('stepTitle').textContent='Запустить калибровку?';
+  $('stepHint').textContent=state.activeEngine==='PaddleOCR'?'Запустите диалог в игре. Через 10 секунд отметьте настоящие субтитры на снимках.':'Для калибровки нужен PaddleOCR. Можно продолжить без неё.';
+ }else if(step==='collect')$('stepTitle').textContent='Собираю образцы';
+ if(step)setStatus('Озвучка начнётся после настройки.');
+ if(step==='review')$('setup').scrollIntoView({block:'nearest'});
+}
+function discardSamples(){
+ if(cal)clearInterval(cal.timer);
+ cal=null;
+ canvas.lrColor=sampleCanvas.lrColor=null;
+ $('calSamples').replaceChildren();$('applyCal').disabled=true;
+ clearFrames();profileEpoch++;
+}
+function startReading(skip){
+ discardSamples();skipSamples=skip;
+ resetLines();centers=[];state.absentSince=state.blankFrames=0;
+ setupStep('');sampleSummary();
+ logOCR('calibration finish','',0,{skip,used:useLearned()?learned().length:0});
+ setStatus($('manualFrames').checked?'Ручной режим. Нажмите «Проверить кадр».':useLearned()?'Читаю с образцами игры.':'Читаю без калибровки.','ok');
+ updateCameraState();
+}
+function reviewSamples(session){
+ if(session!==cal)return;
+ session.done=true;clearInterval(session.timer);stopScanningTimers();profileEpoch++;
+ setupStep('review');
+ $('stepTitle').textContent=session.samples.length?'Какие строки являются субтитрами?':'Строки не найдены';
+ $('stepHint').textContent=session.samples.length?'Выберите чёткие строки в зелёной рамке. Если цвета разные, отметьте по образцу каждого цвета. Снимки не сохраняются в профиле.':'Попробуйте ещё раз во время диалога или начните чтение без образцов.';
+ for(const a of session.samples){
+  const card=document.createElement('button');card.className='sampleCard';card.setAttribute('aria-pressed','false');
+  const box=document.createElement('div'),img=document.createElement('img'),mark=document.createElement('span');
+  img.src=a.img;img.alt='Область субтитров';
+  mark.style.cssText='left:'+a.b.x*100+'%;top:'+a.b.y*100+'%;width:'+a.b.w*100+'%;height:'+a.b.h*100+'%';
+  box.append(img,mark);
+  const title=document.createElement('strong');title.textContent=a.text;
+  const info=document.createElement('small'),dot=document.createElement('i');
+  dot.style.background=a.f.rgb?'rgb('+a.f.rgb.join(',')+')':'transparent';
+  info.append(dot,document.createTextNode('Высота '+(a.f.h*100).toFixed(1)+'% кадра · OCR '+Math.round(a.conf)+'%'));
+  card.append(box,title,info);
+  card.onclick=()=>{
+   a.selected=!a.selected;card.setAttribute('aria-pressed',String(a.selected));
+   const n=session.samples.filter(s=>s.selected).length;
+   $('applyCal').disabled=!n;$('applyCal').textContent=n?'Сохранить и читать · '+n:'Сохранить и читать';
+  };
+  $('calSamples').append(card);
+ }
+}
+function startAnalysis(){
+ if(!state.loop||state.activeEngine!=='PaddleOCR'||framing)return;
+ stopSpeech(false);discardSamples();resetLines();
+ const session=cal={samples:[],done:false,elapsed:0,last:performance.now()};
+ setupStep('collect');$('learnProgress').value=0;
+ $('stepHint').textContent='Осталось 10 с';
+ state.paused=false;$('pauseScan').textContent='Пауза';
+ logOCR('calibration start');updateCameraState();
+ session.timer=setInterval(()=>{
+  if(session!==cal)return;
+  const t=performance.now();
+  if(!document.hidden&&video.readyState>=2)session.elapsed+=Math.min(400,t-session.last);
+  session.last=t;
+  $('learnProgress').value=session.elapsed/1000;
+  $('stepHint').textContent='Осталось '+Math.max(0,Math.ceil(10-session.elapsed/1000))+' с · образцов '+session.samples.length;
+  if(session.elapsed>=10000||state.activeEngine!=='PaddleOCR')reviewSamples(session);
+ },200);
+}
+$('frameReady').onclick=()=>{saveRect();setupStep('ask');};
+$('yesCal').onclick=startAnalysis;
+$('cancelCal').onclick=()=>startReading(true);
+$('reuseCal').onclick=()=>{$('learnedFilter').checked=true;saveSettings();startReading(false);};
+$('backFrame').onclick=()=>{discardSamples();setupStep('frame');};
+$('calibrate').onclick=async()=>{
+ showTab('live');
+ if(!state.loop){await startCamera();return;}
+ if(state.activeEngine==='PaddleOCR')startAnalysis();
+ else setStatus('Для калибровки выберите PaddleOCR в настройках.','error');
+ $('setup').scrollIntoView({block:'center'});
+};
+$('applyCal').onclick=()=>{
+ if(!cal?.done)return;
+ const chosen=cal.samples.filter(x=>x.selected).map(x=>x.f);
+ if(!chosen.length)return;
+ Object.defineProperty(learnedProfiles,state.activeGame,{value:chosen,enumerable:true,writable:true,configurable:true});
+ const saved=saveLearned();
+ $('learnedFilter').checked=true;$('calStrict').value='1.5';saveSettings();
+ startReading(false);
+ if(!saved)setStatus('Образцы применены до перезагрузки. Браузер не сохранил их.','error');
+};
+$('resetLearned').onclick=()=>{
+ delete learnedProfiles[state.activeGame];saveLearned();sampleSummary();
+ if(setupPhase==='ask')setupStep('ask');
+};
+$('learnedFilter').addEventListener('change',()=>{skipSamples=false;sampleSummary();});
+
 loadSettings();
-setTranslation();
+reportPower();setTranslation();sampleSummary();
 saveSettings();refreshStats();
 })();
 </script>
