@@ -51,7 +51,7 @@ footer{display:flex;align-items:center;justify-content:space-between;color:var(-
 <body>
 <main>
 <header class="top">
- <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.0</small></div>
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.0.1</small></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 <div class="profiles"><label for="gameProfile">ПРОФИЛЬ ИГРЫ</label><select id="gameProfile"></select><button id="addGame" aria-label="Новая игра">＋ Игра</button><span id="saveState"></span></div>
@@ -65,7 +65,9 @@ footer{display:flex;align-items:center;justify-content:space-between;color:var(-
 <button class="danger" id="stop" disabled>Остановить</button><button id="pauseScan" disabled>Пауза</button></div>
 <div class="progress" id="progress"><i></i></div>
 <div id="status" class="status" role="status">Разместите субтитры внутри рамки. Размер меняется за угол.</div>
- <label class="switchline"><span>Переводить субтитры EN → RU</span><input type="checkbox" id="translateEN"></label> <div class="mini" hidden id="translationInfo"></div><details><summary>Рамка и управление</summary><div class="grid2">
+ <label class="switchline"><span>Переводить субтитры EN → RU</span><input type="checkbox" id="translateEN"></label> <div class="mini" hidden id="translationInfo"></div>
+<button id="retryTranslation" hidden>Повторить запуск перевода</button>
+<button id="translationDiagnostic" hidden>Скачать отчёт об ошибке · JSON</button><details><summary>Рамка и управление</summary><div class="grid2">
 <button id="testFrame" disabled>Проверить кадр</button><button id="resetFrame">Сбросить рамку</button><button id="dim">Затемнить</button><button id="copyText">Копировать текст</button></div> <div class="mini">Пресеты рамки</div>
  <div class="chips">
   <button type="button" class="chip" id="frameBottom">Низ экрана</button>
@@ -160,14 +162,131 @@ footer{display:flex;align-items:center;justify-content:space-between;color:var(-
 <div class="grid2"><button id="markEvent">Отметить проблему</button><button id="clearDiag">Сбросить счётчики</button></div>
 <p id="eventCount"></p></section><section class="card"><h2>История реплик</h2> <div class="switchline"><span>Сохранять историю</span><input type="checkbox" id="keepHistory" checked></div> <div class="history" id="history"><div class="empty">История пуста.</div></div>
  <div class="grid2" style="margin-top:10px">
-  <button class="secondary" id="exportHistory">⬇ Экспорт</button>
+  <button class="secondary" id="exportHistory">История · TXT</button>
   <button class="danger" id="clearHistory">Очистить</button>
  </div>
-</section></div><footer>Live Reader 4.0.0 · <button id="quickMark">Отметить проблему</button></footer>
+</section></div><footer>Live Reader 4.0.1 · <button id="quickMark">Отметить проблему</button></footer>
 </main>
 <canvas id="workCanvas" hidden></canvas>
 
-<script src="./translate/live.js"></script>
+<script>
+function quickTranslation(text){
+  const key=text.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  if(quickRussian.has(key))return quickRussian.get(key);
+  return '';
+}
+// Exact whole-line matches only. Longer sentences go to the translation model.
+const quickRussian=new Map(Object.entries({
+ 'get in the car':'Садись в машину!', 'get into the car':'Садись в машину!',
+ 'get out of the car':'Выходи из машины!', 'get out of here':'Убирайся отсюда!',
+ 'get in':'Садись!', 'get out':'Выходи!', 'get down':'Ложись!',
+ 'watch out':'Осторожно!', 'look out':'Осторожно!', 'be careful':'Будь осторожен!',
+ 'follow me':'За мной!', 'come here':'Иди сюда!', 'come on':'Давай!',
+ 'wait for me':'Подожди меня!', 'wait':'Подожди!', 'hold on':'Погоди!',
+ 'run':'Беги!', 'stop':'Стой!', 'go':'Вперёд!', 'go go go':'Вперёд, вперёд!',
+ 'lets go':'Пошли!', 'here we go':'Начинается!', 'hurry up':'Поторопись!',
+ 'we have to go':'Нам пора идти.', 'we gotta go':'Нам пора.', 'where are you going':'Ты куда?',
+ 'where are you':'Ты где?', 'are you okay':'Ты в порядке?', 'are you ok':'Ты в порядке?',
+ 'im fine':'Я в порядке.', 'im sorry':'Прости.', 'sorry':'Прости.', 'help me':'Помоги мне!',
+ 'what happened':'Что случилось?', 'whats going on':'Что происходит?', 'what are you doing':'Что ты делаешь?',
+ 'i dont know':'Я не знаю.', 'i know':'Я знаю.', 'i got it':'Я понял.', 'thank you':'Спасибо.',
+ 'thanks':'Спасибо.', 'no problem':'Без проблем.', 'yes':'Да.', 'yeah':'Да.', 'no':'Нет.',
+ 'okay':'Хорошо.', 'ok':'Хорошо.', 'stay here':'Оставайся здесь.', 'dont move':'Не двигайся!',
+ 'turn left':'Поверни налево.', 'turn right':'Поверни направо.', 'go straight':'Езжай прямо.',
+ 'slow down':'Помедленнее!', 'drive':'Поехали!', 'keep going':'Продолжай!', 'over here':'Сюда!',
+ 'behind you':'Сзади!', 'lets get out of here':'Уходим отсюда!', 'leave me alone':'Оставь меня в покое!'
+}));
+// Local English → Russian. One inference at a time preserves the order of dialogue.
+class LiveTranslator {
+ constructor(){
+  this.worker=new Worker('./translate/translator-worker.js');
+  this.calls=new Map();
+  this.id=0;
+  this.cache=new Map();
+  this.worker.onmessage=({data:{id,result,error}})=>{
+   const task=this.calls.get(id);
+   if(!task)return;
+   clearTimeout(task.timer);
+   this.calls.delete(id);
+   if(error)task.reject(Error(error.message||String(error)));
+   else task.resolve(result);
+  };
+  this.worker.onerror=e=>this.close(e.message||'Ошибка модуля перевода');
+  this.controller=new AbortController();
+  this.ready=this.init();
+ }
+ call(name,args,transfer=[]){
+  return new Promise((resolve,reject)=>{
+   if(this.closed)return reject(Error('Перевод выключен'));
+   const id=++this.id;
+   const timer=setTimeout(()=>this.close('Превышено время ожидания перевода'),name==='translate'?12000:60000);
+   this.calls.set(id,{resolve,reject,timer});
+   this.worker.postMessage({id,name,args},transfer);
+  });
+ }
+ async init(){
+  const timer=setTimeout(()=>this.close('Загрузка перевода заняла больше 90 секунд.'),90000);
+  try{
+   const file=async (name,size,hash)=>{
+    const invalid=async message=>{
+     // Do not keep a cached error page or a misplaced model part on retry.
+     try{
+      const cache=await caches.open('gta-live-reader-4.0.1-fourparts');
+      await cache.delete('./'+name);
+     }catch{}
+     throw Error(name+' · '+message);
+    };
+    const r=await fetch('./'+name,{signal:this.controller.signal});
+    if(!r.ok)throw Error(name+' · HTTP '+r.status);
+    const buf=await r.arrayBuffer();
+    if(buf.byteLength!==size)return invalid('неверный размер файла.');
+    if(hash&&globalThis.crypto?.subtle){
+     const digest=await crypto.subtle.digest('SHA-256',buf);
+     const hex=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+     if(hex!==hash)return invalid('повреждён или перепутан файл.');
+    }
+    return buf;
+   };
+   const hashes=["41b1ea45aab698e6a5b4be8d0134e76eb498310c7e8e82646c8a0e15358030b0", "a3e9cdcdbe509ebae06b6cae12feea8dc1d9ac5e42093d27d14de21cca5b4ff9", "3350ee9ae7ed0ee5247fde35ffc0f10a6ce7953132239a536f51317e8f4184fc", "0e538d21ea4b011b240dd3a5416794e53b9d65c21880396c460d52e00cc22da4"];
+   const bytes=new Uint8Array(31561787);
+   // Copy each part as it arrives to reduce peak memory consumption on phones.
+   const loadModel=async()=>{
+    for(let i=0;i<4;i++){
+     const chunk=await file('lr-model-'+(i+1)+'.bin',i===3?7861787:7900000,hashes[i]);
+     bytes.set(new Uint8Array(chunk),i*7900000);
+    }
+   };
+   const [shortlist,vocab]=await Promise.all([
+    file('translate/lex.50.50.enru.s2t.bin',2774540,'4d91839726b960e70b6d05c53d0cffd16262832b1c0e1ea99d66f412dcc6a239'),
+    file('translate/vocab.enru.spm',904455,'56ee63e14e8cb926c394242adc3ed7cc602644c3d33058cff2ce2959d52a6258'),
+    this.call('initialize',[{}]),loadModel()
+   ]);
+   const model=bytes.buffer;
+   await this.call('loadTranslationModel',[{from:'en',to:'ru'},{model,shortlist,vocabs:[vocab]}],[model,shortlist,vocab]);
+  }catch(e){throw Error(this.failure||e.message);}
+  finally{clearTimeout(timer);}
+ }
+ async translate(text){
+  await this.ready;
+  if(this.cache.has(text))return this.cache.get(text);
+  const [result]=await this.call('translate',[{models:[{from:'en',to:'ru'}],texts:[{text,html:false,qualityScores:false}]}]);
+  const ru=result.target.text.trim();
+  if(!ru)throw Error('Пустой перевод');
+  if(this.cache.size>=256)this.cache.delete(this.cache.keys().next().value);
+  this.cache.set(text,ru);
+  return ru;
+ }
+ close(reason='Перевод выключен'){
+  if(this.closed)return;
+  this.failure=reason;this.closed=true;
+  this.controller.abort();
+  this.worker.terminate();
+  for(const task of this.calls.values()){clearTimeout(task.timer);task.reject(Error(reason));}
+  this.calls.clear();
+ }
+}
+
+</script>
 <script src="./ru-words.js"></script>
 <script>
 (()=> {
@@ -210,8 +329,8 @@ function logOCR(reason,text='',conf=0,details={}){
 }
 function diagnosticReport(){
  const include=$('includeText').checked;
- return {version:'4.0.0',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
-  settings:optionsNow(),rect,calibrationSamples:learned()?.length||0,voice:selectedVoice||'auto',
+ return {version:'4.0.1',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
+  translator:{state:engineState,lastFailure:include?lastFailure:lastFailure?.phase},settings:optionsNow(),rect,calibrationSamples:learned()?.length||0,voice:selectedVoice||'auto',
   voices:state.voices.map(v=>({name:v.name,lang:v.lang,local:v.localService})),
   speakers:include?state.speakerOrder.map(k=>state.speakers[k]):state.speakerOrder.length,
   metrics:{...metrics},timingsMs:Object.fromEntries(Object.entries(reportTimes).map(([k,v])=>[k,stats(v)])),
@@ -228,7 +347,7 @@ function refreshStats(){
 }
 $('exportDiag').onclick=()=>{
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(diagnosticReport(),null,2)],{type:'application/json'}));
- a.href=url;a.download='Live-Reader-4.0-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ a.href=url;a.download='Live-Reader-4.0.1-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
 $('markEvent').onclick=()=>{logOCR('user marker');$('markEvent').textContent='Отметка · '+new Date().toLocaleTimeString('ru-RU');refreshStats();};
 $('clearDiag').onclick=()=>{
@@ -1045,8 +1164,9 @@ function filterReadings(data){
  const rows=data.lines?.length?data.lines:String(data.text||'').split('\n').map(text=>({text,confidence:data.confidence}));
  const result=[];
  for(const row of rows){
-  const text=$('translateEN').checked?cleanText(englishRow(row.text)):repairRepeats(cleanText(row.text)),conf=Number(row.confidence)||0;
-  if(!text||($('translateEN').checked&&!/[a-z]/i.test(text)))continue;
+  const english=$('translateEN').checked&&!isRussianLine(row.text);
+  const text=english?cleanText(englishRow(row.text)):repairRepeats(cleanText(row.text)),conf=Number(row.confidence)||0;
+  if(!text||(english&&!/[a-z]/i.test(text)))continue;
   const count=(text.match(/\p{L}/gu)||[]).length;
   let reason='',verify=false;
   if(conf<Number($('minConf').value)||!looksLikeSubtitle(text))reason='row quality';
@@ -1187,32 +1307,57 @@ function clearTranslations(){
  translationEpoch++;
  jobs.length=0;
 }
+let engineState='off',lastFailure=null;
+function translationError(err,phase){
+ const message=String(err?.message||err||'Неизвестный сбой').slice(0,320);
+ lastFailure={time:new Date().toISOString(),phase,message};
+ metrics.translationErrors=(metrics.translationErrors||0)+1;
+ logOCR('translation error',message,0,{phase});
+ $('translationInfo').textContent='Перевод недоступен. '+message+' Русские субтитры читаются напрямую.';
+ $('retryTranslation').hidden=false;
+ $('translationDiagnostic').hidden=false;
+}
 function enableTranslation(){
- if(translator)return;
+ if(translator&&!translator.closed)return translator;
+ engineState='loading';
  $('translationInfo').textContent='Загружаю переводчик на устройство…';
  try{
   const engine=new LiveTranslator();
   translator=engine;
   engine.ready.then(()=>{
-   if(translator===engine)$('translationInfo').textContent='Переводчик готов · EN → RU';
+   if(translator!==engine||engine.closed)return;
+   engineState='ready';
+   $('translationInfo').textContent='Переводчик готов · EN → RU';
+   $('retryTranslation').hidden=true;
   }).catch(e=>{
    if(translator!==engine)return;
-   engine.close();jobs.length=0;
-   $('translationInfo').textContent='Не удалось загрузить переводчик. Проверьте папку translate и включите перевод заново. '+e.message;
+   engine.close();engineState='failed';
+   translationError(e,'load');
   });
- }catch(e){$('translationInfo').textContent='Перевод недоступен. '+e.message;}
+  return engine;
+ }catch(e){engineState='failed';translationError(e,'create');return null;}
 }
+function releaseTranslator(){
+ const old=translator;translator=null;
+ old?.close();engineState='off';
+}
+$('retryTranslation').onclick=()=>{
+ clearTranslations();releaseTranslator();resetLines();clearFrames();
+ $('retryTranslation').hidden=true;
+ enableTranslation();
+};
+$('translationDiagnostic').onclick=()=>$('exportDiag').click();
 function setTranslation(){
  const on=$('translateEN').checked;
  clearTranslations();
  $('translationPanel').hidden=!on;
  $('ocrLang').disabled=on;
  $('ocrLang').hidden=on;
- document.querySelector('label[for="ocrLang"]').textContent=on?'Язык OCR · английский (перевод включён)':'Язык OCR';
+ document.querySelector('label[for="ocrLang"]').textContent=on?'Язык OCR · английский и русский':'Язык OCR';
  $('translationInfo').hidden=!on;
  $('translated').textContent='Ожидаю английские субтитры…';
- if(on)enableTranslation();
- else{const old=translator;translator=null;old?.close();}
+ if(on){if(engineState==='off'||engineState==='failed'||translator?.closed)enableTranslation();}
+ else{releaseTranslator();$('retryTranslation').hidden=true;}
 }
 $('translateEN').addEventListener('change',()=>{
  stopSpeech(false);resetLines();clearFrames();state.lastSpoken='';state.stableText='';
@@ -1224,30 +1369,63 @@ async function pumpTranslations(){
  processing=true;
  try{
   while(jobs.length){
-   const job=jobs.shift(),engine=translator;
-   if(!engine||engine.closed)continue;
+   const job=jobs.shift();
+   if(job.epoch!==translationEpoch||!state.loop)continue;
    const start=performance.now();
-   try{
-    const {name,line}=parseSpeaker(job.text);
-    const translated=await engine.translate(line);
-    const ru=name?(state.speakers[speakerKey(name)]?.display||name)+': '+translated:translated;
-    if(job.epoch!==translationEpoch||!state.loop||engine!==translator)continue;
-    const ms=Math.round(performance.now()-start);
-    $('translationInfo').textContent='EN → RU · '+ms+' мс · в очереди '+jobs.length;
-    $('translated').textContent=ru;
-    timing('translation',ms);logOCR('translated',ru,0,{ms});
-    showAndSpeak(ru,job.speak?ru:'');
-   }catch(e){
-    if(job.epoch===translationEpoch){logOCR('translation error',e.message);$('translationInfo').textContent='Ошибка перевода. '+e.message;}
+   const {name,line}=parseSpeaker(job.text);
+   let translated=quickTranslation(line);
+   if(!translated){
+    for(let attempt=0;attempt<2;attempt++){
+     const engine=translator;
+     if(!engine||engine.closed)break;
+     try{
+      translated=await engine.translate(line);
+      break;
+     }catch(e){
+      if(job.epoch!==translationEpoch||engine!==translator||!state.loop)break;
+      if(engineState==='failed')break;
+      translationError(e,'inference');
+      releaseTranslator();
+      if(attempt===1){engineState='failed';break;}
+      logOCR('translation restart');
+      enableTranslation();
+     }
+    }
    }
+   if(job.epoch!==translationEpoch||!state.loop)continue;
+   if(!translated){
+    metrics.translationDrops=(metrics.translationDrops||0)+1;
+    logOCR('translation skipped',job.text);
+    $('translated').textContent='Нет перевода этой реплики';
+    continue;
+   }
+   const ru=name?(state.speakers[speakerKey(name)]?.display||name)+': '+translated:translated;
+   const ms=Math.round(performance.now()-start);
+   if(engineState==='ready')$('translationInfo').textContent='EN → RU · '+ms+' мс · в очереди '+jobs.length;
+   $('translated').textContent=ru;
+   timing('translation',ms);logOCR('translated',ru,0,{ms});
+   showAndSpeak(ru,job.speak?ru:'');
   }
  }finally{processing=false;}
 }
 function translateLine(text){
- if(!translator||translator.closed)return;
+ if(isRussianLine(text)){
+  // Do not wait for model files or for an unresponsive translation worker.
+  $('translated').textContent=text;
+  logOCR('russian direct',text);
+  showAndSpeak(text);
+  return;
+ }
+ if(translator?.closed&&engineState==='ready'){releaseTranslator();enableTranslation();}
  if(jobs.length>=32){metrics.translationDrops=(metrics.translationDrops||0)+1;logOCR('translation overflow',jobs.shift().text);}
  jobs.push({text,epoch:translationEpoch,speak:$('autoSpeak').checked});
  pumpTranslations();
+}
+function isRussianLine(text){
+ const body=parseSpeaker(text).line;
+ const ru=(body.match(/[а-яё]/giu)||[]).length;
+ const en=(body.match(/[a-z]/gi)||[]).length;
+ return ru>=2&&ru>=en;
 }
 // The bilingual OCR model sometimes emits Cyrillic lookalikes inside English words.
 function englishRow(raw){
@@ -1290,7 +1468,7 @@ $('manualSpeak').onclick=()=>{
 
 // ========== OCR rus+eng ==========
 function getOcrLangs(){
- const v=$('translateEN').checked?'eng':$('ocrLang').value||'rus';
+ const v=$('translateEN').checked?'rus+eng':$('ocrLang').value||'rus';
  if(v==='eng')return ['eng'];
  if(v==='rus+eng')return ['rus','eng'];
  return ['rus'];
@@ -1491,7 +1669,7 @@ async function scanOnce(manual=false){
   if(center!==null&&conf>=75){centers.push(center);centers=centers.slice(-25);}
   const turns=[];
   for(const row of fresh){
-   if(!turns.length||parseSpeaker(row).name)turns.push(row);
+   if(!turns.length||parseSpeaker(row).name||($('translateEN').checked&&isRussianLine(row)!==isRussianLine(turns.at(-1))))turns.push(row);
    else turns[turns.length-1]+=' '+row;
   }
   for(const spoken of turns){
