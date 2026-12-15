@@ -50,8 +50,24 @@ function equalBytes(a,b){
  for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;
  return true;
 }
-async function recognizeRow(pixels,w,{x0,x1,y0,y1}){
- const bh=y1-y0,bw=x1-x0,rw=Math.min(1600,Math.ceil(48*bw/bh));
+// Allow tiny variations in exposure. A local change to one glyph invalidates the row.
+function stableRow(a,b,width){
+ if(a.length!==b.length)return false;
+ let total=0;
+ for(let x=0;x<width;x+=12){
+  let changed=0,contrast=0;
+  for(let y=0;y<48;y++)for(let i=y*width+x,n=y*width+Math.min(width,x+12);i<n;i++){
+   const diff=Math.abs(a[i]-b[i]);
+   if(diff>65&&++changed>4)return false;
+   contrast+=diff;
+  }
+  if(contrast>3500)return false;
+  total+=contrast;
+ }
+ return total<a.length*3;
+}
+async function recognizeRow(pixels,w,{x0,x1,y0,y1},rapid){
+ const bh=y1-y0,bw=x1-x0,rw=Math.min(rapid?1280:1600,Math.ceil(48*bw/bh));
  // drawCrop supplies grayscale RGBA. Compare exact model inputs, independent of position.
  const gray=new Uint8Array(48*rw);
  for(let y=0;y<48;y++){
@@ -59,34 +75,70 @@ async function recognizeRow(pixels,w,{x0,x1,y0,y1}){
   for(let x=0;x<rw;x++)gray[y*rw+x]=pixels[offset+Math.floor(x*bw/rw)*4];
  }
  const hit=cache.find(entry=>equalBytes(entry.gray,gray));
- if(hit)return hit.result;
- const tw=Math.max(320,Math.ceil(rw/32)*32),plane=48*tw,arr=new Float32Array(plane*3);
+ if(hit)return {...hit.result,cached:true};
+ if(rapid){
+  const recent=cache.find(e=>e.result.confidence>=94&&performance.now()-e.at<1800&&stableRow(e.gray,gray,rw));
+  if(recent)return {...recent.result,cached:true};
+ }
+ const tw=Math.max(rapid?192:320,Math.ceil(rw/32)*32),plane=48*tw,arr=new Float32Array(plane*3);
  for(let y=0;y<48;y++)for(let x=0;x<rw;x++)arr[y*tw+x]=gray[y*rw+x]/127.5-1;
  arr.copyWithin(plane,0,plane);
  arr.copyWithin(2*plane,0,plane);
  const out=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',arr,[1,3,48,tw])});
  const result=decode(out[session.outputNames[0]]);
- cache.unshift({gray,result});
+ cache.unshift({gray,result,at:performance.now()});
  if(cache.length>8)cache.pop();
  return result;
 }
 
-async function recognize({pixels,w,h,guard}){
- const lines=[];
+async function recognize({pixels,w,h,guard,rapid}){
+ const lines=[],boxes=[],t0=performance.now();
  for(const [y0,y1] of bandsFor(pixels,w,h,guard)){
-  let left=w,right=0;
-  for(let y=y0;y<y1;y++)for(let x=1;x<w-1;x++){
-   const i=(y*w+x)*4;
-   if(pixels[i]>200&&(pixels[i-4]<100||pixels[i+4]<100)){
-    left=Math.min(left,x);right=Math.max(right,x);
+  let left=w,right=0,total=0,peak=0;
+  const columns=new Uint16Array(w);
+  for(let y=y0;y<y1;y++){
+   let n=0;
+   for(let x=1;x<w-1;x++){
+    const i=(y*w+x)*4;
+    if(pixels[i]>200&&(pixels[i-4]<100||pixels[i+4]<100)){
+     left=Math.min(left,x);right=Math.max(right,x);columns[x]++;n++;
+    }
    }
+   total+=n;peak=Math.max(peak,n);
   }
   if(right<=left)continue;
-  const bbox={x0:Math.max(0,left-4),x1:Math.min(w,right+5),y0,y1};
-  const result=await recognizeRow(pixels,w,bbox);
+  const height=y1-y0;
+  if(rapid&&guard){
+   // A single edge far from the letters can expand a short reply to the full width.
+   const gap=Math.max(height*1.6,w*.055);
+   let prev=left,start=left,weight=0;
+   const runs=[];
+   for(let x=left;x<=right;x++)if(columns[x]){
+    if(x-prev>gap){runs.push({start,end:prev,weight});start=x;weight=0;}
+    weight+=columns[x];prev=x;
+   }
+   runs.push({start,end:right,weight});
+   const weak=r=>r.weight<Math.min(total*.08,height*.9)&&r.end-r.start<height*.7;
+   while(runs.length>1&&weak(runs[0]))runs.shift();
+   while(runs.length>1&&weak(runs.at(-1)))runs.pop();
+   left=runs[0].start;right=runs.at(-1).end;
+  }
+  const center=1-Math.abs((left+right)/w-1);
+  const score=(peak+total/height)*(.4+center);
+  boxes.push({bbox:{x0:Math.max(0,left-4),x1:Math.min(w,right+5),y0,y1},score});
+ }
+ if(rapid)boxes.sort((a,b)=>b.score-a.score);
+ let deferred=0;
+ for(const [i,{bbox,score}] of boxes.entries()){
+  if(rapid&&guard&&i>=1&&performance.now()-t0>290&&lines.some(l=>l.confidence>83&&l.text.length>=3)&&
+     score<boxes[0].score*(i===1?.09:.22)){
+   deferred=boxes.length-i;break;
+  }
+  const result=await recognizeRow(pixels,w,bbox,rapid);
   if(result.text.trim())lines.push({...result,bbox});
  }
- return {text:lines.map(l=>l.text).join('\n'),confidence:lines.reduce((s,l)=>s+l.confidence,0)/Math.max(1,lines.length),lines};
+ lines.sort((a,b)=>a.bbox.y0-b.bbox.y0);
+ return {deferred,rowHits:lines.filter(l=>l.cached).length,text:lines.map(l=>l.text).join('\n'),confidence:lines.reduce((s,l)=>s+l.confidence,0)/Math.max(1,lines.length),lines};
 }
 self.onmessage=async({data:m})=>{
  try{

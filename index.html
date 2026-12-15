@@ -75,12 +75,16 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
 .sampleCard strong,.sampleCard small{display:block;overflow-wrap:anywhere;margin-top:6px}
 .sampleCard strong:before{content:'○  ';color:var(--muted)}.sampleCard[aria-pressed=true] strong:before{content:'✓  ';color:var(--green)}
 .sampleCard small{color:var(--muted)}.sampleCard i{display:inline-block;width:12px;height:12px;border:1px solid #ffffff50;border-radius:50%;margin-right:6px}
-.piperRow{padding:13px 0;border-bottom:1px solid #344047}.piperRow strong{display:block;margin-bottom:8px;font-size:14px}.piperRow button{font-size:14px}#piperStatus{color:#baff78;overflow-wrap:anywhere}#piperBox summary{cursor:pointer;font-weight:700;padding:5px 0}#piperList{display:grid;gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))}</style>
+.piperRow{padding:13px 0;border-bottom:1px solid #344047}.piperRow strong{display:block;margin-bottom:8px;font-size:14px}.piperRow button{font-size:14px}#piperStatus{color:#baff78;overflow-wrap:anywhere}#piperBox summary{cursor:pointer;font-weight:700;padding:5px 0}#piperList{display:grid;gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))}#cameraTip{font-size:13px;line-height:1.4;font-weight:600;padding:9px 0}
+#frameTools #cameraTip{flex:1;padding:0}
+#frameTools #cameraTip:not([hidden])+span{display:none}
+#clipInfo{margin:4px 0 10px}
+</style>
 </head>
 <body>
 <main>
 <header class="top">
- <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.3.0</small></div>
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.5.0</small></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 <div class="profiles"><label for="gameProfile">ПРОФИЛЬ ИГРЫ</label><select id="gameProfile"></select><button id="addGame" aria-label="Новая игра">＋ Игра</button><span id="saveState"></span></div>
@@ -93,7 +97,7 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
  </div>
  <button id="expandCamera" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>Настроить на весь экран</button>
 <div id="setup" hidden>
- <strong id="stepTitle"></strong>
+ <div id="cameraTip" hidden></div><strong id="stepTitle"></strong>
  <p id="stepHint"></p>
  <progress id="learnProgress" value="0" max="10" hidden></progress>
  <button class="primary wide" id="frameReady">Готово · рамка настроена</button>
@@ -109,6 +113,9 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
 <button class="danger" id="stop" disabled>Остановить</button><button id="pauseScan" disabled>Пауза</button></div>
 <label class="switchline"><span>Экономия заряда</span><input id="economy" type="checkbox" checked></label>
 <div class="mini" id="powerHint"></div>
+<label class="switchline"><span>Быстрые диалоги</span><input type="checkbox" id="rapid" checked></label>
+<div class="mini" id="rapidInfo" role="status"></div>
+<label class="switchline"><span>При задержке Piper использовать системный голос</span><input type="checkbox" id="rescue" checked></label>
 <button id="dim" class="wide" style="margin-top:10px" disabled>Чёрный экран · оставить озвучку</button>
 <div class="progress" id="progress"><i></i></div>
 <div id="status" class="status" role="status">Разместите субтитры внутри рамки. Размер меняется за угол.</div>
@@ -153,6 +160,10 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
 <details open><summary id="piperSize">Каталог голосов</summary>
 <p>Прослушайте образцы и скачайте нужные голоса. Они доступны во всех играх на этом устройстве. Для возврата к системной озвучке выберите «Авто» в голосах игры и «Голос игры» у персонажей.</p>
 <div class="mini" role="status" id="piperStatus">Для загрузки нужен доступ к Hugging Face. Синтез работает на устройстве.</div>
+<label class="switchline"><span>Сохранять звук Piper между запусками</span><input type="checkbox" id="keepClips"></label>
+<p>Короткие реплики остаются в памяти до закрытия страницы. По желанию можно хранить до 16 МБ звука на устройстве. Кеш общий для всех игр.</p>
+<div id="clipInfo" class="mini"></div>
+<button id="clearClips" class="wide">Очистить кеш реплик</button>
 <div id="piperList"></div>
 <p>Первый запуск и смена голоса могут занять несколько секунд. При ошибке используется системная озвучка.</p></details></section><section class="card"><h2>Персонажи</h2> <div class="switchline"><span>Разные голоса / тембр по имени</span><input type="checkbox" id="useSpeakers" checked></div>
  <div class="switchline"><span>Не произносить имя вслух</span><input type="checkbox" id="skipName" checked></div>
@@ -217,7 +228,7 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
   <button class="secondary" id="exportHistory">История · TXT</button>
   <button class="danger" id="clearHistory">Очистить</button>
  </div>
-</section></div><footer>Live Reader 4.3.0 · <button id="quickMark">Отметить проблему</button></footer>
+</section></div><footer>Live Reader 4.5.0 · <button id="quickMark">Отметить проблему</button></footer>
 </main>
 <button id="shade" hidden><span>Live Reader · озвучка</span>Коснитесь экрана, чтобы вернуться</button>
 <canvas id="workCanvas" hidden></canvas>
@@ -284,7 +295,7 @@ class LiveTranslator {
     const invalid=async message=>{
      // Do not keep a cached error page or a misplaced model part on retry.
      try{
-      const cache=await caches.open('gta-live-reader-4.3.0-fourparts');
+      const cache=await caches.open('gta-live-reader-4.5.0-fourparts');
       await cache.delete('./'+name);
      }catch{}
      throw Error(name+' · '+message);
@@ -365,9 +376,9 @@ const state={
  speakerOrder:[], gameProfiles:{}, activeGame:"Основной"
 };
 
-const extraIds=['economy','translateEN','bleep','noiseGuard','rateLimit','instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter','smartFrames','subtitleOnly','manualFrames','learnedFilter','calStrict'];
+const extraIds=['rapid','rescue','economy','translateEN','bleep','noiseGuard','rateLimit','instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter','smartFrames','subtitleOnly','manualFrames','learnedFilter','calStrict'];
 const frameQueue=[], journal=[]; let frameTimer=null,lastSample=null,activeFrame=null;
-const reportTimes={ocr:[],translation:[],speechStart:[],piper:[],wait:[]};
+const reportTimes={frameAge:[],ocrText:[],ocr:[],translation:[],speechStart:[],piper:[],wait:[]};
 let lastStream=null;
 function timing(key,ms){
  const a=reportTimes[key];a.push(Math.round(ms));if(a.length>500)a.shift();
@@ -382,7 +393,7 @@ function logOCR(reason,text='',conf=0,details={}){
 }
 function diagnosticReport(){
  const include=$('includeText').checked;
- return {version:'4.3.0',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
+ return {version:'4.5.0',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
   translator:{state:engineState,lastFailure:include?lastFailure:lastFailure?.phase},settings:optionsNow(),rect,calibrationSamples:learned()?.length||0,calibrationEnabled:!!useLearned(),calibrationStage:setupPhase,voice:selectedVoice||'auto',
   voices:state.voices.map(v=>({name:v.name,lang:v.lang,local:v.localService})),
   speakers:include?state.speakerOrder.map(k=>state.speakers[k]):state.speakerOrder.length,
@@ -400,12 +411,12 @@ function refreshStats(){
 }
 $('exportDiag').onclick=()=>{
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(diagnosticReport(),null,2)],{type:'application/json'}));
- a.href=url;a.download='Live-Reader-4.3.0-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ a.href=url;a.download='Live-Reader-4.5.0-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
 $('markEvent').onclick=()=>{logOCR('user marker');$('markEvent').textContent='Отметка · '+new Date().toLocaleTimeString('ru-RU');refreshStats();};
 $('clearDiag').onclick=()=>{
  if(!confirm('Очистить события и счётчики диагностики?'))return;
- journal.length=0;for(const k of Object.keys(metrics))metrics[k]=0;
+ journal.length=0;for(const k of Object.keys(metrics))metrics[k]=0;cacheInfo();
  for(const a of Object.values(reportTimes))a.length=0;
  $('diagnostics').textContent='';refreshStats();
 };
@@ -459,6 +470,19 @@ let selectedVoice='',profileEpoch=0;
 function optionsNow(){
  return Object.fromEntries(optionIds.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
 }
+const rapid=()=>$('rapid').checked;
+let systemUntil=0,rescueTimer;
+function rapidInfo(){
+ $('rapidInfo').textContent=$('rescue').checked&&systemUntil>Date.now()?'Piper не успевает. Временно включён системный голос.':rapid()?'Быстрее принимает чёткие реплики. Во время диалога возможен повышенный расход заряда.':'Обычная обработка кадров.';
+}
+$('rapid').addEventListener('change',()=>{rapidInfo();if(state.loop)restartScanning();});
+$('rescue').addEventListener('change',()=>{systemUntil=0;rapidInfo();});
+function slowVoice(reason){
+ systemUntil=Date.now()+30000;
+ metrics.piperDelays=(metrics.piperDelays||0)+1;
+ logOCR('slow Piper','',0,{reasonCode:reason});
+ rapidInfo();clearTimeout(rescueTimer);rescueTimer=setTimeout(rapidInfo,30100);
+}
 const factory={...optionsNow(),calStrict:'1.5',adaptiveCenter:false};
 function updateRate(){
  $('rateValue').textContent=Number($('voiceRate').value).toFixed(2).replace('.',',')+'×';
@@ -481,7 +505,7 @@ function applyProfile(p){
   if(el.type==='checkbox')el.checked=!!data[id];
   else{el.value=data[id];if(el.value==='')el.value=factory[id];}
  }
- selectedVoice=p.voiceURI||'';
+ selectedVoice=p.voiceURI||'';systemUntil=0;rapidInfo();
  rect={...(p.rect||defaults)};
  state.speakers=p.speakers||{};state.speakerOrder=p.order||[];
  updateRate();restoreVoice();renderRect();renderGames();renderSpeakers();
@@ -532,7 +556,7 @@ video.addEventListener('resize',()=>{clearFrames();fitVideo();});
 function currentFull(){return document.fullscreenElement||document.webkitFullscreenElement;}
 function leaveFrame(){
  if(!framing)return;
- framing=false;dragging=false;
+ framing=false;dragging=false;watchFrame();
  preview.classList.remove('expanded');
  document.body.classList.remove('focusMode');
  if(currentFull()===preview){
@@ -545,7 +569,7 @@ function leaveFrame(){
 $('expandCamera').onclick=()=>{
  if(!state.loop||framing)return;
  returnFocus=document.activeElement;
- framing=true;profileEpoch++;
+ framing=true;profileEpoch++;watchFrame();
  stopScanningTimers();clearFrames();
  document.body.classList.add('focusMode');
  preview.classList.add('expanded');
@@ -610,12 +634,14 @@ function cancelAudio(){
  if(piperSource){piperSource.onended=null;try{piperSource.stop();piperSource.disconnect()}catch{}piperSource=null;}
 }
 function releasePiper(){
+ audioRequest++;
  clearTimeout(releaseTimer);
  prepared=null;
  voiceWorker?.terminate();voiceWorker=null;
  pendingVoice?.(Error('Синтез остановлен'));
 }
 function cancelPiper(){
+ audioRequest++;
  cancelAudio();prepared=null;
  if(pendingVoice)releasePiper();
 }
@@ -658,7 +684,7 @@ async function manageModel(id){
   const cache=await storage();
   if(installed.has(id)){
    stopSpeech(false);releasePiper();
-   await cache.delete(modelKey(id));installed.delete(id);
+   await cache.delete(modelKey(id));installed.delete(id);await clearAudioCache();
    piperInfo(name+' удалён. Вместо него будет звучать системный голос.');return;
   }
   piperInfo('Подключение к Hugging Face…');
@@ -694,7 +720,105 @@ async function initCatalog(){
  }catch{piperInfo('Локальное хранилище недоступно. Откройте сайт по HTTPS вне приватного режима.');}
  drawCatalog();loadVoices();
 }
-function renderPCM(id,text,speed){
+// Store short audio locally. Keys include the model revision and synthesis speed.
+const clips=new Map(),ramLimit=4*1024*1024,diskLimit=16*1024*1024;
+let audioRequest=0,cacheGeneration=0,dbPromise,dbFailed=false,diskBytes=0;
+function cacheInfo(){
+ const ram=[...clips.values()].reduce((n,v)=>n+v.byteLength,0);
+ $('clipInfo').textContent='В памяти '+(ram/1048576).toFixed(1)+' МБ · на диске '+(diskBytes/1048576).toFixed(1)+' МБ · повторных использований '+(metrics.clipHits||0)+(dbFailed?' · хранилище недоступно':'');
+}
+function keepAudio(key,pcm){
+ if(pcm.byteLength>450000)return;
+ clips.delete(key);clips.set(key,pcm);
+ let total=0;
+ for(const [k,v] of [...clips].reverse()){
+  total+=v.byteLength;if(total>ramLimit)clips.delete(k);
+ }
+ cacheInfo();
+}
+function openAudio(){
+ if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+  const req=indexedDB.open('lr-piper-audio',1);
+  req.onupgradeneeded=()=>{
+   const db=req.result;
+   db.createObjectStore('clips');db.createObjectStore('sizes',{keyPath:'key'});
+  };
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=req.onblocked=()=>reject(Error('IndexedDB'));
+ });
+ return dbPromise;
+}
+async function diskKey(key){
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key));
+ return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+}
+async function updateDisk(entry=null,clear=false){
+ const version=cacheGeneration;
+ try{
+  const db=await openAudio();
+  if(entry&&version!==cacheGeneration)return;
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(['sizes','clips'],'readwrite');
+   const sizes=tx.objectStore('sizes'),audio=tx.objectStore('clips');
+   if(clear){sizes.clear();audio.clear();}
+   if(entry){
+    const {key,pcm}=entry;
+    sizes.put({key,bytes:pcm.byteLength,time:Date.now()});audio.put(pcm,key);
+   }
+   const list=sizes.getAll();let used=0;
+   list.onsuccess=()=>{
+    for(const item of list.result.sort((a,b)=>b.time-a.time)){
+     if(used+item.bytes>diskLimit){sizes.delete(item.key);audio.delete(item.key);}
+     else used+=item.bytes;
+    }
+   };
+   tx.oncomplete=()=>{diskBytes=used;dbFailed=false;cacheInfo();resolve();};
+   tx.onabort=()=>reject(tx.error);
+  });
+ }catch{dbFailed=true;cacheInfo();}
+}
+async function readClip(hash){
+ const db=await openAudio();
+ return new Promise((res,rej)=>{
+  const req=db.transaction('clips').objectStore('clips').get(hash);
+  req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);
+ });
+}
+function clearAudioCache(){
+ cacheGeneration++;clips.clear();prepared=null;cacheInfo();return updateDisk(null,true);
+}
+$('clearClips').onclick=clearAudioCache;
+try{$('keepClips').checked=localStorage.getItem('ReaderAudioCache')==='1';}catch{}
+$('keepClips').onchange=()=>{
+ try{localStorage.setItem('ReaderAudioCache',$('keepClips').checked?'1':'0');}catch{}
+ if(!$('keepClips').checked)clearAudioCache();else updateDisk();
+};
+cacheInfo();if($('keepClips').checked)updateDisk();
+async function renderPCM(id,text,speed){
+ const ticket=++audioRequest,generation=cacheGeneration;
+ const key=JSON.stringify([catalog[id][1],text,Math.round(speed*100)]);
+ let pcm=clips.get(key),hash;
+ if(!pcm&&$('keepClips').checked&&!dbFailed){
+  try{
+   hash=await diskKey(key);
+   pcm=await Promise.race([readClip(hash),new Promise(ok=>setTimeout(ok,60))]);
+  }catch{dbFailed=true;cacheInfo();}
+  if(ticket!==audioRequest)throw Error('Отменено');
+ }
+ if(generation===cacheGeneration&&pcm instanceof Float32Array&&pcm.length&&pcm.byteLength<=450000){
+  metrics.clipHits=(metrics.clipHits||0)+1;
+  if(!clips.has(key))metrics.diskHits=(metrics.diskHits||0)+1;
+  keepAudio(key,pcm);return pcm;
+ }
+ pcm=await synthPCM(id,text,speed);
+ if(generation===cacheGeneration&&pcm.byteLength<=450000){
+  keepAudio(key,pcm);
+  if(hash&&$('keepClips').checked)updateDisk({key:hash,pcm});
+ }
+ return pcm;
+}
+function synthPCM(id,text,speed){
+
  clearTimeout(releaseTimer);
  const start=performance.now();
  return new Promise((resolve,reject)=>{
@@ -720,7 +844,7 @@ function neuralID(conf){
  return uri.startsWith('piper:')&&installed.has(uri.slice(6))?uri.slice(6):'';
 }
 function prepareNext(){
- if(!piperSource||prepared||pendingVoice||!speechQueue.length||!$('waitSpeech').checked)return;
+ if(($('rescue').checked&&systemUntil>Date.now())||!piperSource||prepared||pendingVoice||!speechQueue.length||!$('waitSpeech').checked)return;
  let text=speechQueue[0].raw,conf=null;
  if($('useSpeakers').checked){
   const {name,line}=parseSpeaker(text);
@@ -729,7 +853,10 @@ function prepareNext(){
  if($('bleep').checked)text=speechParts(text)[0];
  const id=neuralID(conf);
  if(!id||!text||text.length>350)return;
- const speed=clamp(state.activeUtterance.rate/(conf?.pitch||1),.55,2.5);
+ const normal=Number($('voiceRate').value)*(conf?.rateMul||1);
+ const target=rapid()&&$('smartRate').checked?
+  Math.min(Math.max(normal,Number($('rateLimit').value)),Math.max(normal,1.22+.23*(speechQueue.length-1),text.length*65/Math.max(1000,cadence))):state.activeUtterance.rate;
+ const speed=clamp(target/clamp(conf?.pitch||1,.7,1.35),.55,2.5);
  prepared={id,text:text.trim(),speed,job:renderPCM(id,text.trim(),speed).catch(()=>null)};
 }
 function playNeural(id,text,rate,conf,force,queued,done){
@@ -747,7 +874,15 @@ function playNeural(id,text,rate,conf,force,queued,done){
  prepared=null;
  const status='Piper · '+catalog[id][0]+' · подготовка…';
  setStatus(status);if(force)$('manualStatus').textContent=status;
+ // Cancel the worker before falling back, so a late neural result cannot speak twice.
+ const deadline=!force&&$('rescue').checked&&'speechSynthesis'in window&&
+  (!$('onlyLocal').checked||state.allVoices.some(v=>v.localService&&/^ru/i.test(v.lang)));
+ const timer=deadline?setTimeout(()=>{
+  if(epoch!==speechEpoch||!pendingVoice)return;
+  slowVoice('deadline');releasePiper();
+ },speechQueue.length?600:950):null;
  job.then(pcm=>{
+  clearTimeout(timer);
   if(epoch!==speechEpoch)return;
   const ctx=beepContext;
   if(!pcm||ctx?.state!=='running')throw Error('Звук недоступен');
@@ -770,10 +905,11 @@ function playNeural(id,text,rate,conf,force,queued,done){
   if(force)$('manualStatus').textContent='Голос запущен.';
   prepareNext();
  }).catch(e=>{
+  clearTimeout(timer);
   if(epoch!==speechEpoch)return;
   cancelPiper();state.speaking=false;state.activeUtterance=null;
   logOCR('Piper fallback',text,0,{voice:id,error:e.message});
-  piperInfo('Piper недоступен. Включён системный голос. '+e.message);
+  piperInfo(systemUntil>Date.now()?'Задержка синтеза. Системный голос на 30 секунд.':'Piper недоступен. Пробую системный голос. '+e.message);
   if(!speakSegment(text,force,conf,queued,done,true))done();
  });
  return true;
@@ -812,6 +948,7 @@ function speakerKey(name){
  const latin=k.replace(/[аосенрхі]/g,c=>({'а':'a','о':'o','с':'c','е':'e','н':'n','р':'p','х':'x','і':'i'})[c]).replace(/0/g,'o').replace(/1/g,'i');
  if(k==='resident'||k==='житель')return 'житель';
  if(latin==='jackson'||k==='джексон')return 'джексон';
+ if(rapid()&&k==='алусия'&&!Object.hasOwn(state.speakers,'алусия'))return 'люсия';
  if(latin==='jason')return 'джейсон';if(latin==='lucia')return 'люсия';
  if(/^(jason|джейсон|джейзен|jason duval|джейсон дюваль)$/.test(k))return 'джейсон';
  if(/^(lucia|люсия|лусия|луция|lucia caminos|люсия каминос|лусия каминос)$/.test(k))return 'люсия';
@@ -823,7 +960,7 @@ function parseSpeaker(text){
   const direct=raw.match(/^([\p{L}][\p{L}\p{N}’' -]{0,39}?)\s*:\s*(.+)$/u);
   if(direct&&direct[1].split(/\s+/).length<=3)return {name:direct[1].trim(),line:direct[2].trim()};
   const names=state.speakerOrder.flatMap(k=>{const c=state.speakers[k];return c?[c.display,...(c.aliases||[])]:[];}).filter(Boolean).sort((a,b)=>b.length-a.length);
-  for(const n of names){const prefix=raw.slice(0,n.length);if(prefix.toLowerCase().replace(/ё/g,'е')!==n.toLowerCase().replace(/ё/g,'е'))continue;const tail=raw.slice(n.length);if(!/^[\s:—–-]/u.test(tail))continue;const line=tail.replace(/^\s*[:—–-]?\s*/u,'');if(line)return {name:n,line};}
+  for(const n of names){const prefix=raw.slice(0,n.length);if(prefix.toLowerCase().replace(/ё/g,'е')!==n.toLowerCase().replace(/ё/g,'е'))continue;const tail=raw.slice(n.length);if(!/^[\s:—–-]/u.test(tail)&&!(rapid()&&n.length>=4&&/^[А-ЯЁA-Z][а-яёa-z]/u.test(tail)))continue;const line=tail.replace(/^\s*[:—–-]?\s*/u,'');if(line)return {name:n,line};}
   const m=raw.match(/^([\p{L}][\p{L}\p{N}'’\-]*(?:[ \t]+[\p{L}][\p{L}'’\-]*){0,2})\s*[:—–]\s*(.+)$/u);
   if(m && m[1].length<=40)return {name:m[1],line:m[2].trim()};
   return {name:null,line:raw};
@@ -1174,8 +1311,15 @@ function speakSegment(text,forceUser=false,speakerConf=null,queued=false,done=dr
  const target=Math.max(normal,normal*(1+speechQueue.length*.22+(queued && cadence<2500 && speechQueue.length>0 ? .10 : 0)),demand);
  const ceiling=Math.max(normal,Number($('rateLimit').value)||1.9);
  u.rate=$('smartRate').checked&&!forceUser?Math.min(ceiling,target):normal;
+ if(rapid()&&$('smartRate').checked&&!forceUser&&(queued||speechQueue.length))
+  u.rate=Math.min(ceiling,Math.max(u.rate,1.22+.23*speechQueue.length));
  showPace(u.rate);
- const neural=systemOnly?'':neuralID(speakerConf);
+ let neural=systemOnly?'':neuralID(speakerConf);
+ if(neural&&!forceUser&&$('rescue').checked&&'speechSynthesis'in window&&
+   (!$('onlyLocal').checked||state.allVoices.some(v=>v.localService&&/^ru/i.test(v.lang)))){
+  if(systemUntil>Date.now())neural='';
+  else if(speechQueue.length>=2&&!prepared){slowVoice('queue');neural='';}
+ }
  if(neural)return playNeural(neural,text,u.rate,speakerConf,forceUser,queued,done);
  cancelPiper();
  u.pitch=speakerConf && speakerConf.pitch ? speakerConf.pitch : 1;
@@ -1272,7 +1416,7 @@ function speakRecognized(rawText){
  else cadence=3500;
  lastArrival=now;
  if(state.speaking&&!$('waitSpeech').checked){
-  speechEpoch++;cancelPiper();cancelBeep();speechSynthesis.cancel();state.speaking=false;speechQueue.length=0;
+  speechEpoch++;cancelPiper();cancelBeep();window.speechSynthesis?.cancel();state.speaking=false;speechQueue.length=0;
  }
  if(state.speaking){enqueueSpeech(rawText,now);return;}
  if(speechQueue.length){enqueueSpeech(rawText,now);drainSpeech();return;}
@@ -1507,7 +1651,20 @@ function filterReadings(data){
   if(camera&&guard&&!$('translateEN').checked&&count<3&&!/^(?:да|ну|мы|ты|он|вы|эй|ок|ой|ах|ух|ох|ау|го|ха|но|не|во|га|фу|уж|их|им|ее|её|як|hi|no|go|ok)$/iu.test(normKey(text))&&!/[!?]|\d/.test(text))continue;
   if(camera&&guard&&(!/^[А-ЯЁA-Z]/u.test(text)||row.bbox&&(row.bbox.x0<=5||row.bbox.x1>=canvas.width-5)))verify=true;
   const instant=conf>=Number($('instant').value)&&(count>=Number($('minLetters').value)||conf>=88);
-  result.push({...row,text,confidence:conf,need:instant&&!verify?1:Math.max(2,Number($('confidence').value))});
+  let expedited=false;
+  if(rapid()&&camera&&instant&&Number($('confidence').value)===1&&verify){
+   const {name,line}=parseSpeaker(text),words=normKey(line).match(/[а-яё]+/gu)||[];
+   const hits=words.filter(w=>typeof ruWords!=='undefined'&&ruWords.has(w)).length;
+   const known=name&&Object.hasOwn(state.speakers,speakerKey(name));
+   const plausible=english?line.match(/[a-z]{2,}/gi)?.length>=2:hits>0&&hits*2>=words.length;
+   const cleanEnd=/[.?!…»"”]$/u.test(line);
+   const edge=row.bbox&&(row.bbox.x0<=5||row.bbox.x1>=canvas.width-5);
+   expedited=!!(plausible&&(
+    (name&&/^[А-ЯЁA-Z]/u.test(text)&&(known||/[:—]/u.test(text))&&
+     conf>=(known?85:89)&&(!edge||cleanEnd||conf>=94))||
+    (!name&&conf>=94&&cleanEnd&&/^[А-ЯЁA-Z]/u.test(text)&&!edge&&count>=5)));
+  }
+  result.push({...row,text,confidence:conf,expedited,need:instant&&(!verify||expedited)?1:Math.max(2,Number($('confidence').value))});
  }
  return result;
 }
@@ -1553,6 +1710,41 @@ function cameraFragment(oldText,newText){
   levenshtein(x,y)<=Math.min(3,Math.floor(y.length*.12));
 }
 
+// Limit fuzzy matching to probable OCR damage. Preserve different speakers, numbers and negation.
+function sameReading(a,b,confirm=false){
+ const x=parseSpeaker(a),y=parseSpeaker(b);
+ const p=normKey(x.line),q=normKey(y.line);
+ const sameAlias=[x.name,y.name].every(n=>/^(?:алусия|люсия|лусия|луция)$/iu.test(n));
+ if(x.name&&y.name&&!sameAlias&&speakerKey(x.name)!==speakerKey(y.name)){
+  const shorter=x.name.length<y.name.length?x.name:y.name;
+  const longer=shorter===x.name?y.name:x.name;
+  const clipped=/^[а-яёa-z]/u.test(shorter)&&normKey(longer).endsWith(normKey(shorter));
+  if(Math.min(p.length,q.length)<12||(!clipped&&(!confirm||textSimilarity(x.name,y.name)<.55)))return false;
+ }else if(!!x.name!==!!y.name)return false;
+ if(p===q)return true;
+ if(x.name&&y.name&&Math.min(p.length,q.length)>=10&&
+   p.replaceAll(' ','').length===q.replaceAll(' ','').length&&
+   levenshtein(p.replaceAll(' ',''),q.replaceAll(' ',''))===1&&
+   !/\d/.test(p+q)&&Math.abs(p.split(' ').length-q.split(' ').length)>=2)return true;
+ if(Math.min(p.length,q.length)<10)return false;
+ const negative=t=>/(?:^| )не(?: |$)/.test(t);
+ if(negative(p)!==negative(q)){
+  const spaced=negative(p)?p:q,merged=negative(p)?q:p;
+  if(!spaced.split(' ').some((w,i,words)=>w==='не'&&words[i+1]?.length>=3&&merged.split(' ').includes('не'+words[i+1])))return false;
+ }
+ if(String(p.match(/\d+/g))!==String(q.match(/\d+/g)))return false;
+ if(p.startsWith(q+' ')||q.startsWith(p+' '))return false;
+ const pw=p.split(' '),qw=q.split(' ');
+ // A camera often merges the space after an omitted character (e.g. «не ушиблись»).
+ if(x.name&&y.name&&Math.min(p.length,q.length)>20&&
+    p.replaceAll(' ','').includes('не')&&q.replaceAll(' ','').includes('не')&&
+    Math.abs(pw.length-qw.length)===1&&levenshtein(p.replaceAll(' ',''),q.replaceAll(' ',''))<=2)return true;
+ if(pw.length===qw.length&&pw.some((w,i)=>w!==qw[i]&&typeof ruWords!=='undefined'&&ruWords.has(w)&&ruWords.has(qw[i])))return false;
+ const left=p.replaceAll(' ',''),right=q.replaceAll(' ','');
+ const min=Math.min(left.length,right.length);
+ const limit=Math.floor(min*(confirm ? .20 : x.name&&min>=23 ? .17 : .105));
+ return Math.abs(left.length-right.length)<=limit&&levenshtein(left,right)<=limit;
+}
 let pendingLines=[],seenLines=[];
 function resetLines(){
  pendingLines=[];seenLines=[];state.candidateCount=0;
@@ -1564,8 +1756,9 @@ function trackLines(rows,now,manual=false){
  seenLines=seenLines.filter(r=>r.visible||now-r.at<(camera&&r.text.length>=8?Math.max(4000,gap):gap));
  for(const old of seenLines)old.visible=false;
  const next=[],fresh=[],confirmed=[];
+ const quick=camera&&rapid();
  for(const row of rows){
-  const same=seenLines.find(old=>old.text===row.text)||seenLines.find(old=>relation(old.text,row.text)==='same');
+  const same=seenLines.find(old=>old.text===row.text)||seenLines.find(old=>relation(old.text,row.text)==='same'||(quick&&sameReading(old.text,row.text)));
   if(same){same.at=now;same.visible=true;confirmed.push(same.text);continue;}
   if(camera){
    const anchor=seenLines.find(old=>relation(old.text,row.text)!=='extension'&&cameraFragment(old.text,row.text));
@@ -1575,12 +1768,13 @@ function trackLines(rows,now,manual=false){
     continue;
    }
   }
-  const prior=pendingLines.find(p=>relation(p.text,row.text)==='same');
+  const prior=pendingLines.find(p=>(!quick||now-p.at<2600)&&(relation(p.text,row.text)==='same'||(quick&&sameReading(p.text,row.text,true))));
   const best=prior&&prior.confidence>row.confidence?prior:row;
   const count=(prior?.count||0)+1;
   if(count<row.need&&!manual){
-   next.push({...best,count});logOCR('confirmation',row.text,row.confidence);continue;
+   next.push({...best,count,at:now});logOCR('confirmation',row.text,row.confidence);continue;
   }
+  if(row.expedited)metrics.fastRows=(metrics.fastRows||0)+1;
   const line=best.text;
   confirmed.push(line);
   let spoken=line;
@@ -1799,7 +1993,7 @@ async function makePaddle(){
  w.onmessage=({data:m})=>{const p=pending.get(m.id);if(!p)return;pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(m.error)):p.resolve(m);};
  function call(m,transfer=[]){return new Promise((resolve,reject)=>{if(dead)return reject(Error('Paddle stopped'));const id=++seq;const timer=setTimeout(()=>fail(Error('Paddle timeout')),m.init?90000:15000);pending.set(id,{resolve,reject,timer});w.postMessage({...m,id},transfer);});}
  try{await call({init:true});}catch(e){fail(e);throw e;}
- return {recognize(c,pixels){pixels=pixels||c.getContext('2d').getImageData(0,0,c.width,c.height).data;return call({pixels,w:c.width,h:c.height,guard:!cal&&$('noiseGuard').checked},[pixels.buffer]);},terminate(){fail(Error('Stopped'));}};
+ return {recognize(c,pixels){pixels=pixels||c.getContext('2d').getImageData(0,0,c.width,c.height).data;return call({pixels,w:c.width,h:c.height,rapid:rapid()&&!cal&&state.captureMode==='camera',guard:!cal&&$('noiseGuard').checked},[pixels.buffer]);},terminate(){fail(Error('Stopped'));}};
 }
 let workerSetup=Promise.resolve(),loadingWorkers=0;
 function ensureWorker(forceReload=false){
@@ -1927,7 +2121,7 @@ function suspended(){
 function restartScanning(){
  stopScanningTimers();clearFrames();
  if(suspended())return;
- frameTimer=setInterval(sampleFrame,economy()?240:120);
+ frameTimer=setInterval(sampleFrame,economy()?(rapid()?165:240):120);
  if(!loopRunning)scanLoop();
 }
 function updateCameraState(){
@@ -1984,14 +2178,142 @@ function changedPreview(){
  return changed;
 }
 
+// Horizontal strokes are sampled inside each line, independently of vertical movement.
+function textBands(w,h,d,raw=false){
+ const counts=new Uint16Array(h),peaks=new Uint16Array(h);
+ let total=0;
+ for(let y=0;y<h;y++){
+  for(let x=2,i=(y*w+2)*4;x<w-2;x++,i+=4){
+   const g=d[i+1],diff=g-Math.min(d[i-7],d[i+9]);
+   if(g>(raw?115:190)&&diff>(raw?45:100)){
+    counts[y]++;total++;
+    if(g-Math.min(d[i-3],d[i+5])>(raw?55:125))peaks[y]++;
+   }
+  }
+ }
+ const floor=counts.slice().sort()[Math.floor(h*.25)],threshold=Math.max(4,floor+Math.ceil(2*Math.sqrt(floor)));
+ const rows=[];
+ let start=-1,end=-1;
+ for(let y=0;y<h+3;y++){
+  if(y<h&&counts[y]>=threshold){if(start<0)start=y;end=y;}
+  else if(start>=0&&y-end>2){
+   if(end-start>=4){
+    let weight=0,sharp=0;
+    for(let yy=start;yy<=end;yy++){weight+=counts[yy];sharp+=peaks[yy];}
+    rows.push({start,end,weight,sharp:sharp/weight});
+   }
+   start=-1;
+  }
+ }
+ return {rows,clutter:floor>w*.09||rows.length>4,total};
+}
+function linePrint(w,h,d){
+ const {rows,clutter}=textBands(w,h,d);
+ if(!rows.length||clutter)return null;
+ let quality=0;
+ for(const row of rows){
+  const bins=row.bins=new Uint16Array(64*3),height=row.end-row.start+1;
+  for(let y=row.start;y<=row.end;y++){
+   const k=Math.floor((y-row.start)*3/height)*64;
+   for(let x=2,i=(y*w+2)*4;x<w-2;x++,i+=4){
+    if(d[i+1]>190&&d[i+1]-Math.min(d[i-7],d[i+9])>100)bins[k+Math.floor(x*64/w)]++;
+   }
+  }
+  quality+=row.sharp*(row.start<2||row.end>=h-2?.6:1);
+ }
+ return {rows,quality:quality/rows.length};
+}
+function sameBands(a,b){
+ if(!a||!b||a.rows.length!==b.rows.length)return false;
+ return a.rows.every((row,j)=>{
+  const other=b.rows[j];
+  if(Math.abs((row.end-row.start)-(other.end-other.start))>3)return false;
+  let delta=0;
+  for(let x=0;x<64;x+=4){
+   let local=0,sum=0;
+   for(let y=0;y<192;y+=64)for(let k=y+x;k<y+x+4;k++){
+    local+=Math.abs(row.bins[k]-other.bins[k]);sum+=row.bins[k]+other.bins[k];
+   }
+   if(local>8&&local>.32*sum)return false;
+   delta+=local;
+  }
+  return delta<.14*(row.weight+other.weight);
+ });
+}
+const hintCanvas=document.createElement('canvas'),hintCtx=hintCanvas.getContext('2d',{willReadFrequently:true});
+let hintTimer,previousTip='',tipCount=0;
+function suggestFrame(){
+ if(!state.loop||document.hidden||state.paused||video.readyState<2||dragging)return;
+ const vw=video.videoWidth,vh=video.videoHeight,sw=rect.w*vw,sh=rect.h*vh;
+ if(!sw||!sh)return;
+ const scale=Math.min(1,800/sw,260/sh),w=Math.max(1,Math.round(sw*scale)),h=Math.max(1,Math.round(sh*scale));
+ if(hintCanvas.width!==w||hintCanvas.height!==h){hintCanvas.width=w;hintCanvas.height=h;}
+ hintCtx.drawImage(video,rect.x*vw,rect.y*vh,sw,sh,0,0,w,h);
+ const {rows,clutter,total}=textBands(w,h,hintCtx.getImageData(0,0,w,h).data,true);
+ let msg='Дождитесь субтитров в рамке',ok=false;
+ if(clutter)msg='Много деталей · сузьте рамку до строк диалога';
+ else if(rows.length){
+  const main=rows.reduce((a,b)=>a.weight>b.weight?a:b);
+  if(rows[0].start<3)msg='Верх строки у края · расширьте рамку вверх';
+  else if(rows.at(-1).end>=h-3)msg='Низ строки у края · расширьте рамку вниз';
+  else if(main.end-main.start+1<11)msg='Мелкий текст · приблизьте камеру или увеличьте шрифт';
+  else if(main.sharp<.23)msg='Слабая резкость · проверьте фокус и блики';
+  else if(main.end-main.start>h*.56)msg='Оставьте место для второй строки';
+  else{msg='Контуры чёткие · проверьте обе строки';ok=true;}
+ }else if(total>120)msg='Строки не выделяются · проверьте фокус и фон';
+ tipCount=msg===previousTip?tipCount+1:1;previousTip=msg;
+ if(tipCount<2)return;
+ const hint=$('cameraTip');hint.textContent=msg;hint.style.color=ok?'#baff78':'#ffda8b';
+}
+function watchFrame(){
+ clearInterval(hintTimer);tipCount=0;
+ const visible=state.captureMode==='camera'&&state.loop&&(setupPhase==='frame'||framing);
+ const hint=$('cameraTip');hint.hidden=!visible;
+ if(!visible)return;
+ (framing?$('frameTools'):$('setup')).prepend(hint);
+ hint.textContent='Проверяю область субтитров…';hint.style.color='';
+ suggestFrame();hintTimer=setInterval(suggestFrame,420);
+}
+function bufferFrame(item,smart){
+ const tail=frameQueue.at(-1);
+ const same=tail&&(smart&&tail.lines&&item.lines?sameBands(tail.lines,item.lines):
+   !frameChanged(tail.sig,item.sig)&&(!economy()||frameDistance(tail.sig,item.sig)<=.16));
+ if(same){
+  if(smart)metrics.frameMerges=(metrics.frameMerges||0)+1;
+  if(smart&&tail.lines&&item.lines?item.lines.quality>=tail.lines.quality: item.sig.edges>=tail.sig.edges*.9){
+   frameQueue[frameQueue.length-1]=item;
+  }
+ }else frameQueue.push(item);
+ const cap=smart?Math.max(4,Math.min(10,Math.floor(8*1024*1024/(item.pixels.byteLength+(item.color?.data.byteLength||0))))):4;
+ while(frameQueue.length>cap){
+  let drop=0;
+  if(smart){
+   // Evict a weak frame or the less legible member of an adjacent similar pair.
+   let best=.35;
+   for(let i=0;i<frameQueue.length-1;i++){
+    const a=frameQueue[i],b=frameQueue[i+1];
+    if(!a.lines&&a.sig.edges<8){drop=i;break;}
+    if(a.lines?.rows.length!==b.lines?.rows.length)continue;
+    const d=frameDistance(a.sig,b.sig);
+    if(d<best){best=d;drop=i+1<frameQueue.length-1&&a.lines?.quality>b.lines?.quality?i+1:i;}
+   }
+  }
+  frameQueue.splice(drop,1);metrics.frameDrops=(metrics.frameDrops||0)+1;
+  if(metrics.frameDrops%25===1)logOCR('buffer overflow','',0,{total:metrics.frameDrops});
+ }
+ metrics.maxBuffered=Math.max(metrics.maxBuffered||0,frameQueue.length);
+}
+
 function sampleFrame(){
  if(cal||suspended()||dragging||$('manualFrames').checked||!$('smartFrames').checked||video.readyState<2)return;
  if(economy()&&!state.candidateCount&&!changedPreview()){
   metrics.skippedProbes=(metrics.skippedProbes||0)+1;return;
  }
  const pixels=drawCrop(sampleCanvas);if(!pixels)return;const sig=frameSignature(sampleCanvas,pixels),now=Date.now();
- const changed=frameChanged(sig,lastSample?.sig)||(economy()&&frameDistance(sig,lastSample?.sig)>.16);
- if(!changed&&lastSample&&!state.candidateCount){
+ const smart=rapid()&&state.captureMode==='camera';
+ const lines=smart?linePrint(sampleCanvas.width,sampleCanvas.height,pixels):null;
+ const changed=(lines&&!sameBands(lines,lastSample?.lines))||frameChanged(sig,lastSample?.sig)||(economy()&&frameDistance(sig,lastSample?.sig)>.16);
+ if(!changed&&lastSample&&!state.candidateCount&&!(lines&&frameQueue.length&&lines.quality>(frameQueue.at(-1).lines?.quality||0)+.015)){
   const samples=useLearned()?learned():null;
   if(!samples||!samples.some(a=>{
    const y=Math.floor((a.y-rect.y)*8/rect.h);
@@ -2000,12 +2322,10 @@ function sampleFrame(){
    return diff>=5;
   }))return;
  }
- const item={pixels,color:sampleCanvas.lrColor,width:sampleCanvas.width,height:sampleCanvas.height,sig,at:now};lastSample={sig,at:now};
- const tail=frameQueue.at(-1);
- if(tail&&!frameChanged(tail.sig,sig)&&(!economy()||frameDistance(tail.sig,sig)<=.16)){if(sig.edges>=tail.sig.edges*.9)frameQueue[frameQueue.length-1]=item;}
- else frameQueue.push(item);
+ const item={pixels,color:sampleCanvas.lrColor,width:sampleCanvas.width,height:sampleCanvas.height,sig,lines,at:now};
+ lastSample={sig,lines,at:now};
+ bufferFrame(item,smart);
  if(!state.busy&&!loopRunning){clearTimeout(state.scanTimer);scanLoop();}
- while(frameQueue.length>4){frameQueue.shift();metrics.frameDrops=(metrics.frameDrops||0)+1;logOCR('buffer overflow');}
 }
 function clearFrames(){lastProbe=null;frameQueue.length=0;lastSample=null;activeFrame=null;}
 
@@ -2017,8 +2337,13 @@ async function scanOnce(manual=false){
  try{
   activeFrame=null;
   if(!cal&&!manual&&$('smartFrames').checked){
-   while(frameQueue.length&&Date.now()-frameQueue[0].at>2200){frameQueue.shift();metrics.frameDrops=(metrics.frameDrops||0)+1;logOCR('stale frame');}
+   const maxAge=rapid()&&state.captureMode==='camera'?3200:2200;
+   while(frameQueue.length&&Date.now()-frameQueue[0].at>maxAge){
+    frameQueue.shift();metrics.frameDrops=(metrics.frameDrops||0)+1;
+    metrics.staleFrames=(metrics.staleFrames||0)+1;
+   }
    activeFrame=frameQueue.shift()||null;
+   if(activeFrame)timing('frameAge',Date.now()-activeFrame.at);
   }
   let pixels;
   if(activeFrame){
@@ -2029,7 +2354,7 @@ async function scanOnce(manual=false){
   }else{
    pixels=drawCrop();
    if(!pixels)return;
-   if(!cal&&!manual&&$('smartFrames').checked)lastSample={sig:frameSignature(canvas,pixels),at:Date.now()};
+   if(!cal&&!manual&&$('smartFrames').checked)lastSample={sig:frameSignature(canvas,pixels),lines:rapid()&&state.captureMode==='camera'?linePrint(canvas.width,canvas.height,pixels):null,at:Date.now()};
   }
   let result;try{result=state.activeEngine==='PaddleOCR'?await state.worker.recognize(canvas,pixels):await state.worker.recognize(canvas);}catch(e){if(profile!==profileEpoch)return;if(!state.loop||state.stream!==stream||state.activeEngine!=='PaddleOCR'||$('ocrEngine').value!=='auto')throw e;$('ocrEngine').value='tesseract';saveSettings();await ensureWorker(true);result=await state.worker.recognize(canvas);}let {data}=result;
   if(profile!==profileEpoch||suspended()||state.stream!==stream)return;
@@ -2050,7 +2375,11 @@ async function scanOnce(manual=false){
   if(!cal)data={...data,text:readings.map(r=>r.text).join(' '),confidence:readings.reduce((v,r)=>Math.max(v,r.confidence),0),lines:readings};
   const text=cleanText(data.text), now=Date.now(), letters=text.match(/\p{L}/gu)||[];
   const conf=Number(data.confidence)||0;
-  metrics.scans++;metrics.ms=Math.round(performance.now()-t0);timing('ocr',metrics.ms);refreshStats();
+  metrics.scans++;metrics.ms=Math.round(performance.now()-t0);timing('ocr',metrics.ms);
+  if(!rawEmpty)timing('ocrText',metrics.ms);
+  if(result.data.rowHits)metrics.rowHits=(metrics.rowHits||0)+result.data.rowHits;
+  if(result.data.deferred)metrics.deferredBands=(metrics.deferredBands||0)+result.data.deferred;
+  refreshStats();
   if(!cal&&data.text&&result.data.text!==data.text)logOCR('OCR before filtering',String(result.data.text).slice(0,450),result.data.confidence);
   $('diagnostics').textContent=`${state.activeEngine} · Текст: ${text.slice(0,160)||'—'} · OCR ${metrics.ms} мс · ${Math.round(conf)}% · кадров ${metrics.scans} · принято ${metrics.accepted} · шум кадров ${metrics.rejected} · отсеяно строк ${metrics.noiseRows||0} · повторы ${metrics.duplicates} · очередь ${speechQueue.length} · пропущено очередью ${metrics.dropped||0} · буфер ${frameQueue.length} · потери кадров ${metrics.frameDrops||0}`;
   const named=parseSpeaker(text).name;
@@ -2061,8 +2390,10 @@ async function scanOnce(manual=false){
   const caps=letters.length>=4 && text===text.toUpperCase() && !parseSpeaker(text).name && /^(ВЗЯТЬ|ОТКРЫТЬ|НАЖМИТЕ|ПРОПУСТИТЬ|ПРОДОЛЖИТЬ|TAKE|OPEN|PRESS|SKIP)(?:\s|$)/iu.test(text);
   const valid=looksLikeSubtitle(text)&&!/(?:^|\s)сезоны и серии(?:\s|$)/iu.test(text)&&conf>=Number($('minConf').value||45)&&!offCenter&&!($('ignoreCaps').checked&&caps);
   if(!valid){
-   metrics.rejected++;logOCR("rejected",text,conf);
-   pendingLines=[];state.candidateCount=0;
+   metrics.rejected++;if(text)logOCR("rejected",text,conf);
+   else if(rawEmpty)metrics.empty=(metrics.empty||0)+1;
+   else metrics.filteredFrames=(metrics.filteredFrames||0)+1;
+   pendingLines=rapid()?pendingLines.filter(p=>now-p.at<1700):[];state.candidateCount=0;
    // Only empty OCR frames count as disappearance; rejected noise is not proof.
    if(rawEmpty){if(!state.absentSince)state.absentSince=now;state.blankFrames=(state.blankFrames||0)+1;}
    else {state.absentSince=0;state.blankFrames=0;}
@@ -2100,7 +2431,7 @@ async function scanLoop(){
  finally{loopRunning=false;}
  if(suspended()||state.stream!==stream)return;
  const interval=Number($('interval').value)||400;
- const fallback=economy()&&!cal&&$('smartFrames').checked?Math.max(1800,interval):interval;
+ const fallback=economy()&&!cal&&$('smartFrames').checked?Math.max(rapid()?650:1800,interval):interval;
  const delay=cal?330:frameQueue.length?0:state.candidateCount?140:fallback;
  clearTimeout(state.scanTimer);
  state.scanTimer=setTimeout(scanLoop,Math.max(0,delay-(performance.now()-t)));
@@ -2392,7 +2723,7 @@ function takeSamples(session,lines,c){
  }
 }
 function setupStep(step){
- setupPhase=step;
+ setupPhase=step;watchFrame();
  const busy=step==='collect'||step==='review',ask=step==='ask';
  $('setup').hidden=!step;
  $('frameReady').hidden=step!=='frame';
