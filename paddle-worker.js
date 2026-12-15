@@ -5,27 +5,27 @@ ort.env.wasm.proxy=false;
 let session;
 const cache=[];
 
-function bandsFor(pixels,w,h,guard){
+function bandsFor(pixels,w,h,guard,ink){
  const rows=new Uint16Array(h);
  for(let y=0;y<h;y++){
   for(let i=(y*w+1)*4,end=((y+1)*w-1)*4;i<end;i+=4){
-   if(pixels[i]>200&&(pixels[i-4]<100||pixels[i+4]<100))rows[y]++;
+   if(pixels[i+(ink?2:0)]>200&&(pixels[i-4+(ink?2:0)]<100||pixels[i+4+(ink?2:0)]<100))rows[y]++;
   }
  }
  // Account for persistent background edges on cloth, fences and scenery.
  const sorted=rows.slice().sort();
- const floor=sorted[Math.floor(h*.15)];
+ const floor=sorted[Math.floor(h*(ink ? .52 : .15))];
  // Uniformly dense edge patterns with no distinct text peak.
  if(guard&&floor>w*.04&&sorted[Math.floor(h*.96)]<floor*1.65)return [];
- const threshold=floor<3?3:floor+Math.max(3,Math.ceil(Math.sqrt(floor)*2));
+ const threshold=ink?floor+Math.max(3,Math.round(Math.sqrt(floor)*2)):floor<3?3:floor+Math.max(3,Math.ceil(Math.sqrt(floor)*2));
  const bands=[];
  let start=-1,last=-1;
  for(let y=0;y<h+5;y++){
   if(y<h&&rows[y]>=threshold){
    if(start<0)start=y;
    last=y;
-  }else if(start>=0&&y-last>4){
-   if(last-start>=5)bands.push([Math.max(0,start-3),Math.min(h,last+4)]);
+  }else if(start>=0&&y-last>(ink?2:4)){
+   if(last-start>=(ink?4:5))bands.push([Math.max(0,start-(ink?4:3)),Math.min(h,last+(ink?5:4))]);
    start=-1;
   }
  }
@@ -91,16 +91,18 @@ async function recognizeRow(pixels,w,{x0,x1,y0,y1},rapid){
  return result;
 }
 
-async function recognize({pixels,w,h,guard,rapid}){
+async function recognize({pixels,w,h,guard,rapid,ink}){
  const lines=[],boxes=[],t0=performance.now();
- for(const [y0,y1] of bandsFor(pixels,w,h,guard)){
+ let regions=bandsFor(pixels,w,h,guard,ink);
+ if(!regions.length&&ink){ink=false;regions=bandsFor(pixels,w,h,guard,false);}
+ for(const [y0,y1] of regions){
   let left=w,right=0,total=0,peak=0;
   const columns=new Uint16Array(w);
   for(let y=y0;y<y1;y++){
    let n=0;
    for(let x=1;x<w-1;x++){
     const i=(y*w+x)*4;
-    if(pixels[i]>200&&(pixels[i-4]<100||pixels[i+4]<100)){
+    if(pixels[i+(ink?2:0)]>200&&(pixels[i-4+(ink?2:0)]<100||pixels[i+4+(ink?2:0)]<100)){
      left=Math.min(left,x);right=Math.max(right,x);columns[x]++;n++;
     }
    }

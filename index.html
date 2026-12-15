@@ -84,7 +84,7 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
 <body>
 <main>
 <header class="top">
- <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.5.0</small></div>
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#baff78"/><path d="M7 16v5m5-10v15m6-20v24m6-17v10m5-7v4" stroke="#142019" stroke-width="3" stroke-linecap="round"/></svg>Live Reader<small>4.6.0</small></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 <div class="profiles"><label for="gameProfile">ПРОФИЛЬ ИГРЫ</label><select id="gameProfile"></select><button id="addGame" aria-label="Новая игра">＋ Игра</button><span id="saveState"></span></div>
@@ -112,6 +112,13 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
 <button class="primary" id="start">Включить камеру</button><button id="startScreen">Экран ПК</button>
 <button class="danger" id="stop" disabled>Остановить</button><button id="pauseScan" disabled>Пауза</button></div>
 <label class="switchline"><span>Экономия заряда</span><input id="economy" type="checkbox" checked></label>
+<details style="margin-top:10px"><summary>Проверка пропусков</summary>
+<p>Во время диалога запустите тест. Отдельный JSON содержит до 20 снимков только из рамки, распознанный текст и события чтения. Файл остаётся у вас. В обычный отчёт снимки не попадают.</p>
+<button id="traceStart" class="wide">Начать тест · 10 секунд</button>
+<p id="traceInfo" class="mini" role="status"></p>
+<button id="traceSave" hidden class="wide primary">Скачать JSON со снимками</button>
+<button id="traceClear" hidden class="wide secondary">Удалить снимки</button></details>
+<label class="switchline"><span>Выделять светлые буквы на фоне</span><input type="checkbox" id="inkMode" checked></label>
 <div class="mini" id="powerHint"></div>
 <label class="switchline"><span>Быстрые диалоги</span><input type="checkbox" id="rapid" checked></label>
 <div class="mini" id="rapidInfo" role="status"></div>
@@ -132,6 +139,7 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
   <div class="tag">СУБТИТРЫ (RU / EN) · <span id="speakerBadge" style="color:#7df0b7">—</span></div>
   <div class="source" id="recognized">Ожидаю субтитры…</div>
  </div>
+ <div id="rawOCR" class="mini" style="overflow-wrap:anywhere;margin:8px 0"></div>
  <div class="transcript" id="translationPanel" hidden>
   <div class="tag">ПЕРЕВОД · RU</div>
   <div class="source" id="translated" aria-live="polite"></div>
@@ -228,7 +236,7 @@ button.sampleCard{padding:7px;display:block;width:100%;text-align:left;backgroun
   <button class="secondary" id="exportHistory">История · TXT</button>
   <button class="danger" id="clearHistory">Очистить</button>
  </div>
-</section></div><footer>Live Reader 4.5.0 · <button id="quickMark">Отметить проблему</button></footer>
+</section></div><footer>Live Reader 4.6.0 · <button id="quickMark">Отметить проблему</button></footer>
 </main>
 <button id="shade" hidden><span>Live Reader · озвучка</span>Коснитесь экрана, чтобы вернуться</button>
 <canvas id="workCanvas" hidden></canvas>
@@ -295,7 +303,7 @@ class LiveTranslator {
     const invalid=async message=>{
      // Do not keep a cached error page or a misplaced model part on retry.
      try{
-      const cache=await caches.open('gta-live-reader-4.5.0-fourparts');
+      const cache=await caches.open('gta-live-reader-4.6.0-fourparts');
       await cache.delete('./'+name);
      }catch{}
      throw Error(name+' · '+message);
@@ -376,7 +384,7 @@ const state={
  speakerOrder:[], gameProfiles:{}, activeGame:"Основной"
 };
 
-const extraIds=['rapid','rescue','economy','translateEN','bleep','noiseGuard','rateLimit','instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter','smartFrames','subtitleOnly','manualFrames','learnedFilter','calStrict'];
+const extraIds=['inkMode','rapid','rescue','economy','translateEN','bleep','noiseGuard','rateLimit','instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter','smartFrames','subtitleOnly','manualFrames','learnedFilter','calStrict'];
 const frameQueue=[], journal=[]; let frameTimer=null,lastSample=null,activeFrame=null;
 const reportTimes={frameAge:[],ocrText:[],ocr:[],translation:[],speechStart:[],piper:[],wait:[]};
 let lastStream=null;
@@ -391,9 +399,54 @@ function logOCR(reason,text='',conf=0,details={}){
  journal.push({time:new Date().toISOString(),reason,text,conf,engine:state.activeEngine,ocrMs:metrics.ms,queue:speechQueue.length,frames:frameQueue.length,profile:state.activeGame,...details});
  if(journal.length>1500)journal.splice(0,100);
 }
+let testRun=null,traceTimer;
+function finishTrace(){
+ clearInterval(traceTimer);
+ if(!testRun||testRun.end)return;
+ testRun.end=Date.now();
+ $('traceStart').textContent='Повторить тест · 10 секунд';
+ $('traceSave').hidden=false;
+ $('traceInfo').textContent='Снимков рамки — '+testRun.frames.length+'. Скачайте отдельный JSON до перезагрузки.';
+}
+function traceFrame(){
+ const run=testRun;
+ if(!run||run.end)return;
+ if(Date.now()-run.start>=10000||suspended()||state.captureMode!=='camera'||cal){finishTrace();return;}
+ if(video.readyState<2)return;
+ const w=video.videoWidth,h=video.videoHeight,sw=rect.w*w,sh=rect.h*h;
+ const scale=Math.min(1,960/sw,300/sh);
+ const thumb=document.createElement('canvas');
+ thumb.width=Math.max(1,Math.round(sw*scale));thumb.height=Math.max(1,Math.round(sh*scale));
+ thumb.getContext('2d').drawImage(video,rect.x*w,rect.y*h,sw,sh,0,0,thumb.width,thumb.height);
+ run.frames.push({at:Date.now(),jpeg:thumb.toDataURL('image/jpeg',.84)});
+ $('traceInfo').textContent='Снимки рамки · осталось '+Math.max(0,Math.ceil((run.start+10000-Date.now())/1000))+' с';
+}
+$('traceStart').onclick=()=>{
+ if(testRun&&!testRun.end){finishTrace();return;}
+ if(suspended()||cal||state.captureMode!=='camera'||$('manualFrames').checked){
+  $('traceInfo').textContent='Сначала включите камеру и начните автоматическое распознавание.';return;
+ }
+ testRun={start:Date.now(),frames:[],scans:[],settings:optionsNow(),rect:{...rect},capture:{...lastStream}};
+ $('traceStart').textContent='Завершить тест';$('traceSave').hidden=true;$('traceClear').hidden=false;
+ traceTimer=setInterval(traceFrame,500);traceFrame();
+};
+$('traceClear').onclick=()=>{
+ finishTrace();testRun=null;$('traceClear').hidden=$('traceSave').hidden=true;$('traceInfo').textContent='Снимки и данные теста удалены.';
+};
+$('traceSave').onclick=()=>{
+ if(!testRun?.end)return;
+ const events=journal.filter(e=>Date.parse(e.time)>=testRun.start&&Date.parse(e.time)<=testRun.end+3200)
+  .map(({time,reason,text,conf,ocrMs,queue,frames})=>({time,reason,text,conf,ocrMs,queue,frames}));
+ const file=new Blob([JSON.stringify({version:'4.6.0',...testRun,events})],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='Live-Reader-camera-'+testRun.start+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+function noticeOCR(outcome,raw){
+ $('rawOCR').textContent=outcome+' · '+(raw||'нет текста').slice(0,150);
+}
+
 function diagnosticReport(){
  const include=$('includeText').checked;
- return {version:'4.5.0',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
+ return {version:'4.6.0',created:new Date().toISOString(),browser:navigator.userAgent,viewport:[innerWidth,innerHeight],capture:lastStream,profile:state.activeGame,
   translator:{state:engineState,lastFailure:include?lastFailure:lastFailure?.phase},settings:optionsNow(),rect,calibrationSamples:learned()?.length||0,calibrationEnabled:!!useLearned(),calibrationStage:setupPhase,voice:selectedVoice||'auto',
   voices:state.voices.map(v=>({name:v.name,lang:v.lang,local:v.localService})),
   speakers:include?state.speakerOrder.map(k=>state.speakers[k]):state.speakerOrder.length,
@@ -411,7 +464,7 @@ function refreshStats(){
 }
 $('exportDiag').onclick=()=>{
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(diagnosticReport(),null,2)],{type:'application/json'}));
- a.href=url;a.download='Live-Reader-4.5.0-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ a.href=url;a.download='Live-Reader-4.6.0-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
 $('markEvent').onclick=()=>{logOCR('user marker');$('markEvent').textContent='Отметка · '+new Date().toLocaleTimeString('ru-RU');refreshStats();};
 $('clearDiag').onclick=()=>{
@@ -1093,6 +1146,7 @@ function renderGames(){
  $('profileTitle').textContent=state.activeGame;
 }
 function switchGame(n,remove=false){
+ finishTrace();
  if(!Object.hasOwn(state.gameProfiles,n)||n===state.activeGame)return;
  const wasSetting=!!setupPhase;
  if(cal)discardSamples();skipSamples=false;
@@ -1993,7 +2047,7 @@ async function makePaddle(){
  w.onmessage=({data:m})=>{const p=pending.get(m.id);if(!p)return;pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(m.error)):p.resolve(m);};
  function call(m,transfer=[]){return new Promise((resolve,reject)=>{if(dead)return reject(Error('Paddle stopped'));const id=++seq;const timer=setTimeout(()=>fail(Error('Paddle timeout')),m.init?90000:15000);pending.set(id,{resolve,reject,timer});w.postMessage({...m,id},transfer);});}
  try{await call({init:true});}catch(e){fail(e);throw e;}
- return {recognize(c,pixels){pixels=pixels||c.getContext('2d').getImageData(0,0,c.width,c.height).data;return call({pixels,w:c.width,h:c.height,rapid:rapid()&&!cal&&state.captureMode==='camera',guard:!cal&&$('noiseGuard').checked},[pixels.buffer]);},terminate(){fail(Error('Stopped'));}};
+ return {recognize(c,pixels){pixels=pixels||c.getContext('2d').getImageData(0,0,c.width,c.height).data;return call({pixels,ink:c.inkMode,w:c.width,h:c.height,rapid:rapid()&&!cal&&state.captureMode==='camera',guard:!cal&&$('noiseGuard').checked},[pixels.buffer]);},terminate(){fail(Error('Stopped'));}};
 }
 let workerSetup=Promise.resolve(),loadingWorkers=0;
 function ensureWorker(forceReload=false){
@@ -2052,6 +2106,91 @@ $('ocrLang').addEventListener('change',async()=>{
  }catch(e){setStatus('Не удалось сменить язык OCR: '+(e.message||e),'error');}
 });
 
+// Locate light strokes against a darker outline before contrast clipping destroys the edges.
+let inkBuf=new Uint8Array(0),lumBuf=new Uint8Array(0);
+function isolateInk(d,w,h){
+ if(w<50||h<15)return false;
+ const n=w*h;
+ if(inkBuf.length!==n){inkBuf=new Uint8Array(n);lumBuf=new Uint8Array(n);}
+ const ink=inkBuf,lum=lumBuf,hist=new Uint32Array(256);
+ for(let i=0,k=0;i<n;i++,k+=4){
+  const v=(d[k]*77+d[k+1]*150+d[k+2]*29)>>8;
+  lum[i]=v;hist[v]++;
+ }
+ let top=255,sum=0;
+ while(top>0&&(sum+=hist[top])<n*.0025)top--;
+ if(top<105)return false;
+ const low=Math.max(66,Math.min(177,top*.6)),radius=Math.max(4,Math.min(8,Math.round(w/135)));
+ const cuts=new Uint16Array(h);
+ ink.fill(0);
+ for(let y=1;y<h-1;y++){
+  const start=y*w;
+  for(let x=2;x<w-2;x++){
+   const k=start+x,v=lum[k];
+   if(v<low)continue;
+   let a=v,b=v,c=v,e=v;
+   for(let j=1;j<=radius;j++){
+    if(x>=j)a=Math.min(a,lum[k-j]);
+    if(x+j<w)b=Math.min(b,lum[k+j]);
+    if(y>=j)c=Math.min(c,lum[k-j*w]);
+    if(y+j<h)e=Math.min(e,lum[k+j*w]);
+   }
+   const relief=v-Math.min(Math.max(a,b),Math.max(c,e));
+   if(relief<25)continue;
+   const val=Math.min(255,(relief-32)*4,(v-low)*5);
+   if(v<top*.76&&Math.min(a,b,c,e)>85)continue;
+   ink[k]=val;
+  }
+  for(let k=start+2;k<start+w-2;k++)if(ink[k]>175&&(ink[k-1]<120||ink[k+1]<120))cuts[y]++;
+ }
+ const sorted=cuts.slice().sort(),base=sorted[Math.floor(h*.55)];
+ const threshold=base+Math.max(4,Math.round(Math.sqrt(base)*2));
+ let good=0;
+ for(let y=0;y<h;y++)if(cuts[y]>=threshold)good++;
+ if(good<4||good>h*.85)return false;
+ const mask=new Uint8Array(n);
+ const dense=new Uint8Array(h);
+ let cluster=false;
+ for(let y=0;y<h;y++){
+  const start=y*w;
+  let edges=0;
+  for(let x=-28;x<w;x++){
+   const k=start+x;
+   if(x+28<w&&ink[k+28]>150&&ink[k+27]<120)edges++;
+   if(x>28&&ink[k-29]>150&&ink[k-30]<120)edges--;
+   if(x>=0&&edges>=4&&ink[k]>175){mask[k]=1;dense[y]=1;}
+  }
+  if(y>=3&&dense[y]+dense[y-1]+dense[y-2]+dense[y-3]>=3)cluster=true;
+ }
+ if(!cluster&&base<3){
+  if(good<6)return false;
+  mask.set(ink);
+ }else{
+  const expanded=new Uint8Array(n);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const k=y*w+x;
+   if(mask[k])expanded.fill(1,k-Math.min(x,14),k+Math.min(w-x,15));
+  }
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const k=y*w+x;
+   if(!ink[k])continue;
+   for(let j=Math.max(0,y-6);j<=Math.min(h-1,y+6);j++)if(expanded[j*w+x]){mask[k]=ink[k];break;}
+  }
+ }
+ for(let y=2;y<h-2;y++){
+  for(let x=2;x<w-2;x++){
+   const k=y*w+x;
+   const near=(lum[k-2]+lum[k+2]+lum[k-2*w]+lum[k+2*w])/4;
+   const boost=lum[k]+.6*(lum[k]-near);
+   const v=Math.max(0,Math.min(255,(boost-54)*2.65));
+   d[4*k]=d[4*k+1]=d[4*k+2]=v;
+  }
+ }
+ // The blue channel transports the stroke mask to Paddle. The red channel retains glyph details.
+ for(let k=0;k<n;k++)d[k*4+2]=mask[k];
+ return true;
+}
+
 const windowCrop=canvas;
 function drawCrop(canvas=windowCrop,ctx=canvas.getContext('2d',{willReadFrequently:true})){
  const vw=video.videoWidth,vh=video.videoHeight;
@@ -2067,6 +2206,8 @@ function drawCrop(canvas=windowCrop,ctx=canvas.getContext('2d',{willReadFrequent
  const hi=[160,148,135][level]||148, lo=[75,60,45][level]||60, mul=[2.1,2.6,3.2][level]||2.6;
  const img=ctx.getImageData(0,0,canvas.width,canvas.height),d=img.data;
  canvas.lrColor=colorFrame(img);
+ canvas.inkMode=state.captureMode==='camera'&&state.activeEngine==='PaddleOCR'&&$('inkMode').checked&&isolateInk(d,width,height);
+ if(!canvas.inkMode)
 
  for(let i=0;i<d.length;i+=4){
   const g=.299*d[i]+.587*d[i+1]+.114*d[i+2];
@@ -2322,7 +2463,7 @@ function sampleFrame(){
    return diff>=5;
   }))return;
  }
- const item={pixels,color:sampleCanvas.lrColor,width:sampleCanvas.width,height:sampleCanvas.height,sig,lines,at:now};
+ const item={pixels,inkMode:sampleCanvas.inkMode,color:sampleCanvas.lrColor,width:sampleCanvas.width,height:sampleCanvas.height,sig,lines,at:now};
  lastSample={sig,lines,at:now};
  bufferFrame(item,smart);
  if(!state.busy&&!loopRunning){clearTimeout(state.scanTimer);scanLoop();}
@@ -2349,7 +2490,7 @@ async function scanOnce(manual=false){
   if(activeFrame){
    if(canvas.width!==activeFrame.width)canvas.width=activeFrame.width;
    if(canvas.height!==activeFrame.height)canvas.height=activeFrame.height;
-   pixels=activeFrame.pixels;canvas.lrColor=activeFrame.color;
+   pixels=activeFrame.pixels;canvas.lrColor=activeFrame.color;canvas.inkMode=activeFrame.inkMode;
    ctx.putImageData(new ImageData(pixels,canvas.width,canvas.height),0,0);
   }else{
    pixels=drawCrop();
@@ -2370,6 +2511,14 @@ async function scanOnce(manual=false){
   }
   if($('subtitleOnly').checked&&!cal){if(state.activeEngine==='PaddleOCR'&&data.lines?.length){const ls=subtitleLines(data.lines,canvas.width,canvas.height);if(ls.length!==data.lines.length)logOCR('subtitle geometry / plate',data.text,data.confidence);data={...data,lines:ls,text:ls.map(l=>l.text).join('\n'),confidence:ls.reduce((a,l)=>a+l.confidence,0)/Math.max(1,ls.length)};}else if(plateLike(data.text))data={...data,text:'',confidence:0};}
   if(profile!==profileEpoch||suspended()||state.stream!==stream||translating!==$('translateEN').checked)return;
+  const raw=String(result.data.text||'').trim();
+  if(canvas.inkMode)metrics.inkFrames=(metrics.inkFrames||0)+1;
+  let trace;
+  if(testRun&&!testRun.end&&testRun.scans.length<150){
+   trace={capturedAt:activeFrame?.at||Date.now()-Math.round(performance.now()-t0),finishedAt:Date.now(),raw,ink:!!canvas.inkMode,
+    lines:(result.data.lines||[]).map(l=>({text:l.text,box:l.bbox,confidence:l.confidence}))};
+   testRun.scans.push(trace);
+  }
   const rawEmpty=!/\p{L}/u.test(result.data.text||'');
   const readings=cal?[]:filterReadings(data);
   if(!cal)data={...data,text:readings.map(r=>r.text).join(' '),confidence:readings.reduce((v,r)=>Math.max(v,r.confidence),0),lines:readings};
@@ -2390,6 +2539,8 @@ async function scanOnce(manual=false){
   const caps=letters.length>=4 && text===text.toUpperCase() && !parseSpeaker(text).name && /^(ВЗЯТЬ|ОТКРЫТЬ|НАЖМИТЕ|ПРОПУСТИТЬ|ПРОДОЛЖИТЬ|TAKE|OPEN|PRESS|SKIP)(?:\s|$)/iu.test(text);
   const valid=looksLikeSubtitle(text)&&!/(?:^|\s)сезоны и серии(?:\s|$)/iu.test(text)&&conf>=Number($('minConf').value||45)&&!offCenter&&!($('ignoreCaps').checked&&caps);
   if(!valid){
+   const reason=rawEmpty?'Камера не разобрала строку':'Отклонено фильтром';
+   if(trace)trace.outcome=reason;noticeOCR(reason,raw);
    metrics.rejected++;if(text)logOCR("rejected",text,conf);
    else if(rawEmpty)metrics.empty=(metrics.empty||0)+1;
    else metrics.filteredFrames=(metrics.filteredFrames||0)+1;
@@ -2403,6 +2554,8 @@ async function scanOnce(manual=false){
   state.absentSince=0;state.blankFrames=0;
   const fresh=trackLines(readings,now,manual);
   if(!fresh.length){
+   const reason=state.candidateCount?'Жду подтверждения':'Уже прочитано';
+   if(trace)trace.outcome=reason;noticeOCR(reason,raw);
    if(state.candidateCount)setStatus('Проверяю новую строку…');
    else {metrics.duplicates++;logOCR('duplicate',text,conf);}
    return;
@@ -2413,6 +2566,8 @@ async function scanOnce(manual=false){
    if(!turns.length||parseSpeaker(row).name||($('translateEN').checked&&isRussianLine(row)!==isRussianLine(turns.at(-1))))turns.push(row);
    else turns[turns.length-1]+=' '+row;
   }
+  if(trace){trace.outcome='Принято';trace.turns=turns;}
+  noticeOCR('Принято',raw);
   for(const spoken of turns){
    metrics.accepted++;logOCR('accepted',spoken,conf);
    if($('translateEN').checked)translateLine(spoken);
@@ -2541,6 +2696,7 @@ async function startScreen(){
 }
 
 function stopCapture(){
+ finishTrace();$('rawOCR').textContent='';
  logOCR('capture stop');
  state.starting=false;
  state.loop=false;discardSamples();skipSamples=false;setupStep('');leaveFrame();unshade();stopScanningTimers();clearFrames();
@@ -2567,6 +2723,7 @@ function stopCapture(){
 // aliases for older handlers
 const stopCamera=stopCapture;
 
+$('inkMode').addEventListener('change',()=>{clearFrames();pendingLines=[];state.candidateCount=0;});
 $('manualFrames').addEventListener('change',clearFrames);
 $('smartFrames').addEventListener('change',()=>{clearFrames();saveSettings();});
 $('start').onclick=startCamera;
