@@ -33,7 +33,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
 <body>
 <main>
 <header class="top">
- <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.4.1</div></div></div>
+ <div class="brand"><div class="logo">🔊</div><div>LIVE<div class="subbrand">READER · 3.6.0</div></div></div>
  <span class="pill" id="badge">ГОТОВ</span>
 </header>
 
@@ -96,10 +96,10 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
   <button type="button" class="chip active" data-mode="balanced">Баланс</button>
   <button type="button" class="chip" data-mode="stable">Стабильный</button>
  </div>
- <label for="interval">Интервал проверки</label>
+ <label for="interval">Повторная проверка кадра (новые кадры — сразу с буфером)</label>
  <select id="interval">
-  <option value="250">0,25 сек · эксперимент</option><option value="400" selected>0,4 сек</option><option value="700">0,7 сек · очень быстро</option>
-  <option value="1000">1 сек · рекомендовано для GTA</option>
+  <option value="250">0,25 сек · быстро</option><option value="400" selected>0,4 сек</option><option value="700">0,7 сек · очень быстро</option>
+  <option value="1000">1 сек</option>
   <option value="1400">1,4 сек</option>
   <option value="2000">2 сек</option>
   <option value="2800">2,8 сек</option>
@@ -132,7 +132,9 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
    </select>
   </div>
  </div>
- <div class="settings-grid"><div><label for="instant">Мгновенное чтение, %</label><input id="instant" type="number" min="70" max="100" value="78"></div><div><label for="repeatGap">Повтор после исчезновения, сек.</label><input id="repeatGap" type="number" min="0.5" max="10" step="0.5" value="1.5"></div></div><label><input type="checkbox" id="ignoreCaps" checked> Игнорировать подсказки ЗАГЛАВНЫМИ</label><label><input type="checkbox" id="smartRate" checked> Умный темп речи</label><div class="settings-grid"><div><label for="minLetters">Букв для мгновенного чтения</label><input id="minLetters" type="number" min="3" max="40" value="8"></div><div><label for="minConf">Минимум уверенности OCR, %</label><input id="minConf" type="number" min="30" max="95" value="45"></div></div><label><input id="onlyLocal" type="checkbox" checked> Только локальные голоса</label><label><input id="subtitleOnly" type="checkbox" checked> Только субтитры (центр, исключение номеров)</label><label><input id="manualFrames" type="checkbox"> Только выбранные кадры (кнопка «Кадр»)</label><label><input id="adaptiveCenter" type="checkbox" checked> Учитывать центр субтитров</label><label for="contrast">Контраст OCR <span class="value" id="contrastValue">норма</span></label>
+ <div class="settings-grid"><div><label for="instant">Мгновенное чтение, %</label><input id="instant" type="number" min="70" max="100" value="78"></div><div><label for="repeatGap">Повтор после исчезновения, сек.</label><input id="repeatGap" type="number" min="0.5" max="10" step="0.5" value="1.5"></div></div><label><input type="checkbox" id="ignoreCaps" checked> Игнорировать подсказки ЗАГЛАВНЫМИ</label><label><input type="checkbox" id="smartRate" checked> Ускорять речь при отставании</label>
+<label>Предел ускорения <select id="rateLimit"><option value="1.6">1,6×</option><option value="1.9" selected>1,9×</option><option value="2.2">2,2×</option><option value="2.5">2,5×</option></select></label>
+<div class="mini" id="pace" aria-live="polite"></div><div class="settings-grid"><div><label for="minLetters">Букв для мгновенного чтения</label><input id="minLetters" type="number" min="3" max="40" value="8"></div><div><label for="minConf">Минимум уверенности OCR, %</label><input id="minConf" type="number" min="30" max="95" value="45"></div></div><label><input id="onlyLocal" type="checkbox" checked> Только локальные голоса</label><label><input id="noiseGuard" type="checkbox" checked> Фильтр шума и случайных букв</label><label><input id="subtitleOnly" type="checkbox" checked> Только субтитры (центр, исключение номеров)</label><label><input id="manualFrames" type="checkbox"> Только выбранные кадры (кнопка «Кадр»)</label><label><input id="adaptiveCenter" type="checkbox" checked> Учитывать центр субтитров</label><label for="contrast">Контраст OCR <span class="value" id="contrastValue">норма</span></label>
  <input id="contrast" type="range" min="0" max="2" step="1" value="1">
  <label for="voiceSelect">Голос по умолчанию</label>
  <select id="voiceSelect"><option value="">Авто</option></select>
@@ -161,7 +163,7 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
  <div class="card-body">
  <div class="switchline"><span>Разные голоса / тембр по имени</span><input type="checkbox" id="useSpeakers" checked></div>
  <div class="switchline"><span>Не произносить имя вслух</span><input type="checkbox" id="skipName" checked></div>
- <div class="switchline"><span>Не перебивать: ждать конца фразы</span><input type="checkbox" id="waitSpeech" checked></div>
+ <div class="switchline"><span>Дочитывать все реплики по очереди</span><input type="checkbox" id="waitSpeech" checked></div>
  <div class="grid2"><select id="gameProfile"></select><button class="secondary" id="addGame">+ Игра</button></div><div class="grid2"><button class="secondary" id="renameGame">Переименовать игру</button><button class="secondary" id="deleteGame">Удалить игру</button></div><button class="secondary" id="gtaVoices">Добавить Джейсона и Люсию (GTA VI)</button><div class="grid2" style="margin-top:8px"><input id="newSpeaker" placeholder="Имя персонажа"><button class="secondary" id="addSpeaker">Добавить</button></div><div id="speakerList" class="history" style="max-height:480px;margin-top:8px"><div class="empty">Пока нет персонажей. Появятся из субтитров «Имя: текст».</div></div>
  <div class="grid2" style="margin-top:8px">
   <button class="secondary" id="resetSpeakers">Сбросить персонажей</button>
@@ -182,10 +184,11 @@ input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-r
 </div>
 </section>
 
-<div class="foot">Live Reader 3.4.1 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
+<div class="foot">Live Reader 3.6.0 · Экран PC / Remote Play · Быстрый OCR · Android/iOS/PC</div>
 </main>
 <canvas id="workCanvas" hidden></canvas>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+
+<script src="./ru-words.js"></script>
 <script>
 (()=> {
 'use strict';
@@ -210,15 +213,31 @@ const state={
  speakerOrder:[], gameProfiles:{}, activeGame:"Основной"
 };
 
-const extraIds=['instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter','smartFrames','subtitleOnly','manualFrames','learnedFilter','calStrict'];
+const extraIds=['noiseGuard','rateLimit','instant','repeatGap','ignoreCaps','smartRate','minLetters','minConf','onlyLocal','adaptiveCenter','smartFrames','subtitleOnly','manualFrames','learnedFilter','calStrict'];
 const frameQueue=[], journal=[]; let frameTimer=null,lastSample=null,activeFrame=null;
 function logOCR(reason,text='',conf=0){journal.push({time:new Date().toISOString(),reason,text,conf,engine:state.activeEngine,ocrMs:metrics.ms,queue:speechQueue.length});if(journal.length>500)journal.shift();}
 const metrics={scans:0,rejected:0,duplicates:0,accepted:0,ms:0};
 let cal=null, centers=[], speechEpoch=0;
 const speechQueue=[]; let lastArrival=0, cadence=3500;
-function pruneQueue(now){while(speechQueue.length && now-speechQueue[0].at>12000){speechQueue.shift();metrics.dropped=(metrics.dropped||0)+1;}}
-function enqueueSpeech(raw,now){pruneQueue(now);speechQueue.push({raw,at:now});while(speechQueue.length>6){speechQueue.shift();metrics.dropped=(metrics.dropped||0)+1;}}
-function drainSpeech(){pruneQueue(Date.now());if(state.loop && $("autoSpeak").checked && speechQueue.length) playLine(speechQueue.shift().raw);else speechQueue.length=0;}
+function showPace(rate){
+ $('pace').textContent=(rate?'Темп '+rate.toFixed(2)+'× · ':'')+'В очереди '+speechQueue.length+' · пропущено '+(metrics.dropped||0);
+}
+function enqueueSpeech(raw,now){
+ speechQueue.push({raw,at:now});
+ if(speechQueue.length>64){
+  const lost=speechQueue.shift();
+  metrics.dropped=(metrics.dropped||0)+1;
+  logOCR('speech overflow',lost.raw);
+ }
+ showPace(state.activeUtterance?.rate);
+}
+function drainSpeech(){
+ if(state.speaking)return;
+ if(!state.loop||!$('autoSpeak').checked)speechQueue.length=0;
+ showPace();
+ if(speechQueue.length)playLine(speechQueue.shift().raw,true);
+}
+$('autoSpeak').addEventListener('change',()=>{if(!$('autoSpeak').checked)stopSpeech(false);});
 const defaults={x:.05,y:.68,w:.90,h:.25};
 let rect={...defaults};
 
@@ -459,7 +478,7 @@ function renderSpeakers(){
 
 function storeGame(){state.gameProfiles[state.activeGame]={speakers:state.speakers,order:state.speakerOrder};}
 function renderGames(){const el=$('gameProfile');el.replaceChildren();for(const n of new Set([...Object.keys(state.gameProfiles),state.activeGame])){const o=document.createElement('option');o.value=n;o.textContent=n;el.append(o);}el.value=state.activeGame;}
-function switchGame(n){if(cal)$('cancelCal').click();storeGame();state.activeGame=n;const p=state.gameProfiles[n]||{speakers:{},order:[]};state.speakers=p.speakers;state.speakerOrder=p.order;storeGame();saveSettings();renderGames();renderSpeakers();}
+function switchGame(n){resetLines();clearFrames();if(cal)$('cancelCal').click();storeGame();state.activeGame=n;const p=state.gameProfiles[n]||{speakers:{},order:[]};state.speakers=p.speakers;state.speakerOrder=p.order;storeGame();saveSettings();renderGames();renderSpeakers();}
 $('gameProfile').onchange=()=>switchGame($('gameProfile').value);
 $('addGame').onclick=()=>{const n=prompt('Название игры')?.trim();if(n&&!['__proto__','constructor','prototype'].includes(n))switchGame(n);};
 $('renameGame').onclick=()=>{const n=prompt('Название игры',state.activeGame)?.trim();if(!n||n===state.activeGame||Object.hasOwn(state.gameProfiles,n)||['__proto__','constructor','prototype'].includes(n))return;delete state.gameProfiles[state.activeGame];state.activeGame=n;storeGame();saveSettings();renderGames();};
@@ -491,7 +510,7 @@ function stopSpeech(reason){
  speechEpoch++;
  try{speechSynthesis.cancel();}catch{}
  state.speaking=false;
- state.pendingText='';speechQueue.length=0;lastArrival=0;cadence=3500;
+ state.pendingText='';speechQueue.length=0;lastArrival=0;cadence=3500;state.activeUtterance=null;showPace();
  if($('speakNow'))$('speakNow').style.display='none';
  if(reason!==false)setStatus(reason||'Озвучка остановлена.','ok');
 }
@@ -525,7 +544,7 @@ function primeSpeech(){
  }catch{}
 }
 
-function doSpeak(text,forceUser=false,speakerConf=null){
+function doSpeak(text,forceUser=false,speakerConf=null,queued=false){
  if(!('speechSynthesis'in window)){
   setStatus('Синтез речи не поддерживается.','error');
   return false;
@@ -540,9 +559,13 @@ function doSpeak(text,forceUser=false,speakerConf=null){
  const u=new SpeechSynthesisUtterance(text);
  u.lang='ru-RU';
  const baseRate=Number($('voiceRate').value)||1;
- const estimate=text.length*65;
- const adaptive=$("smartRate").checked && !forceUser ? Math.min(1.5,Math.max(1,estimate/Math.max(1200,cadence),1+speechQueue.length*.15)) : 1;
- u.rate=Math.min($("smartRate").checked&&!forceUser?1.65:2,baseRate*adaptive*(speakerConf?.rateMul||1));
+ const normal=baseRate*(speakerConf?.rateMul||1);
+ const upcoming=speechQueue.reduce((n,item)=>n+item.raw.length,0);
+ const demand=(text.length+upcoming*.55)*65/Math.max(1000,cadence);
+ const target=Math.max(normal,normal*(1+speechQueue.length*.22+(queued && cadence<2500 && speechQueue.length>0 ? .10 : 0)),demand);
+ const ceiling=Math.max(normal,Number($('rateLimit').value)||1.9);
+ u.rate=$('smartRate').checked&&!forceUser?Math.min(ceiling,target):normal;
+ showPace(u.rate);
  u.pitch=speakerConf && speakerConf.pitch ? speakerConf.pitch : 1;
  u.volume=Number(($('voiceVol')&&$('voiceVol').value)||1);
  const assigned=speakerConf && (speakerConf.voiceURI ? state.voices.find(v=>v.voiceURI===speakerConf.voiceURI) : state.voices[speakerConf.voiceIndex]);
@@ -568,23 +591,25 @@ function doSpeak(text,forceUser=false,speakerConf=null){
  if(epoch!==speechEpoch)return;
   started=true;
  clearTimeout(watchdog);
- watchdog=setTimeout(()=>{if(epoch===speechEpoch&&state.speaking){stopSpeech(false);setStatus("Синтез речи завис; продолжаю OCR.","error");}},Math.max(8000,text.length*180));
+ watchdog=setTimeout(()=>{if(epoch===speechEpoch&&state.speaking){speechEpoch++;state.speaking=false;state.activeUtterance=null;
+ try{speechSynthesis.cancel();}catch{}
+ logOCR('speech timeout',text);drainSpeech();}},Math.max(8000,text.length*180));
   state.speaking=true;
     $('speakNow').style.display='none';
   setStatus('Озвучиваю…','ok');if(forceUser)$('manualStatus').textContent='Голос запущен.';
  };
  u.onend=()=>{
  if(epoch!==speechEpoch)return;
-  clearTimeout(watchdog);state.activeUtterance=null;
+  speechEpoch++;clearTimeout(watchdog);state.activeUtterance=null;
   state.speaking=false;
   if(state.loop)setStatus('Слушаю субтитры…','ok');
   drainSpeech();
  };
  u.onerror=e=>{
  if(epoch!==speechEpoch)return;
-  clearTimeout(watchdog);state.activeUtterance=null;
+  speechEpoch++;clearTimeout(watchdog);state.activeUtterance=null;
   state.speaking=false;
-  const err=e&&e.error?e.error:'ошибка';if(forceUser)$('manualStatus').textContent='Ошибка синтеза: '+err;
+  const err=e&&e.error?e.error:'ошибка';if(err!=='not-allowed'&&speechQueue.length){logOCR('speech error',text);drainSpeech();return;}if(forceUser)$('manualStatus').textContent='Ошибка синтеза: '+err;
   // If blocked — show the big button so user can force with gesture
   if(state.pendingText||text){
    state.pendingText=text;
@@ -604,6 +629,7 @@ function doSpeak(text,forceUser=false,speakerConf=null){
   setTimeout(()=>{
    // If onstart never fired — treat as blocked
    if(!started && epoch===speechEpoch){
+    speechEpoch++;state.activeUtterance=null;
     try{speechSynthesis.cancel();}catch{}
     state.speaking=false;
     state.pendingText=text;
@@ -613,6 +639,7 @@ function doSpeak(text,forceUser=false,speakerConf=null){
   },4000);
   return true;
  }catch(err){
+  state.speaking=false;state.activeUtterance=null;
   state.pendingText=text;
   $('speakNow').style.display='block';
   setStatus('Не удалось озвучить. Нажми «Озвучить сейчас».','error');
@@ -626,11 +653,14 @@ function speakRecognized(rawText){
  if(lastArrival && now-lastArrival<15000)cadence=.65*cadence+.35*Math.max(700,now-lastArrival);
  else cadence=3500;
  lastArrival=now;
+ if(state.speaking&&!$('waitSpeech').checked){
+  speechEpoch++;speechSynthesis.cancel();state.speaking=false;speechQueue.length=0;
+ }
  if(state.speaking){enqueueSpeech(rawText,now);return;}
  if(speechQueue.length){enqueueSpeech(rawText,now);drainSpeech();return;}
  playLine(rawText);
 }
-function playLine(rawText){
+function playLine(rawText,queued=false){
  let speakText=rawText;
  let conf=null;
  let badge='—';
@@ -644,7 +674,7 @@ function playLine(rawText){
  }
  if($('speakerBadge'))$('speakerBadge').textContent=badge;
  state.pendingText='';
- doSpeak(speakText, false, conf);
+ doSpeak(speakText, false, conf,queued);
 }
 
 // Big fallback button — always works because it is a direct user gesture
@@ -692,10 +722,13 @@ function cleanText(s){
   .replace(/\r/g,' ').replace(/\n+/g,' ')
   // pipe / broken bars often read as letter I or l
   .replace(/[|¦]/g,'I')
-  // digits that look like letters in small fonts
-  .replace(/\b0\b/g,'О')
-  .replace(/(?<=[А-Яа-яA-Za-z])0(?=[А-Яа-яA-Za-z])/g,'о')
-  .replace(/(?<=[А-Яа-яA-Za-z])1(?=[А-Яа-яA-Za-z])/g,'l')
+  .replace(/[а-яёa-z0-9]+/giu,word=>{
+   if(!/[а-яё]/iu.test(word)||!/[a-z0]/i.test(word))return word;
+   const map={A:'А',B:'В',C:'С',E:'Е',H:'Н',K:'К',M:'М',O:'О',P:'Р',T:'Т',X:'Х',a:'а',c:'с',e:'е',o:'о',p:'р',x:'х',y:'у'};
+   if([...word].some(c=>/[a-z]/i.test(c)&&!map[c]))return word;
+   return [...word].map(c=>map[c]||c).join('').replace(/(?<=[а-яё])0(?=[а-яё])/giu,'о');
+  })
+  .replace(/\s+([,.!?…:;])/g,'$1')
   // keep only letters, numbers and basic punctuation used in dialogue
   .replace(/[^\p{L}\p{N}'’«»„“.!,?;:\-—–… ]/gu,' ')
   .replace(/\s+/g,' ')
@@ -782,71 +815,120 @@ function similarText(a,b){
  return levenshtein(na,nb)<=maxDist;
 }
 
-// Match a stable contiguous phrase despite noisy OCR edges.
-function sameCore(a,b){
- const x=normKey(parseSpeaker(a).line).split(' '),y=normKey(parseSpeaker(b).line).split(' ');
- if(!x[0]||!y[0])return false;
- const short=x.length<=y.length?x:y,long=x.length<=y.length?y:x;
- const chars=short.join('').length;
- if(chars<5)return false;
- for(let i=0;i<=long.length-short.length;i++){
-  const extra=long.length-short.length;
-  if(extra>2)continue;
-  const u=short.join(''),v=long.slice(i,i+short.length).join('');
-  if(levenshtein(u,v)<=Math.max(1,Math.floor(chars*.10)))return true;
- }
- return false;
-}
-function coreMatch(a,b){
- const x=normKey(a).split(' '), y=normKey(b).split(' ');
- if(!x[0]||!y[0])return false;
- const short=x.length<=y.length?x:y, long=x.length<=y.length?y:x;
- for(let n=short.length;n>=Math.max(2,short.length-2);n--){
-  for(let i=0;i+n<=short.length;i++)for(let j=0;j+n<=long.length;j++){
-   const u=short.slice(i,i+n).join(''),v=long.slice(j,j+n).join('');
-   if(u.length>=9 && n>=Math.ceil(Math.max(x.length,y.length)*.55) && levenshtein(u,v)<=Math.floor(u.length*.12))return true;
-  }
- }
- return false;
-}
-function recentDuplicate(text,now){
- return state.recentTexts.some(r=>now-r.at<3500 && (normKey(r.text)===normKey(text)||coreMatch(r.text,text)));
-}
-function cleanEdges(text){
- // Remove isolated OCR junk before a capitalized sentence, preserving normal conjunctions.
- return text.replace(/^(?:(?:[а-яёa-z]{1,2}|[А-ЯЁA-Z]{1,2}|\d{1,3})[;,.»]?\s+){1,3}(?=[А-ЯЁA-Z][а-яёa-z]{2,})/u, m=>/^(?:И|А|Но|Я|Он|Мы|Вы)\s$/u.test(m)?m:'');
-}
-/** Prefer longer / more complete candidate when similar */
-function betterText(a,b){
- if(!a)return b||'';
- if(!b)return a;
- if(similarText(a,b)){
-  const score=t=>{
-   const letters=(String(t).match(/\p{L}/gu)||[]).length;
-   const words=String(t).split(/\s+/).filter(Boolean).length;
-   return letters*2+words;
-  };
-  return score(a)>=score(b)?a:b;
- }
- return b;
-}
-
 // Exact word boundaries distinguish extensions from OCR fragments.
 function relation(oldText,newText){
  const a=normKey(oldText),b=normKey(newText);
  if(!a||!b)return 'new';
  if(a===b)return 'same';
  if(a.replace(/ /g,'')===b.replace(/ /g,''))return 'same';
- if(Math.min(a.length,b.length)>=5&&Math.abs(a.length-b.length)<=1&&levenshtein(a,b)<=1)return 'same';
+ const first=parseSpeaker(oldText),second=parseSpeaker(newText);
+ if(first.name&&second.name&&normKey(first.name)!==normKey(second.name))return 'new';
+ 
  if(b.startsWith(a+' '))return 'extension';
  if(a.startsWith(b+' ')||a.endsWith(' '+b)||a.includes(' '+b+' '))return 'fragment';
- if(similarText(a,b)||sameCore(oldText,newText)||coreMatch(oldText,newText))return 'same';
+ if(first.name&&second.name&&Math.min(first.line.length,second.line.length)<8)return 'new';
+ const x=a.split(' '),y=b.split(' ');
+ if(x.length===y.length&&a.length>=8&&b.length>=8){
+  const changes=x.filter((word,i)=>word!==y[i]);
+  const known=w=>typeof ruWords!=='undefined'&&ruWords.has(w);
+  if(changes.length===1&&x.some((w,i)=>w!==y[i]&&known(w)&&known(y[i])))return 'new';
+  if(changes.length===1&&levenshtein(a,b)===1&&!/\d/.test(a+b))return 'same';
+ }
  return 'new';
 }
 function extensionTail(oldText,newText){
  const n=normKey(oldText).split(' ').length;
  const words=[...newText.matchAll(/[\p{L}\p{N}]+/gu)];
  return words[n]?newText.slice(words[n].index).trim():'';
+}
+// Confidence and plausibility belong to each row, never to its neighbours.
+function filterReadings(data){
+ const guard=$('noiseGuard').checked, camera=state.captureMode==='camera';
+ const rows=data.lines?.length?data.lines:String(data.text||'').split('\n').map(text=>({text,confidence:data.confidence}));
+ const result=[];
+ for(const row of rows){
+  const text=cleanText(row.text),conf=Number(row.confidence)||0;
+  if(!text)continue;
+  const count=(text.match(/\p{L}/gu)||[]).length;
+  let reason='',verify=false;
+  if(conf<Number($('minConf').value)||!looksLikeSubtitle(text))reason='row quality';
+  if(guard&&!reason){
+   const box=row.bbox;
+   const body=parseSpeaker(text).line;
+   const words=normKey(body).match(/[а-я]+/gu)||[];
+   const hits=typeof ruWords==='undefined'?words.length:words.filter(w=>ruWords.has(w)).length;
+   const unknown=words.length>0&&!hits;
+   const rareName=/^[А-ЯЁ][а-яё]{2,16}[!?.…]*$/u.test(body);
+   if(camera&&conf<62)reason='camera confidence';
+   else if(box&&((box.x1-box.x0)<(box.y1-box.y0)*.48||box.y1-box.y0>canvas.height*.78&&count<5))reason='row shape';
+   else if(/(\p{L})\1{4,}/iu.test(body)||/[а-яё][a-z]|[a-z][а-яё]/iu.test(body))reason='letter noise';
+   else if(unknown&&/[бвгджзйклмнпрстфхцчшщ]{5}/iu.test(body))reason='unlikely word';
+   else if(unknown&&!(rareName&&conf>=89)&&!(words.length>1&&conf>=94&&/[.!?…]$/u.test(body)))reason='unknown sequence';
+   else if(camera&&$('ocrLang').value==='rus'&&!words.length&&/[a-z]/i.test(body)&&conf<92)reason='unexpected script';
+   verify=unknown||hits*2<words.length||(camera&&(conf<91||count<5||!words.length));
+  }
+  if(reason){metrics.noiseRows=(metrics.noiseRows||0)+1;logOCR(reason,text,conf);continue;}
+  const instant=conf>=Number($('instant').value)&&(count>=Number($('minLetters').value)||conf>=88);
+  result.push({...row,text,confidence:conf,need:instant&&!verify?1:Math.max(2,Number($('confidence').value))});
+ }
+ return result;
+}
+
+let pendingLines=[],seenLines=[];
+function resetLines(){
+ pendingLines=[];seenLines=[];state.candidateCount=0;
+}
+function trackLines(rows,now,manual=false){
+ const gap=Number($('repeatGap').value||1.5)*1000;
+ // Keep the previous visible rows even with a slow scan interval.
+ seenLines=seenLines.filter(r=>r.visible||now-r.at<gap);
+ for(const old of seenLines)old.visible=false;
+ const next=[],fresh=[],confirmed=[];
+ for(const row of rows){
+  const same=seenLines.find(old=>relation(old.text,row.text)==='same');
+  if(same){same.at=now;same.visible=true;confirmed.push(same.text);continue;}
+  const prior=pendingLines.find(p=>relation(p.text,row.text)==='same');
+  const best=prior&&prior.confidence>row.confidence?prior:row;
+  const count=(prior?.count||0)+1;
+  if(count<row.need&&!manual){
+   next.push({...best,count});logOCR('confirmation',row.text,row.confidence);continue;
+  }
+  const line=best.text;
+  confirmed.push(line);
+  let spoken=line;
+  for(const old of seenLines){
+   const rel=relation(old.text,line);
+   if(rel==='fragment'&&normKey(line).includes(' ')){spoken='';break;}
+   if(rel==='extension'){
+    const tail=extensionTail(old.text,line);
+    const name=parseSpeaker(line).name;
+    if(tail&&tail.length<spoken.length)spoken=name?name+': '+tail:tail;
+   }
+  }
+  // Some OCR engines flatten two physical rows into a single string.
+  if(spoken===line){
+   const key=normKey(line);
+   const suffix=seenLines.map(r=>normKey(r.text)).filter(k=>k.length>=8&&k.includes(' ')&&key.endsWith(' '+k)).sort((a,b)=>b.length-a.length)[0];
+   if(suffix){
+    const words=[...line.matchAll(/[\p{L}\p{N}]+/gu)];
+    const boundary=words[words.length-suffix.split(' ').length];
+    if(boundary)spoken=line.slice(0,boundary.index).trim();
+   }
+  }
+  if(spoken)fresh.push(spoken);
+ }
+ // A line break alone should never trigger a second reading.
+ const joined=confirmed.join(' ');
+ const reflow=joined&&seenLines.some(r=>normKey(r.text)===normKey(joined));
+ for(const text of new Set([...confirmed,joined].filter(Boolean))){
+  const entry=seenLines.find(r=>r.text===text);
+  if(entry){entry.visible=true;entry.at=now;}
+  else seenLines.push({text,at:now,visible:true});
+ }
+ seenLines=seenLines.sort((a,b)=>b.at-a.at).slice(0,24);
+ pendingLines=next;state.candidateCount=next.length;
+ if(next.length)lastSample=null;
+ return reflow?[]:fresh;
 }
 function showAndSpeak(text, spoken=text){
  state.stableText=text;
@@ -857,7 +939,7 @@ function showAndSpeak(text, spoken=text){
   renderHistory();
   saveSettings();
  }
- if(spoken){const name=parseSpeaker(text).name;speakRecognized(spoken!==text&&name&&!parseSpeaker(spoken).name?name+': '+spoken:spoken);}
+ if(spoken)speakRecognized(spoken);
 }
 function renderHistory(){
  const el=$('history');el.innerHTML='';
@@ -895,7 +977,7 @@ async function makePaddle(){
  w.onmessage=({data:m})=>{const p=pending.get(m.id);if(!p)return;pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(m.error)):p.resolve(m);};
  function call(m,transfer=[]){return new Promise((resolve,reject)=>{if(dead)return reject(Error('Paddle stopped'));const id=++seq;const timer=setTimeout(()=>fail(Error('Paddle timeout')),m.init?90000:15000);pending.set(id,{resolve,reject,timer});w.postMessage({...m,id},transfer);});}
  try{await call({init:true});}catch(e){fail(e);throw e;}
- return {recognize(c){const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return call({pixels,w:c.width,h:c.height},[pixels.buffer]);},terminate(){fail(Error('Stopped'));}};
+ return {recognize(c){const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return call({pixels,w:c.width,h:c.height,guard:!cal&&$('noiseGuard').checked},[pixels.buffer]);},terminate(){fail(Error('Stopped'));}};
 }
 async function ensureWorker(forceReload=false){
  const langs=getOcrLangs();
@@ -907,6 +989,13 @@ async function ensureWorker(forceReload=false){
  }
  if(mode!=='tesseract'){try{setStatus('Загружаю PaddleOCR…');progress(true);state.worker=await makePaddle();state.workerLangKey=key;state.activeEngine='PaddleOCR';progress(false);return;}catch(e){progress(false);if(mode==='paddle')throw e;setStatus('Paddle недоступен, резерв Tesseract');}}
  state.activeEngine='Tesseract';
+ if(!window.Tesseract)await new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.onload=resolve;
+  script.onerror=()=>reject(Error('Для Tesseract нужен интернет'));
+  script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+  document.head.append(script);
+ });
  if(!window.Tesseract)throw new Error('OCR библиотека не загрузилась. Проверь интернет.');
  const label=langs.join(' + ');
  setStatus('Загружаю OCR-модель ('+label+')…');progress(true);
@@ -935,7 +1024,7 @@ $('ocrLang').addEventListener('change',async()=>{
  try{
   setStatus('Меняю язык OCR…');
   await ensureWorker(true);
-  state.candidate='';state.candidateBest='';state.candidateCount=0;state.recentTexts=[];
+  state.candidate='';state.candidateBest='';state.candidateCount=0;resetLines();
   setStatus('Язык OCR обновлён. Продолжаю.','ok');
  }catch(e){setStatus('Не удалось сменить язык OCR: '+(e.message||e),'error');}
 });
@@ -948,42 +1037,55 @@ function drawCrop(canvas=windowCrop,ctx=canvas.getContext('2d',{willReadFrequent
  const sw=Math.max(1,Math.round(rect.w*vw)),sh=Math.max(1,Math.round(rect.h*vh));
  // Smaller canvas = much faster Tesseract on mobile (target ~900–1100 px wide)
  const scale=Math.min(1.5, 960/sw, 240/sh);
- canvas.width=Math.round(sw*scale);canvas.height=Math.round(sh*scale);
+ const width=Math.max(1,Math.round(sw*scale)),height=Math.max(1,Math.round(sh*scale));
+ if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
  ctx.drawImage(video,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
  const level=Number($('contrast').value);
  const hi=[160,148,135][level]||148, lo=[75,60,45][level]||60, mul=[2.1,2.6,3.2][level]||2.6;
  const img=ctx.getImageData(0,0,canvas.width,canvas.height),d=img.data;
- // Binarize + cheap frame signature (sample every 32nd pixel)
- let sig=0, samples=0;
+
  for(let i=0;i<d.length;i+=4){
   const g=.299*d[i]+.587*d[i+1]+.114*d[i+2];
   const v=g>hi?255:(g<lo?0:Math.max(0,Math.min(255,(g-(lo-12))*mul)));
   d[i]=d[i+1]=d[i+2]=v;
-  if((i&127)===0){sig=(sig*31+v)|0;samples++;}
+
  }
  ctx.putImageData(img,0,0);
- return sig;
+ return d;
 }
 
 
 const sampleCanvas=document.createElement('canvas');
-function frameSignature(c){
- const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height;
+function frameSignature(c,d){
+ const w=c.width,h=c.height;
  const bins=new Float32Array(24*8);let edges=0;
  for(let y=1;y<h-1;y+=2)for(let x=1;x<w-1;x+=2){const i=(y*w+x)*4;if(d[i]>200&&(d[i-4]<100||d[i+4]<100)){bins[Math.min(7,Math.floor(y*8/h))*24+Math.min(23,Math.floor(x*24/w))]++;edges++;}}
  return {bins,edges};
 }
 function frameDistance(a,b){if(!a||!b)return 1;let diff=0,total=0;for(let i=0;i<a.bins.length;i++){diff+=Math.abs(a.bins[i]-b.bins[i]);total+=Math.max(a.bins[i],b.bins[i]);}return diff/Math.max(1,total);}
+// A short new row beside a long unchanged one can be invisible in the global score.
+function frameChanged(a,b){
+ if(frameDistance(a,b)>.30)return true;
+ for(let y=0;y<8;y++){
+  let diff=0,total=0;
+  for(let i=y*24;i<(y+1)*24;i++){
+   diff+=Math.abs(a.bins[i]-b.bins[i]);total+=Math.max(a.bins[i],b.bins[i]);
+  }
+  if(diff>=6&&diff>total*.55)return true;
+ }
+ return false;
+}
 function sampleFrame(){
- if(cal||!state.loop||state.paused||$('manualFrames').checked||!$('smartFrames').checked||state.activeEngine!=='PaddleOCR'||video.readyState<2)return;
- drawCrop(sampleCanvas);const sig=frameSignature(sampleCanvas),now=Date.now();
- const changed=frameDistance(sig,lastSample?.sig)>.30;
- if(!changed&&lastSample&&now-lastSample.at<650)return;
+ if(cal||!state.loop||state.paused||$('manualFrames').checked||!$('smartFrames').checked||video.readyState<2)return;
+ const pixels=drawCrop(sampleCanvas);if(!pixels)return;const sig=frameSignature(sampleCanvas,pixels),now=Date.now();
+ const changed=frameChanged(sig,lastSample?.sig);
+ if(!changed&&lastSample&&!state.candidateCount)return;
  const c=document.createElement('canvas');c.width=sampleCanvas.width;c.height=sampleCanvas.height;c.getContext('2d').drawImage(sampleCanvas,0,0);
- const item={c,sig,at:now};lastSample=item;
+ const item={c,sig,at:now};lastSample={sig,at:now};
  const tail=frameQueue.at(-1);
- if(tail&&frameDistance(tail.sig,sig)<.20){if(sig.edges>=tail.sig.edges*.9)frameQueue[frameQueue.length-1]=item;}
+ if(tail&&!frameChanged(tail.sig,sig)){if(sig.edges>=tail.sig.edges*.9)frameQueue[frameQueue.length-1]=item;}
  else frameQueue.push(item);
+ if(!state.busy&&!loopRunning){clearTimeout(state.scanTimer);scanLoop();}
  while(frameQueue.length>4){frameQueue.shift();metrics.frameDrops=(metrics.frameDrops||0)+1;logOCR('buffer overflow');}
 }
 function clearFrames(){frameQueue.length=0;lastSample=null;activeFrame=null;}
@@ -995,12 +1097,20 @@ async function scanOnce(manual=false){
  state.busy=true; const t0=performance.now(), stream=state.stream;
  try{
   activeFrame=null;
-  if(!cal&&!manual&&$('smartFrames').checked&&state.activeEngine==='PaddleOCR'){
+  if(!cal&&!manual&&$('smartFrames').checked){
    while(frameQueue.length&&Date.now()-frameQueue[0].at>2200){frameQueue.shift();metrics.frameDrops=(metrics.frameDrops||0)+1;logOCR('stale frame');}
    activeFrame=frameQueue.shift()||null;
   }
-  if(activeFrame){canvas.width=activeFrame.c.width;canvas.height=activeFrame.c.height;ctx.drawImage(activeFrame.c,0,0);}else drawCrop();
-  let result;try{result=await state.worker.recognize(canvas);}catch(e){if(state.activeEngine!=='PaddleOCR'||$('ocrEngine').value!=='auto')throw e;$('ocrEngine').value='tesseract';saveSettings();await ensureWorker(true);result=await state.worker.recognize(canvas);}let {data}=result;
+  if(activeFrame){
+   if(canvas.width!==activeFrame.c.width)canvas.width=activeFrame.c.width;
+   if(canvas.height!==activeFrame.c.height)canvas.height=activeFrame.c.height;
+   ctx.drawImage(activeFrame.c,0,0);
+  }else{
+   const pixels=drawCrop();
+   if(!pixels)return;
+   if(!cal&&!manual&&$('smartFrames').checked)lastSample={sig:frameSignature(canvas,pixels),at:Date.now()};
+  }
+  let result;try{result=await state.worker.recognize(canvas);}catch(e){if(!state.loop||state.stream!==stream||state.activeEngine!=='PaddleOCR'||$('ocrEngine').value!=='auto')throw e;$('ocrEngine').value='tesseract';saveSettings();await ensureWorker(true);result=await state.worker.recognize(canvas);}let {data}=result;
   if(!cal&&$('learnedFilter').checked&&learned()&&state.activeEngine==='PaddleOCR'){
    const all=data.lines||[], strict=$('calStrict').value==='0.7';
    const ls=all.filter(l=>{if(plateLike(l.text))return false;if(matchesLearned(l,canvas))return true;if(strict)return false;return looksLikeSubtitle(cleanText(l.text))||!!parseSpeaker(l.text).name;});
@@ -1009,10 +1119,12 @@ async function scanOnce(manual=false){
   }
   if($('subtitleOnly').checked&&!cal){if(state.activeEngine==='PaddleOCR'&&data.lines?.length){const ls=subtitleLines(data.lines,canvas.width,canvas.height);if(ls.length!==data.lines.length)logOCR('subtitle geometry / plate',data.text,data.confidence);data={...data,lines:ls,text:ls.map(l=>l.text).join('\n'),confidence:ls.reduce((a,l)=>a+l.confidence,0)/Math.max(1,ls.length)};}else if(plateLike(data.text))data={...data,text:'',confidence:0};}
   if(!state.loop||state.paused||state.stream!==stream)return;
-  const text=cleanEdges(cleanText(data.text)), now=Date.now(), letters=text.match(/\p{L}/gu)||[];
+  const readings=cal?[]:filterReadings(data);
+  if(!cal)data={...data,text:readings.map(r=>r.text).join(' '),confidence:readings.reduce((v,r)=>Math.max(v,r.confidence),0),lines:readings};
+  const text=cleanText(data.text), now=Date.now(), letters=text.match(/\p{L}/gu)||[];
   const conf=Number(data.confidence)||0;
   metrics.scans++;metrics.ms=Math.round(performance.now()-t0);
-  $('diagnostics').textContent=`${state.activeEngine} · Текст: ${text.slice(0,160)||'—'} · OCR ${metrics.ms} мс · ${Math.round(conf)}% · кадров ${metrics.scans} · принято ${metrics.accepted} · шум ${metrics.rejected} · повторы ${metrics.duplicates} · очередь ${speechQueue.length} · пропущено очередью ${metrics.dropped||0} · буфер ${frameQueue.length} · потери кадров ${metrics.frameDrops||0}`;
+  $('diagnostics').textContent=`${state.activeEngine} · Текст: ${text.slice(0,160)||'—'} · OCR ${metrics.ms} мс · ${Math.round(conf)}% · кадров ${metrics.scans} · принято ${metrics.accepted} · шум кадров ${metrics.rejected} · отсеяно строк ${metrics.noiseRows||0} · повторы ${metrics.duplicates} · очередь ${speechQueue.length} · пропущено очередью ${metrics.dropped||0} · буфер ${frameQueue.length} · потери кадров ${metrics.frameDrops||0}`;
   const named=parseSpeaker(text).name;
   const lines=(data.lines||[]).filter(l=>l.bbox&&l.confidence>=60);
   const bounds=lines.length?{x0:Math.min(...lines.map(l=>l.bbox.x0))/canvas.width,x1:Math.max(...lines.map(l=>l.bbox.x1))/canvas.width,y0:Math.min(...lines.map(l=>l.bbox.y0))/canvas.height,y1:Math.max(...lines.map(l=>l.bbox.y1))/canvas.height}:null;
@@ -1026,34 +1138,35 @@ async function scanOnce(manual=false){
   const valid=looksLikeSubtitle(text)&&!/(?:^|\s)сезоны и серии(?:\s|$)/iu.test(text)&&conf>=Number($('minConf').value||45)&&!offCenter&&!($('ignoreCaps').checked&&caps);
   if(!valid){
    metrics.rejected++;logOCR("rejected",text,conf);
-   state.candidate='';state.candidateCount=0;state.candidateBest='';
+   pendingLines=[];state.candidateCount=0;
    // Only empty OCR frames count as disappearance; rejected noise is not proof.
    if(!letters.length){if(!state.absentSince)state.absentSince=now;state.blankFrames=(state.blankFrames||0)+1;}
    else {state.absentSince=0;state.blankFrames=0;}
    setStatus('Жду субтитры · '+Math.round(conf)+'%');return;
   }
-  if(state.absentSince && state.blankFrames>=2 && now-state.absentSince>=Number($('repeatGap').value||1.5)*1000){state.stableText='';state.lastSpoken='';state.recentTexts=[];}
+  if(state.absentSince && state.blankFrames>=2 && now-state.absentSince>=Number($('repeatGap').value||1.5)*1000){state.stableText='';state.lastSpoken='';resetLines();}
   state.absentSince=0;state.blankFrames=0;
-  const rel=relation(state.stableText,text);
-  if(rel==='same'||rel==='fragment'||(rel!=='extension'&&recentDuplicate(text,now))){metrics.duplicates++;logOCR("duplicate",text,conf);state.candidate='';state.candidateCount=0;return;}
-  if(state.candidate&&(similarText(text,state.candidate)||sameCore(text,state.candidate))){state.candidateCount++;if(conf>=state.candidateConf){state.candidateBest=text;state.candidateConf=conf;}}
-  else{state.candidate=text;state.candidateBest=text;state.candidateCount=1;state.candidateConf=conf;}
-  const need=conf>=Number($('instant').value||78)&&(letters.length>=Number($('minLetters').value||8)||conf>=88)?1:(conf>=65&&letters.length>=2?1:Math.max(2,Number($('confidence').value)||1));
-  if(state.candidateCount<need){logOCR("confirmation",text,conf);setStatus('Проверка '+state.candidateCount+'/'+need+' · '+Math.round(conf)+'%');return;}
-  const line=state.candidateBest;
-  const finalRel=relation(state.stableText,line);
-  const spoken=finalRel==='extension'?extensionTail(state.stableText,line):line;
-  if(finalRel==='same'||finalRel==='fragment'||(finalRel!=='extension'&&recentDuplicate(line,now))){metrics.duplicates++;logOCR("duplicate",text,conf);state.candidate='';state.candidateCount=0;return;}
-  state.recentTexts=state.recentTexts.filter(r=>now-r.at<12000).slice(-12);state.recentTexts.push({text:line,at:now});
-  state.lastSpoken=line;state.lastSpokenAt=now;
-  state.candidate='';state.candidateCount=0;metrics.accepted++;logOCR("accepted",line,conf);if(center!==null&&conf>=75){centers.push(center);centers=centers.slice(-25);}showAndSpeak(line,spoken);
+  const fresh=trackLines(readings,now,manual);
+  if(!fresh.length){
+   if(state.candidateCount)setStatus('Проверяю новую строку…');
+   else {metrics.duplicates++;logOCR('duplicate',text,conf);}
+   return;
+  }
+  if(center!==null&&conf>=75){centers.push(center);centers=centers.slice(-25);}
+  const spoken=fresh.join(' ');
+  metrics.accepted++;logOCR('accepted',spoken,conf);
+  showAndSpeak(spoken);
+  $('recognized').textContent=text;
   setStatus('OCR '+Math.round(conf)+'% · '+Math.round(performance.now()-t0)+' мс','ok');
  }catch(e){setStatus('Ошибка OCR: '+(e.message||e),'error');}finally{state.busy=false;}
 }
+let loopRunning=false;
 async function scanLoop(){
- if(!state.loop)return;const stream=state.stream,t=performance.now();if(cal||!$('manualFrames').checked)await scanOnce();
+ loopRunning=true;
+ if(!state.loop){loopRunning=false;return;}const stream=state.stream,t=performance.now();if(cal||!$('manualFrames').checked)await scanOnce();
+ loopRunning=false;
  if(!state.loop||state.stream!==stream)return;
- state.scanTimer=setTimeout(scanLoop,Math.max(0,(frameQueue.length?120:Number($('interval').value||700))-(performance.now()-t)));
+ state.scanTimer=setTimeout(scanLoop,Math.max(0,(frameQueue.length?0:state.candidateCount?140:Number($('interval').value||400))-(performance.now()-t)));
 }
 
 async function requestWakeLock(){
@@ -1069,25 +1182,18 @@ async function beginFromStream(stream, mode){
   state.stream=stream;
   state.captureMode=mode;
   video.srcObject=stream;
-  await video.play();
+  await Promise.all([video.play(),ensureWorker()]);
   $('placeholder').classList.add('hidden');
   video.style.display='block';
   selection.style.display='block';
-  await ensureWorker();
-  await requestWakeLock();
-  state.loop=true;
+  requestWakeLock();
+  state.starting=false;state.loop=true;
   state.paused=false;
   if($('start'))$('start').disabled=true;
   if($('startScreen'))$('startScreen').disabled=true;
   $('stop').disabled=false;
   $('testFrame').disabled=false;
   if($('pauseScan')){$('pauseScan').disabled=false;$('pauseScan').textContent='⏸ Пауза распознавания';}
-  // Screen capture is rock-stable → prefer faster cadence
-  if(mode==='screen'){
-    if(Number($('interval').value)>1000)$('interval').value='700';
-    if(Number($('confidence').value)>1)$('confidence').value='1';
-    saveSettings();
-  }
   const label=mode==='screen'?'ЭКРАН / REMOTE PLAY':'КАМЕРА АКТИВНА';
   setBadge(label,'live');
   setStatus(mode==='screen'
@@ -1104,7 +1210,9 @@ async function beginFromStream(stream, mode){
 }
 
 async function startCamera(){
- if(state.loop)return;
+ if(state.loop||state.starting)return;
+ state.starting=true;
+ $('start').disabled=$('startScreen').disabled=true;
  try{
   if(!navigator.mediaDevices?.getUserMedia)throw new Error('Нужен HTTPS и поддержка камеры.');
   primeSpeech();
@@ -1121,7 +1229,9 @@ async function startCamera(){
 }
 
 async function startScreen(){
- if(state.loop)return;
+ if(state.loop||state.starting)return;
+ state.starting=true;
+ $('start').disabled=$('startScreen').disabled=true;
  try{
   if(!navigator.mediaDevices?.getDisplayMedia)throw new Error('Захват экрана не поддерживается. Нужен Chrome или Edge на ПК.');
   primeSpeech();
@@ -1149,8 +1259,9 @@ async function startScreen(){
 }
 
 function stopCapture(){
+ state.starting=false;
  state.loop=false;clearInterval(frameTimer);clearFrames();
- if(state.scanTimer)clearTimeout(state.scanTimer);
+ loopRunning=false;if(state.scanTimer)clearTimeout(state.scanTimer);
  state.scanTimer=null;
  if(state.stream){state.stream.getTracks().forEach(t=>t.stop());state.stream=null;}
  if(state.wakeLock){try{state.wakeLock.release();}catch{}state.wakeLock=null;}
@@ -1163,7 +1274,7 @@ function stopCapture(){
  state.paused=false;
  state.captureMode=null;cal=null;$('calSamples').replaceChildren();centers=[];$('applyCal').disabled=true;
  state.candidate='';state.candidateBest='';state.candidateCount=0;
- state.recentTexts=[];state.stableText='';state.lastSpoken='';state.lastSpokenAt=0;
+ resetLines();state.stableText='';state.lastSpoken='';state.lastSpokenAt=0;
  state.lastFrameSig=0;state.consecutiveSame=0;state.absentSince=0;state.blankFrames=0;
  setBadge('ОСТАНОВЛЕНО');
  stopSpeech(false);
@@ -1220,7 +1331,7 @@ document.querySelectorAll('#modeChips .chip').forEach(chip=>{
   document.querySelectorAll('#modeChips .chip').forEach(c=>c.classList.remove('active'));
   chip.classList.add('active');
   const mode=chip.getAttribute('data-mode');
-  if(mode==='fast'){$('interval').value='700';$('confidence').value='1';}
+  if(mode==='fast'){$('interval').value='250';$('confidence').value='1';}
   if(mode==='balanced'){$('interval').value='1000';$('confidence').value='1';}
   if(mode==='stable'){$('interval').value='1400';$('confidence').value='2';}
   saveSettings();setStatus('Профиль: '+chip.textContent,'ok');
@@ -1231,7 +1342,7 @@ if($('frameWide'))$('frameWide').onclick=()=>{rect={x:.02,y:.62,w:.96,h:.30};ren
 if($('frameCenter'))$('frameCenter').onclick=()=>{rect={x:.1,y:.4,w:.8,h:.25};renderRect();saveRect();setStatus('Рамка: центр');};
 if($('pauseScan'))$('pauseScan').onclick=()=>{
  if(!state.loop)return;
- state.paused=!state.paused;
+ state.paused=!state.paused;clearFrames();
  $('pauseScan').textContent=state.paused?'▶ Продолжить':'⏸ Пауза распознавания';
  setBadge(state.paused?'ПАУЗА':'КАМЕРА АКТИВНА',state.paused?'':'live');
  setStatus(state.paused?'Распознавание на паузе.':'Распознавание продолжено.','ok');

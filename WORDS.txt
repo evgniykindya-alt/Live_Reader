@@ -1,0 +1,8 @@
+ru-words.js — словарь для проверки правдоподобия текста.
+Источник: Hermit Dave, FrequencyWords, ru_50k, OpenSubtitles2018
+https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/ru/ru_50k.txt
+https://opus.nlpl.eu/OpenSubtitles2018.php
+Изменения: оставлены слова из русских букв, убраны счётчики и дубликаты,
+ё заменена на е, результат отсортирован и преобразован в JavaScript Set.
+Список слов и его переработка распространяются по CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
