@@ -1,0 +1,14 @@
+Bergamot Translator, @browsermt/bergamot-translator 0.4.9
+Unmodified translator-worker.js, bergamot-translator-worker.js and bergamot-translator-worker.wasm.
+Mozilla Public License 2.0 (see LICENSE). Source code and build instructions:
+https://github.com/browsermt/bergamot-translator
+https://registry.npmjs.org/@browsermt/bergamot-translator/-/bergamot-translator-0.4.9.tgz
+
+Mozilla Firefox Translations EN → RU 2.1, mobile model. Mozilla Public License 2.0.
+https://github.com/mozilla/firefox-translations-models
+https://github.com/mozilla/translations
+https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models/records
+Original files, accessible under https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/
+model.enru.intgemm.alphas.bin (split without changes into lr-model-1.bin through lr-model-4.bin in the app root) db6b48bb-b563-4ea1-bbf4-b033fa9cc482.bin
+lex.50.50.enru.s2t.bin e88cc45c-0e0b-45d3-a957-8d1ba3a9b5aa.bin
+vocab.enru.spm 568807dd-9620-4c4d-a0b5-d651d64c0ab0.spm
